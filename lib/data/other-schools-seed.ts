@@ -153,7 +153,7 @@ export function buildUnpublishedSchoolBundle(meta: OtherSchoolMeta): SchoolSeedB
       activities: true,
       facilities: true,
       accolades: true,
-      innovationHub: false,
+      innovationHub: true,
       contact: true,
       hiddenSubRoutes: [],
     },
@@ -296,7 +296,321 @@ export function buildUnpublishedSchoolBundle(meta: OtherSchoolMeta): SchoolSeedB
     albums: [],
     videos: [],
     accolades: [],
-    pages: [],
+    pages: [
+      {
+        id: "about-overview",
+        title: "ABOUT US",
+        subtitle: `Discover ${meta.name}, ${meta.location} — where Chinmaya Vision values meet modern education.`,
+        heroImage: "/image/about2.webp",
+        status: "published",
+        data: {
+          sections: [
+            {
+              id: "nature",
+              title: "Serene Learning Environment",
+              iconName: "Leaf",
+              content: `${meta.name} offers a calm, green, and inspiring campus in ${meta.location}, fostering curiosity, discipline, and joyful learning.`,
+              image: "/image/about1.avif",
+              color: "from-emerald-500/20 to-teal-500/5",
+              iconColor: "text-emerald-500",
+            },
+            {
+              id: "vision",
+              title: "Vision of Education",
+              iconName: "BookOpen",
+              content:
+                "Guided by Pujya Gurudev Swami Chinmayananda's Chinmaya Vision Programme, the Vidyalaya nurtures academic excellence alongside moral, cultural, and spiritual values.",
+              image: "/image/about4.jpg",
+              color: "from-orange-500/20 to-amber-500/5",
+              iconColor: "text-orange-500",
+            },
+            {
+              id: "technology",
+              title: "Modern & Values-Driven",
+              iconName: "MonitorPlay",
+              content:
+                "Equipped with smart classrooms, science and computer laboratories, and rich co-curricular programmes, students grow into confident lifelong learners.",
+              image: "/image/about3.webp",
+              color: "from-blue-500/20 to-cyan-500/5",
+              iconColor: "text-blue-500",
+            },
+            {
+              id: "history",
+              title: "Chinmaya Educational Legacy",
+              iconName: "History",
+              content: `${meta.name} carries forward the proud legacy of Chinmaya Vidyalayas, empowering young minds through holistic education and dedicated mentorship.`,
+              image: "/image/about3.webp",
+              color: "from-purple-500/20 to-fuchsia-500/5",
+              iconColor: "text-purple-500",
+            },
+          ],
+          galleryImages: [
+            { src: "/image/about4.jpg", colSpan: "col-span-2", rowSpan: "row-span-2" },
+            { src: "/image/about1.avif", colSpan: "col-span-2 md:col-span-1", rowSpan: "row-span-1" },
+            { src: "/image/school.jpeg", colSpan: "col-span-2 md:col-span-1", rowSpan: "row-span-1" },
+            { src: "/image/about3.webp", colSpan: "col-span-2", rowSpan: "row-span-1" },
+          ],
+        },
+      },
+      {
+        id: "about-beginning",
+        title: "ORIGIN",
+        subtitle: `The founding journey and milestones of ${meta.name}, ${meta.location}.`,
+        heroImage: "/image/about2.webp",
+        status: "published",
+        data: {
+          foundingDateLabel: "Our Beginning",
+          quoteHeadline: "Nurturing young minds with values and excellence in",
+          quoteHighlight: `${meta.location}.`,
+          quoteBody: `${meta.name} was established under the Chinmaya Educational Trust to bring Pujya Gurudev Swami Chinmayananda's Vision of Education to families in ${meta.location}.`,
+          chapters: [
+            {
+              year: "Foundation",
+              label: "The Beginning",
+              date: "Inaugural Milestone",
+              headline: "A Vision Takes Root",
+              body: `${meta.name} began with a dedicated team of educators and Chinmaya Mission sevaks committed to value-based, holistic schooling.`,
+              accent: "#FF6A00",
+              milestone: true,
+            },
+            {
+              year: "Growth",
+              label: "Expansion",
+              date: "Academic & Co-Curricular",
+              headline: "Building a Vibrant Campus",
+              body: "With growing community trust, the campus expanded with modern classrooms, laboratories, library, and sports facilities.",
+              accent: "#3B82F6",
+              milestone: false,
+            },
+          ],
+          bento: {
+            addressTitle: meta.location,
+            stat1Value: "CVP",
+            stat1Label: "Chinmaya Vision",
+            stat2Value: "CBSE",
+            stat2Label: "Holistic Curriculum",
+            spiritualTitle: "Spiritual & Moral Values",
+            spiritualText:
+              "Daily prayers, value education, and cultural celebrations foster character and inner strength.",
+            natureTitle: "Conducive Campus",
+            natureText:
+              "A serene and welcoming learning environment designed for academic focus and joyful growth.",
+            achievementTitle: "Holistic Excellence",
+            achievementSubtitle: "Academics, Arts & Sports",
+          },
+          galleryImages: [
+            { src: "/image/about4.jpg", cls: "col-span-2 row-span-2" },
+            { src: "/image/about1.avif", cls: "col-span-1 row-span-1" },
+            { src: "/image/school.jpeg", cls: "col-span-1 row-span-1" },
+            { src: "/image/about3.webp", cls: "col-span-2 row-span-1" },
+          ],
+        },
+      },
+      {
+        id: "academics-overview",
+        title: "ACADEMICS",
+        subtitle: "Central Board of Secondary Education",
+        heroImage: "/image/academics.webp",
+        status: "published",
+        data: {
+          curriculumTitle: "Central Board of Secondary Education",
+          curriculumBody: `${meta.name} follows the CBSE curriculum, emphasizing academic rigor, conceptual clarity, and holistic student development.`,
+          affiliationRegNo: "",
+          curriculumImage: "/image/academics2.jpg",
+          stagesSubtitle:
+            "Students progress through structured academic stages designed to guide them from early childhood to senior secondary readiness.",
+          stages: [
+            {
+              id: "pre-primary",
+              name: "Pre-Primary",
+              age: "Early Years",
+              desc: "A nurturing environment focused on play-based learning and foundational skill development.",
+              iconName: "Shapes",
+              color: "from-amber-400 to-orange-500",
+              bg: "bg-orange-50",
+              border: "border-orange-100",
+            },
+            {
+              id: "lp",
+              name: "Lower Primary (LP)",
+              age: "Foundational",
+              desc: "Building a strong base in literacy, numeracy, and environmental awareness through activity-oriented methods.",
+              iconName: "Library",
+              color: "from-emerald-400 to-teal-500",
+              bg: "bg-emerald-50",
+              border: "border-emerald-100",
+            },
+            {
+              id: "up",
+              name: "Upper Primary (UP)",
+              age: "Preparatory",
+              desc: "Encouraging critical thinking, independent learning, and deeper exploration of core subjects.",
+              iconName: "Layers",
+              color: "from-blue-400 to-indigo-500",
+              bg: "bg-blue-50",
+              border: "border-blue-100",
+            },
+            {
+              id: "hs",
+              name: "High School (HS)",
+              age: "Secondary",
+              desc: "Rigorous CBSE curriculum preparing students for board exams with a focus on holistic intellectual growth.",
+              iconName: "BookMarked",
+              color: "from-purple-400 to-violet-500",
+              bg: "bg-purple-50",
+              border: "border-purple-100",
+            },
+            {
+              id: "plus-two",
+              name: "Plus Two",
+              age: "Senior Secondary",
+              desc: "Specialized streams designed to propel students toward their chosen higher education and career paths.",
+              iconName: "GraduationCap",
+              color: "from-rose-400 to-red-500",
+              bg: "bg-rose-50",
+              border: "border-rose-100",
+            },
+          ],
+          fillerImage: "/image/academic.jfif",
+          fillerText: "Excellence in every step of the journey.",
+        },
+      },
+      {
+        id: "student-council",
+        title: "Student Council",
+        heroImage: "/image/students council.jpeg",
+        status: "published",
+        data: {
+          quote:
+            "“Student council speaks a lot more about itself rather than just being a group of people, it showcases its unity, cooperation, coordination, and strengths to the world.”",
+          paragraphs: [
+            `The Student Council at ${meta.name} empowers elected student leaders to represent their peers, foster responsibility, and organize campus initiatives with integrity and enthusiasm.`,
+          ],
+          roles: [
+            "Head Boy & Head Girl",
+            "Assistant Head Boy & Girl",
+            "Sports Secretary",
+            "Arts Secretary",
+            "House Captains",
+            "Executive Posts",
+          ],
+          closingNote:
+            "Student Council members also serve as ambassadors of the Chinmaya Vision Programme (CVP) and campus cleanliness initiatives throughout the academic year.",
+        },
+      },
+      {
+        id: "chinmaya-blossoms",
+        title: "Chinmaya Blossoms",
+        heroImage: "/image/chinmaya blossom.jpeg",
+        status: "published",
+        data: {
+          heading: "Initiating Tiny Buds",
+          paragraphs: [
+            `Chinmaya Blossoms, the play school of ${meta.name}, initiates tiny buds into an atmosphere of joyful, fun-filled learning.`,
+            "Our Kindergarten provides a nurturing foundation for young children to explore, play, and develop their innate talents and social skills.",
+          ],
+          image: "/image/chinmaya blossom1.jpeg",
+        },
+      },
+      {
+        id: "nep",
+        title: "National Education Policy",
+        subtitle: "Innovating the future of education with modern teaching practices.",
+        heroImage: "/image/NEP1.jpeg",
+        status: "published",
+        data: {
+          items: [
+            { id: "nep-1", src: "/image/NEP1.jpeg", alt: "NEP Activity 1" },
+            { id: "nep-2", src: "/image/NEP2.jpeg", alt: "NEP Activity 2" },
+            { id: "nep-3", src: "/image/NEP3.jpeg", alt: "NEP Activity 3" },
+          ],
+        },
+      },
+      {
+        id: "facilities-labs",
+        title: "Laboratories",
+        subtitle: "Hands-on learning with scientifically advanced infrastructure.",
+        heroImage: "/facilities/chem lab.jpeg",
+        status: "published",
+        data: {
+          labs: [
+            {
+              title: "Physics Lab",
+              image: "/facilities/phy lab.jpg",
+              description: `${meta.name} features a well-equipped Physics Lab with instruments required for practical experiments and demonstrations.`,
+            },
+            {
+              title: "Chemistry Lab",
+              image: "/facilities/chem lab.jpeg",
+              description:
+                "A modern Chemistry laboratory with safety infrastructure and apparatus for hands-on experimentation.",
+            },
+            {
+              title: "Biology Lab",
+              image: "/facilities/bio lab.jpg",
+              description:
+                "Equipped with models, charts, and specimens to support interactive life-science learning.",
+            },
+            {
+              title: "Computer Lab",
+              image: "/facilities/computer lab.jpeg",
+              description:
+                "A modern Computer Lab with networked systems and internet access for coding and digital literacy.",
+            },
+            {
+              title: "Mathematics Lab",
+              image:
+                "https://images.unsplash.com/photo-1509228468518-180dd4864904?q=80&w=1000&auto=format&fit=crop",
+              description:
+                "An activity-oriented Mathematics Lab that makes learning math engaging through models and puzzles.",
+            },
+          ],
+        },
+      },
+      {
+        id: "innovation-csrs",
+        title: "CSRS",
+        subtitle: "Chinmaya Social Responsibility Scheme",
+        heroImage: "/image/about3.webp",
+        status: "published",
+        data: {
+          body: `${meta.name} participates in the Chinmaya Social Responsibility Scheme (CSRS), encouraging students to engage in community service, environmental stewardship, and compassionate outreach.`,
+        },
+      },
+      {
+        id: "innovation-ai-robotics",
+        title: "AI & Robotics",
+        subtitle:
+          "Empowering students with cutting-edge skills in Artificial Intelligence and Robotics to build the future.",
+        heroImage: "/image/AI and robotics.jpeg",
+        badge: "Innovation Hub",
+        status: "published",
+        data: {
+          heading: "Preparing for Tomorrow",
+          description: `Our AI and Robotics programme at ${meta.name} is designed to foster logical reasoning, problem-solving, and creative thinking through hands-on robotics kits and machine learning modules.`,
+          images: [
+            { id: "rob-1", src: "/image/AI and robotics.jpeg", title: "AI & Robotics Workshop" },
+            { id: "rob-2", src: "/image/ai ad robotics.jpeg", title: "Robotics Practical" },
+          ],
+        },
+      },
+      {
+        id: "innovation-ai-teachers",
+        title: "AI Trained Teachers",
+        subtitle:
+          "Educators equipped with modern AI tools for a transformative learning experience.",
+        heroImage: "/image/ai trained teachers.jpeg",
+        badge: "Innovation Hub",
+        status: "published",
+        data: {
+          heading: "Empowering Educators",
+          description: `Faculty members at ${meta.name} undergo continuous training in AI-assisted pedagogy and modern educational technology to personalize learning and inspire students.`,
+          images: [
+            { id: "ait-1", src: "/image/ai trained teachers.jpeg", title: "AI Teacher Training" },
+          ],
+        },
+      },
+    ],
   };
 }
 

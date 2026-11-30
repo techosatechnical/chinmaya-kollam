@@ -17,10 +17,21 @@ export function LeadershipMessages({ messages }: LeadershipMessagesProps) {
 
   const selected = messages.find((m) => m.id === activeMessage);
 
+  const gridColsClass =
+    messages.length === 1
+      ? "grid-cols-1 max-w-2xl mx-auto"
+      : messages.length === 2
+        ? "grid-cols-1 md:grid-cols-2 gap-8 lg:gap-14"
+        : messages.length === 3
+          ? "grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12"
+          : "grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8";
+
+  const isCompactRow = messages.length >= 3;
+
   return (
-    <section className="py-8 bg-[#F5F5F5]">
-      <div className="container mx-auto px-4 lg:px-8 max-w-7xl">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+    <section className="py-10 bg-[#F5F5F5]">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-10 max-w-[1380px]">
+        <div className={`grid items-stretch ${gridColsClass}`}>
           {messages.map((item, index) => (
             <motion.div
               key={item.id}
@@ -28,20 +39,30 @@ export function LeadershipMessages({ messages }: LeadershipMessagesProps) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, amount: 0.3 }}
               transition={{ duration: 0.6, delay: index * 0.2 }}
-              className="flex flex-col items-center"
+              className="flex flex-col items-center min-w-0"
             >
               <h3 className="text-brand-blue font-bold text-sm md:text-base tracking-wider uppercase mb-6 text-center">
                 {item.title}
               </h3>
 
               <div
-                className="w-full flex flex-col sm:flex-row h-auto sm:h-[320px] shadow-xl rounded-md overflow-hidden group cursor-pointer"
+                className={`w-full flex flex-col sm:flex-row h-auto ${
+                  isCompactRow ? "sm:h-[260px] lg:h-[280px]" : "sm:h-[320px]"
+                } shadow-xl rounded-md overflow-hidden group cursor-pointer`}
                 onClick={() => setActiveMessage(item.id)}
               >
-                <div className="w-full sm:w-1/2 bg-brand-blue-deep p-8 flex items-center justify-center relative overflow-hidden">
+                <div
+                  className={`w-full sm:w-1/2 bg-brand-blue-deep ${
+                    isCompactRow ? "p-4 lg:p-5" : "p-8"
+                  } flex items-center justify-center relative overflow-hidden`}
+                >
                   <div className="absolute inset-0 bg-blue-900/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  <div className="border border-white/70 px-6 py-2 flex items-center gap-2 group-hover:border-white transition-colors duration-300 relative z-10">
-                    <span className="text-white text-xs font-bold tracking-[0.2em] whitespace-nowrap">
+                  <div
+                    className={`border border-white/70 ${
+                      isCompactRow ? "px-3.5 py-2" : "px-6 py-2"
+                    } flex items-center gap-2 group-hover:border-white transition-colors duration-300 relative z-10`}
+                  >
+                    <span className="text-white text-[11px] sm:text-xs font-bold tracking-[0.16em] whitespace-nowrap">
                       READ MESSAGE
                     </span>
                     <span className="text-white text-xs font-bold transition-transform duration-300 group-hover:translate-x-1">
@@ -50,15 +71,21 @@ export function LeadershipMessages({ messages }: LeadershipMessagesProps) {
                   </div>
                 </div>
 
-                <div className="w-full sm:w-1/2 relative h-64 sm:h-full overflow-hidden">
-                  <Image
-                    src={item.image}
-                    alt={item.name}
-                    fill
-                    className={`object-cover ${
-                      item.id === "principal" ? "object-[center_20%]" : "object-top"
-                    } group-hover:scale-105 transition-transform duration-700 ease-out`}
-                  />
+                <div className="w-full sm:w-1/2 relative h-64 sm:h-full overflow-hidden bg-slate-200 flex items-center justify-center">
+                  {item.image ? (
+                    <Image
+                      src={item.image}
+                      alt={item.name}
+                      fill
+                      className={`object-cover ${
+                        item.id === "principal" ? "object-[center_20%]" : "object-top"
+                      } group-hover:scale-105 transition-transform duration-700 ease-out`}
+                    />
+                  ) : (
+                    <span className="text-3xl font-bold text-slate-400 select-none">
+                      {(item.name?.[0] || "P").toUpperCase()}
+                    </span>
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 </div>
               </div>

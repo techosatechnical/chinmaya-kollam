@@ -6,6 +6,11 @@ import { getSchoolPageContent } from "@/lib/data/school-repository";
 export default async function SportsTeamPage() {
   const school = await requireActiveSchool();
   const page = await getSchoolPageContent(school.id, "activities-sports");
+  const heading = (page?.data?.heading as string | undefined) || "Athletic Excellence";
+  const images = (page?.data?.images as string[] | undefined) ?? [
+    "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?q=80&w=1000&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1531415074968-036ba1b575da?q=80&w=1000&auto=format&fit=crop",
+  ];
   const paragraphs = (page?.data?.paragraphs as string[] | undefined) ?? [
     `Our Vidyalaya at ${school.name} moulds excellent sportspersons with strong teams marking their presence in inter-school matches.`,
     "We believe that physical education is a vital part of holistic development, teaching our students the value of discipline, resilience, and teamwork.",
@@ -35,22 +40,26 @@ export default async function SportsTeamPage() {
         <div className="bg-white rounded-md shadow-xl shadow-slate-200/50 border border-slate-200 p-8 md:p-12">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-6 text-slate-600 text-lg leading-relaxed">
-              <h2 className="text-3xl font-bold text-slate-900 mb-6">Athletic Excellence</h2>
+              <h2 className="text-3xl font-bold text-slate-900 mb-6">{heading}</h2>
               {paragraphs.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
             </div>
             <div className="grid grid-cols-2 gap-4">
-              <img
-                src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?q=80&w=1000&auto=format&fit=crop"
-                alt="Football"
-                className="w-full h-64 object-cover rounded-md shadow-lg hover:scale-105 transition-transform duration-500"
-              />
-              <img
-                src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?q=80&w=1000&auto=format&fit=crop"
-                alt="Cricket"
-                className="w-full h-64 object-cover rounded-md shadow-lg hover:scale-105 transition-transform duration-500 mt-8"
-              />
+              {images[0] && (
+                <img
+                  src={images[0]}
+                  alt="Sports highlight 1"
+                  className="w-full h-64 object-cover rounded-md shadow-lg hover:scale-105 transition-transform duration-500"
+                />
+              )}
+              {images[1] && (
+                <img
+                  src={images[1]}
+                  alt="Sports highlight 2"
+                  className="w-full h-64 object-cover rounded-md shadow-lg hover:scale-105 transition-transform duration-500 mt-8"
+                />
+              )}
             </div>
           </div>
         </div>

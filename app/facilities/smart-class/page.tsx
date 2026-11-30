@@ -1,26 +1,35 @@
 import React from "react";
 import { TenantPageShell } from "@/components/TenantPageShell";
 import { requireActiveSchool } from "@/lib/data/get-active-school";
+import { getSchoolPageContent } from "@/lib/data/school-repository";
 
 export default async function SmartClassPage() {
   const school = await requireActiveSchool();
+  const page = await getSchoolPageContent(school.id, "facilities-smart-class");
+  const heading = (page?.data?.heading as string | undefined) || "Interactive Learning";
+  const images = (page?.data?.images as string[] | undefined) ?? ["/facilities/smart class.jpg"];
+  const paragraphs = (page?.data?.paragraphs as string[] | undefined) ?? [
+    `Smart class — a digital initiative that makes learning visually appealing to the students at ${school.name} and thereby enhances their academic performance.`,
+    "Smart classroom facilities have been introduced as part of an innovative method of teaching. The programme which enables the use of digital resources in addition to the chalk and talk method of teaching has succeeded in capturing the interest & enthusiasm of students.",
+    "This multi-sensory learning experience improves academic performance and makes learning an enjoyable experience.",
+  ];
 
   return (
     <TenantPageShell school={school}>
       <section className="relative pt-32 pb-10 md:pt-40 md:pb-10 bg-dark-surface text-white overflow-hidden flex flex-col items-center justify-center border-b border-white/10">
         <div className="absolute inset-0 z-0">
           <img
-            src="/facilities/smart class.jpg"
+            src={page?.heroImage || "/facilities/smart class.jpg"}
             alt="Smart Class background"
             className="w-full h-full object-cover opacity-40"
           />
         </div>
         <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
           <h1 className="py-2 text-4xl sm:text-6xl md:text-8xl font-extrabold tracking-tighter mb-4 bg-clip-text text-transparent bg-white drop-shadow-lg">
-            Smart Class
+            {page?.title || "Smart Class"}
           </h1>
           <p className="text-lg md:text-2xl max-w-2xl mx-auto text-white font-medium tracking-tight drop-shadow-md">
-            Pioneering digital education for visually appealing and effective learning.
+            {page?.subtitle || "Pioneering digital education for visually appealing and effective learning."}
           </p>
         </div>
       </section>
@@ -30,22 +39,16 @@ export default async function SmartClassPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="relative rounded-md overflow-hidden shadow-2xl">
               <img
-                src="/facilities/smart class.jpg"
+                src={images[0] || "/facilities/smart class.jpg"}
                 alt="Smart Class"
                 className="w-full h-80 object-cover hover:scale-105 transition-transform duration-700"
               />
             </div>
             <div className="space-y-6 text-slate-600 text-lg leading-relaxed">
-              <h2 className="text-3xl font-bold text-slate-900 mb-6">Interactive Learning</h2>
-              <p>
-                Smart class — a digital initiative that makes learning visually appealing to the students at {school.name} and thereby enhances their academic performance.
-              </p>
-              <p>
-                Smart classroom facilities have been introduced as part of an innovative method of teaching. The programme which enables the use of digital resources in addition to the chalk and talk method of teaching has succeeded in capturing the interest &amp; enthusiasm of students.
-              </p>
-              <p>
-                This multi-sensory learning experience improves academic performance and makes learning an enjoyable experience.
-              </p>
+              <h2 className="text-3xl font-bold text-slate-900 mb-6">{heading}</h2>
+              {paragraphs.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
             </div>
           </div>
         </div>

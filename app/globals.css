@@ -73,3 +73,43 @@ body {
 .animate-float {
   animation: float 3s ease-in-out infinite;
 }
+
+/* Scoped Admin Dashboard Polish */
+.admin-shell input[type="text"],
+.admin-shell input[type="email"],
+.admin-shell input[type="password"],
+.admin-shell input[type="number"],
+.admin-shell input[type="url"],
+.admin-shell select,
+.admin-shell textarea {
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.admin-shell main input[type="text"]:focus,
+.admin-shell main input[type="email"]:focus,
+.admin-shell main input[type="password"]:focus,
+.admin-shell main input[type="number"]:focus,
+.admin-shell main input[type="url"]:focus,
+.admin-shell main select:focus,
+.admin-shell main textarea:focus {
+  outline: none;
+  border-color: #d97706;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+}
+
+.admin-sidebar-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.admin-sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.admin-sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 9999px;
+}
+
+.admin-sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.4);
+}

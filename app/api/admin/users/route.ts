@@ -51,11 +51,16 @@ export async function POST(request: NextRequest) {
     let userRecord;
     try {
       userRecord = await auth.getUserByEmail(parsed.data.email);
-    } catch {
-      return NextResponse.json(
-        { error: "No Firebase Auth user found with that email. Create the user in Firebase Auth first." },
-        { status: 404 }
-      );
+    } catch (err) {
+      const code = (err as { errorInfo?: { code?: string }; code?: string })?.errorInfo?.code
+        ?? (err as { code?: string })?.code;
+      if (code === "auth/user-not-found") {
+        return NextResponse.json(
+          { error: "No Firebase Auth user found with that email. Create the user in Firebase Auth first." },
+          { status: 404 }
+        );
+      }
+      throw err;
     }
 
     const db = getAdminFirestore();

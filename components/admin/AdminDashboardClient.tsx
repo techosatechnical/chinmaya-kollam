@@ -30,9 +30,616 @@ import {
   Building2,
   Globe,
   ChevronRight,
+  BookOpen,
+  History,
+  GraduationCap,
+  Award,
+  Sparkles,
+  BookMarked,
+  Trophy,
+  Wrench,
+  Bot,
 } from "lucide-react";
 
-type TabId = "branding" | "homepage" | "collections" | "submissions" | "admins";
+type TabId =
+  | "branding"
+  | "homepage"
+  | "overview"
+  | "beginning"
+  | "academics"
+  | "studentCouncil"
+  | "chinmayaBlossoms"
+  | "nep"
+  | "activities"
+  | "facilities"
+  | "innovation"
+  | "collections"
+  | "submissions"
+  | "admins";
+
+interface OverviewSectionDraft {
+  id: string;
+  title: string;
+  iconName: string;
+  content: string;
+  image: string;
+  color: string;
+  iconColor: string;
+}
+
+interface OverviewGalleryDraft {
+  src: string;
+  colSpan: string;
+  rowSpan: string;
+}
+
+interface OverviewPageDraft {
+  id: string;
+  title: string;
+  subtitle: string;
+  heroImage: string;
+  status: "draft" | "published";
+  data: {
+    sections: OverviewSectionDraft[];
+    galleryImages: OverviewGalleryDraft[];
+  };
+}
+
+const DEFAULT_OVERVIEW_PAGE: OverviewPageDraft = {
+  id: "about-overview",
+  title: "ABOUT US",
+  subtitle: "",
+  heroImage: "/image/about2.webp",
+  status: "published",
+  data: {
+    sections: [],
+    galleryImages: [],
+  },
+};
+
+interface BeginningChapterDraft {
+  year: string;
+  label: string;
+  date: string;
+  headline: string;
+  body: string;
+  accent: string;
+  milestone: boolean;
+}
+
+interface BeginningPageDraft {
+  id: string;
+  title: string;
+  subtitle: string;
+  heroImage: string;
+  status: "draft" | "published";
+  data: {
+    foundingDateLabel: string;
+    quoteHeadline: string;
+    quoteHighlight: string;
+    quoteBody: string;
+    chapters: BeginningChapterDraft[];
+  };
+}
+
+const DEFAULT_BEGINNING_PAGE: BeginningPageDraft = {
+  id: "about-beginning",
+  title: "ORIGIN",
+  subtitle: "",
+  heroImage: "/image/about2.webp",
+  status: "published",
+  data: {
+    foundingDateLabel: "",
+    quoteHeadline: "",
+    quoteHighlight: "",
+    quoteBody: "",
+    chapters: [],
+  },
+};
+
+interface AcademicStageDraft {
+  id: string;
+  name: string;
+  age: string;
+  desc: string;
+  iconName: string;
+  color: string;
+  bg: string;
+  border: string;
+}
+
+interface AcademicsPageDraft {
+  id: string;
+  title: string;
+  subtitle: string;
+  heroImage: string;
+  status: "draft" | "published";
+  data: {
+    curriculumTitle: string;
+    curriculumBody: string;
+    affiliationRegNo: string;
+    curriculumImage: string;
+    stagesSubtitle: string;
+    stages: AcademicStageDraft[];
+    fillerImage: string;
+    fillerText: string;
+  };
+}
+
+const DEFAULT_ACADEMICS_PAGE: AcademicsPageDraft = {
+  id: "academics-overview",
+  title: "ACADEMICS",
+  subtitle: "Central Board of Secondary Education",
+  heroImage: "/image/academics.webp",
+  status: "published",
+  data: {
+    curriculumTitle: "Central Board of Secondary Education",
+    curriculumBody: "",
+    affiliationRegNo: "",
+    curriculumImage: "/image/academics2.jpg",
+    stagesSubtitle: "",
+    stages: [],
+    fillerImage: "/image/academic.jfif",
+    fillerText: "Excellence in every step of the journey.",
+  },
+};
+
+interface StudentCouncilPageDraft {
+  id: string;
+  title: string;
+  heroImage: string;
+  status: "draft" | "published";
+  data: {
+    quote: string;
+    paragraphs: string[];
+    roles: string[];
+    closingNote: string;
+  };
+}
+
+const DEFAULT_STUDENT_COUNCIL_PAGE: StudentCouncilPageDraft = {
+  id: "student-council",
+  title: "Student Council",
+  heroImage: "/image/students council.jpeg",
+  status: "published",
+  data: {
+    quote: "",
+    paragraphs: [],
+    roles: [],
+    closingNote: "",
+  },
+};
+
+interface ChinmayaBlossomsPageDraft {
+  id: string;
+  title: string;
+  heroImage: string;
+  status: "draft" | "published";
+  data: {
+    heading: string;
+    paragraphs: string[];
+    image: string;
+  };
+}
+
+const DEFAULT_CHINMAYA_BLOSSOMS_PAGE: ChinmayaBlossomsPageDraft = {
+  id: "chinmaya-blossoms",
+  title: "Chinmaya Blossoms",
+  heroImage: "/image/chinmaya blossom.jpeg",
+  status: "published",
+  data: {
+    heading: "Initiating Tiny Buds",
+    paragraphs: [],
+    image: "/image/chinmaya blossom1.jpeg",
+  },
+};
+
+interface NepItemDraft {
+  id: string;
+  src: string;
+  alt: string;
+}
+
+interface NepPageDraft {
+  id: string;
+  title: string;
+  subtitle: string;
+  heroImage: string;
+  status: "draft" | "published";
+  data: {
+    items: NepItemDraft[];
+  };
+}
+
+const DEFAULT_NEP_PAGE: NepPageDraft = {
+  id: "nep",
+  title: "National Education Policy",
+  subtitle: "Innovating the future of education with modern teaching practices.",
+  heroImage: "/image/NEP1.jpeg",
+  status: "published",
+  data: {
+    items: [],
+  },
+};
+
+type ActivityPageId =
+  | "activities-sports"
+  | "activities-scouts"
+  | "activities-co-curricular"
+  | "activities-karate-chess"
+  | "activities-arts";
+
+interface ActivityPageDraft {
+  id: ActivityPageId;
+  title: string;
+  subtitle: string;
+  heroImage: string;
+  status: "draft" | "published";
+  data: {
+    heading: string;
+    paragraphs: string[];
+    images: string[];
+  };
+}
+
+const ACTIVITY_PAGE_META: Record<
+  ActivityPageId,
+  { label: string; route: string; defaults: ActivityPageDraft }
+> = {
+  "activities-sports": {
+    label: "Sports Team",
+    route: "/activities/sports",
+    defaults: {
+      id: "activities-sports",
+      title: "Sports Team",
+      subtitle: "Moulding excellent sportspersons through dedication and teamwork.",
+      heroImage:
+        "https://images.stockcake.com/public/b/2/b/b2b36ee9-429a-485b-bd61-7f6531cc6fee_large/sunset-soccer-team-stockcake.jpg",
+      status: "published",
+      data: {
+        heading: "Athletic Excellence",
+        paragraphs: [
+          "Our Vidyalaya moulds excellent sportspersons with strong teams marking their presence in inter-school matches.",
+          "We believe that physical education is a vital part of holistic development, teaching our students the value of discipline, resilience, and teamwork.",
+        ],
+        images: [
+          "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?q=80&w=1000&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1531415074968-036ba1b575da?q=80&w=1000&auto=format&fit=crop",
+        ],
+      },
+    },
+  },
+  "activities-scouts": {
+    label: "Scouts & Guides",
+    route: "/activities/scouts",
+    defaults: {
+      id: "activities-scouts",
+      title: "Scouts & Guides",
+      subtitle: "Building character, leadership, and a sense of service to the nation.",
+      heroImage: "https://twss.edu.in/wp-content/uploads/2024/11/Scout-Guides-1.webp",
+      status: "published",
+      data: {
+        heading: "Be Prepared",
+        paragraphs: [
+          "The Scout and Guide unit functions with energy, discipline, and community spirit.",
+          "Students participate in camps, leadership activities, and national service initiatives.",
+        ],
+        images: [
+          "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=1000&auto=format&fit=crop",
+          "https://jsspshsr.com/wp-content/uploads/2022/03/DSCN0059-scaled.jpg",
+        ],
+      },
+    },
+  },
+  "activities-co-curricular": {
+    label: "Co-curricular",
+    route: "/activities/co-curricular",
+    defaults: {
+      id: "activities-co-curricular",
+      title: "Co-curricular Activities",
+      subtitle: "Fostering creativity, critical thinking, and holistic development.",
+      heroImage:
+        "https://www.theasianschool.net/blog/wp-content/uploads/2019/06/Importance-of-Co-Curricular-Activities-in-School.jpg",
+      status: "published",
+      data: {
+        heading: "Beyond the Classroom",
+        paragraphs: [
+          "We strongly believe that education extends beyond the four walls of a classroom. Our wide array of co-curricular activities ensures that every child discovers their unique talents.",
+          "From literary clubs and debates to science exhibitions and environmental clubs, we provide platforms for students to explore their interests, build confidence, and develop essential life skills.",
+        ],
+        images: [
+          "https://images.unsplash.com/photo-1544531586-fde5298cdd40?q=80&w=1000&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1564069114553-7215e1ff1890?q=80&w=1000&auto=format&fit=crop",
+        ],
+      },
+    },
+  },
+  "activities-karate-chess": {
+    label: "Karate & Chess",
+    route: "/activities/karate-chess",
+    defaults: {
+      id: "activities-karate-chess",
+      title: "Karate & Chess",
+      subtitle: "Mastering the mind and the body through focus and discipline.",
+      heroImage:
+        "https://images.unsplash.com/photo-1580541832626-2a7131ee809f?q=80&w=2000&auto=format&fit=crop",
+      status: "published",
+      data: {
+        heading: "Mental & Physical Agility",
+        paragraphs: [
+          "Our specialized Karate and Chess programs are designed to sharpen both physical reflexes and mental acuity. These activities teach students patience, strategy, and self-defense.",
+          "Through regular practice, students learn to focus under pressure, anticipate challenges, and develop inner confidence and discipline.",
+        ],
+        images: [
+          "https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=1000&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1529699211952-734e80c4d42b?q=80&w=1000&auto=format&fit=crop",
+        ],
+      },
+    },
+  },
+  "activities-arts": {
+    label: "Arts & Culture",
+    route: "/activities/arts",
+    defaults: {
+      id: "activities-arts",
+      title: "Arts & Culture",
+      subtitle: "Celebrating creativity, expression, and our rich cultural heritage.",
+      heroImage:
+        "https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?q=80&w=2000&auto=format&fit=crop",
+      status: "published",
+      data: {
+        heading: "A Canvas of Expression",
+        paragraphs: [
+          "Our Arts & Culture programs provide a vibrant platform for students to express their creativity through painting, classical dance, music, and theatre.",
+          "By engaging with various art forms, students preserve traditional heritage while developing aesthetics, emotional intelligence, and cultural awareness.",
+        ],
+        images: [
+          "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=1000&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=1000&auto=format&fit=crop",
+        ],
+      },
+    },
+  },
+};
+
+type FacilityPageId =
+  | "facilities-library"
+  | "facilities-smart-class"
+  | "facilities-labs"
+  | "facilities-kindergarten"
+  | "facilities-sports-games"
+  | "facilities-chinmaya-blossoms";
+
+interface FacilityLabDraft {
+  title: string;
+  image: string;
+  description: string;
+}
+
+interface FacilityPageDraft {
+  id: FacilityPageId;
+  title: string;
+  subtitle: string;
+  heroImage: string;
+  status: "draft" | "published";
+  data: {
+    heading: string;
+    paragraphs: string[];
+    images: string[];
+    labs: FacilityLabDraft[];
+  };
+}
+
+const FACILITY_PAGE_META: Record<
+  FacilityPageId,
+  { label: string; route: string; defaults: FacilityPageDraft }
+> = {
+  "facilities-library": {
+    label: "Library",
+    route: "/facilities/library",
+    defaults: {
+      id: "facilities-library",
+      title: "Library",
+      subtitle: "“Reading Maketh a Man full.”",
+      heroImage: "/facilities/library.jpg",
+      status: "published",
+      data: {
+        heading: "A World of Knowledge",
+        paragraphs: [
+          "The Vidyalaya library serves as a hub of curiosity and learning.",
+          "The library is updated every academic year and leads all the children to the path of reading.",
+        ],
+        images: ["/facilities/library.jpg"],
+        labs: [],
+      },
+    },
+  },
+  "facilities-smart-class": {
+    label: "Smart Class",
+    route: "/facilities/smart-class",
+    defaults: {
+      id: "facilities-smart-class",
+      title: "Smart Class",
+      subtitle: "Pioneering digital education for visually appealing and effective learning.",
+      heroImage: "/facilities/smart class.jpg",
+      status: "published",
+      data: {
+        heading: "Interactive Learning",
+        paragraphs: [
+          "Smart class — a digital initiative that makes learning visually appealing and enhances academic performance.",
+          "Smart classroom facilities enable the use of digital resources alongside traditional teaching.",
+        ],
+        images: ["/facilities/smart class.jpg"],
+        labs: [],
+      },
+    },
+  },
+  "facilities-labs": {
+    label: "Labs",
+    route: "/facilities/labs",
+    defaults: {
+      id: "facilities-labs",
+      title: "Laboratories",
+      subtitle: "Hands-on learning with scientifically advanced infrastructure.",
+      heroImage: "/facilities/chem lab.jpeg",
+      status: "published",
+      data: {
+        heading: "",
+        paragraphs: [],
+        images: [],
+        labs: [],
+      },
+    },
+  },
+  "facilities-kindergarten": {
+    label: "Kindergarten",
+    route: "/facilities/kindergarten",
+    defaults: {
+      id: "facilities-kindergarten",
+      title: "Kindergarten",
+      subtitle: "Providing a strong foundation for kids to develop their innate talents.",
+      heroImage: "/facilities/kindergarden.jpg",
+      status: "published",
+      data: {
+        heading: "A Strong Foundation",
+        paragraphs: [
+          "The play school of the Vidyalaya initiates tiny buds to an atmosphere of fun filled learning.",
+          "The Kindergarten provides a strong foundation for kids to move further and develop their innate talents and skills.",
+        ],
+        images: ["/facilities/kindergarden.jpg"],
+        labs: [],
+      },
+    },
+  },
+  "facilities-sports-games": {
+    label: "Sports & Games",
+    route: "/facilities/sports-games",
+    defaults: {
+      id: "facilities-sports-games",
+      title: "Sports & Games",
+      subtitle: "Cultivating physical fitness, teamwork, and competitive spirit.",
+      heroImage: "/facilities/sportsday.jpg",
+      status: "published",
+      data: {
+        heading: "Excellence on the Field",
+        paragraphs: [
+          "Dedicated to moulding excellent sports persons through discipline, resilience, and teamwork.",
+          "Expansive grounds and dedicated coaches ensure every student has the opportunity to shine.",
+        ],
+        images: ["/facilities/sports.jfif", "/facilities/sports.jpeg"],
+        labs: [],
+      },
+    },
+  },
+  "facilities-chinmaya-blossoms": {
+    label: "Chinmaya Blossoms (Pre-KG)",
+    route: "/facilities/chinmaya-blossoms",
+    defaults: {
+      id: "facilities-chinmaya-blossoms",
+      title: "Chinmaya Blossoms (Pre-KG)",
+      subtitle: "Initiating tiny buds to an atmosphere of fun filled learning.",
+      heroImage: "/facilities/pre kg.jpg",
+      status: "published",
+      data: {
+        heading: "Joyful Beginnings",
+        paragraphs: [
+          "Chinmaya Blossom… The play school of the Vidyalaya initiates tiny buds to an atmosphere of fun filled learning.",
+          "Features specialized play areas and interactive teaching methodologies tailored to early childhood development.",
+        ],
+        images: ["/facilities/pre kg.jpg"],
+        labs: [],
+      },
+    },
+  },
+};
+
+type InnovationPageId =
+  | "innovation-csrs"
+  | "innovation-ai-robotics"
+  | "innovation-ai-teachers";
+
+interface InnovationImageDraft {
+  id: string;
+  src: string;
+  title: string;
+}
+
+interface InnovationPageDraft {
+  id: InnovationPageId;
+  title: string;
+  subtitle: string;
+  heroImage: string;
+  badge: string;
+  status: "draft" | "published";
+  data: {
+    body: string;
+    heading: string;
+    description: string;
+    images: InnovationImageDraft[];
+  };
+}
+
+const INNOVATION_PAGE_META: Record<
+  InnovationPageId,
+  { label: string; route: string; defaults: InnovationPageDraft }
+> = {
+  "innovation-csrs": {
+    label: "CSRS",
+    route: "/innovation-hub/csrs",
+    defaults: {
+      id: "innovation-csrs",
+      title: "CSRS",
+      subtitle: "Chinmaya Social Responsibility Scheme",
+      heroImage: "/image/about3.webp",
+      badge: "Innovation Hub",
+      status: "published",
+      data: {
+        body: "",
+        heading: "",
+        description: "",
+        images: [],
+      },
+    },
+  },
+  "innovation-ai-robotics": {
+    label: "AI & Robotics",
+    route: "/innovation-hub/ai-robotics",
+    defaults: {
+      id: "innovation-ai-robotics",
+      title: "AI & Robotics",
+      subtitle:
+        "Empowering students with cutting-edge skills in Artificial Intelligence and Robotics to build the future.",
+      heroImage: "/image/AI and robotics.jpeg",
+      badge: "Innovation Hub",
+      status: "published",
+      data: {
+        body: "",
+        heading: "Preparing for Tomorrow",
+        description: "",
+        images: [],
+      },
+    },
+  },
+  "innovation-ai-teachers": {
+    label: "AI Trained Teachers",
+    route: "/innovation-hub/ai-teachers",
+    defaults: {
+      id: "innovation-ai-teachers",
+      title: "AI Trained Teachers",
+      subtitle:
+        "Educators equipped with modern AI tools for a transformative learning experience.",
+      heroImage: "/image/ai trained teachers.jpeg",
+      badge: "Innovation Hub",
+      status: "published",
+      data: {
+        body: "",
+        heading: "Empowering Educators",
+        description: "",
+        images: [],
+      },
+    },
+  },
+};
 
 interface SessionResponse {
   admin: AdminUserRecord;
@@ -48,6 +655,42 @@ const TAB_META: Record<TabId, { title: string; subtitle: string }> = {
   homepage: {
     title: "Homepage Sections",
     subtitle: "Toggle homepage blocks, update hero media, vision/mission, and facility cards.",
+  },
+  overview: {
+    title: "Overview Page (/about/overview)",
+    subtitle: "Edit the About Overview hero, narrative sections, and campus gallery images.",
+  },
+  beginning: {
+    title: "Beginning Page (/about/beginning)",
+    subtitle: "Edit the Origin & Beginning hero, founding quote, and timeline chapters.",
+  },
+  academics: {
+    title: "Academic Page (/about/academic & /academics)",
+    subtitle: "Edit curriculum overview, affiliation number, academic stages, and images.",
+  },
+  studentCouncil: {
+    title: "Student Council (/academics/student-council)",
+    subtitle: "Edit the Student Council hero, quote, paragraphs, council roles, and closing note.",
+  },
+  chinmayaBlossoms: {
+    title: "Chinmaya Blossoms (/academics/chinmaya-blossoms)",
+    subtitle: "Edit the Chinmaya Blossoms play school hero, heading, image, and paragraphs.",
+  },
+  nep: {
+    title: "NEP Page (/academics/nep)",
+    subtitle: "Edit the National Education Policy hero and gallery images.",
+  },
+  activities: {
+    title: "Activities Pages",
+    subtitle: "Edit Sports Team, Scouts & Guides, Co-curricular, Karate & Chess, and Arts & Culture.",
+  },
+  facilities: {
+    title: "Facilities Pages",
+    subtitle: "Edit Library, Smart Class, Labs, Kindergarten, Sports & Games, and Chinmaya Blossoms.",
+  },
+  innovation: {
+    title: "Innovation Hub Pages",
+    subtitle: "Edit CSRS, AI & Robotics, and AI Trained Teachers.",
   },
   collections: {
     title: "Content Collections",
@@ -80,7 +723,32 @@ export function AdminDashboardClient() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const [schoolConfig, setSchoolConfig] = useState<SchoolConfig | null>(null);
+  const [overviewPage, setOverviewPage] = useState<OverviewPageDraft>(DEFAULT_OVERVIEW_PAGE);
+  const [beginningPage, setBeginningPage] = useState<BeginningPageDraft>(DEFAULT_BEGINNING_PAGE);
+  const [academicsPage, setAcademicsPage] = useState<AcademicsPageDraft>(DEFAULT_ACADEMICS_PAGE);
+  const [studentCouncilPage, setStudentCouncilPage] = useState<StudentCouncilPageDraft>(
+    DEFAULT_STUDENT_COUNCIL_PAGE
+  );
+  const [chinmayaBlossomsPage, setChinmayaBlossomsPage] = useState<ChinmayaBlossomsPageDraft>(
+    DEFAULT_CHINMAYA_BLOSSOMS_PAGE
+  );
+  const [nepPage, setNepPage] = useState<NepPageDraft>(DEFAULT_NEP_PAGE);
+  const [activeActivityId, setActiveActivityId] = useState<ActivityPageId>("activities-sports");
+  const [activityPage, setActivityPage] = useState<ActivityPageDraft>(
+    ACTIVITY_PAGE_META["activities-sports"].defaults
+  );
+  const [activeFacilityId, setActiveFacilityId] = useState<FacilityPageId>("facilities-library");
+  const [facilityPage, setFacilityPage] = useState<FacilityPageDraft>(
+    FACILITY_PAGE_META["facilities-library"].defaults
+  );
+  const [activeInnovationId, setActiveInnovationId] =
+    useState<InnovationPageId>("innovation-csrs");
+  const [innovationPage, setInnovationPage] = useState<InnovationPageDraft>(
+    INNOVATION_PAGE_META["innovation-csrs"].defaults
+  );
   const [activeCollection, setActiveCollection] = useState<CollectionName>("announcements");
+  const [peopleKindFilter, setPeopleKindFilter] = useState<string>("all");
+  const [peopleSearch, setPeopleSearch] = useState<string>("");
   const [collectionItems, setCollectionItems] = useState<Array<Record<string, unknown>>>([]);
   const [editingItem, setEditingItem] = useState<Record<string, unknown> | null>(null);
   const [showNewForm, setShowNewForm] = useState(false);
@@ -142,7 +810,7 @@ export function AdminDashboardClient() {
         if (data.schools.length > 0) {
           const preferred =
             data.currentHostSchoolId &&
-            data.schools.some((s) => s.id === data.currentHostSchoolId)
+              data.schools.some((s) => s.id === data.currentHostSchoolId)
               ? data.currentHostSchoolId
               : data.schools[0]!.id;
           setSelectedSchoolId((prev) => prev ?? preferred);
@@ -171,7 +839,264 @@ export function AdminDashboardClient() {
       };
       setSchoolConfig(cfgRes.config);
 
-      if (activeTab === "collections") {
+      if (activeTab === "overview") {
+        const pagesRes = (await authedFetch(
+          `/api/admin/schools/${selectedSchoolId}/items?collection=pages`
+        )) as { items: Array<Record<string, unknown>> };
+        const found = pagesRes.items.find((p) => p.id === "about-overview");
+        if (found) {
+          const rawData = (found.data ?? {}) as {
+            sections?: OverviewSectionDraft[];
+            galleryImages?: OverviewGalleryDraft[];
+          };
+          setOverviewPage({
+            id: "about-overview",
+            title: String(found.title || "ABOUT US"),
+            subtitle: String(found.subtitle || ""),
+            heroImage: String(found.heroImage || "/image/about2.webp"),
+            status: found.status === "draft" ? "draft" : "published",
+            data: {
+              sections: Array.isArray(rawData.sections) ? rawData.sections : [],
+              galleryImages: Array.isArray(rawData.galleryImages) ? rawData.galleryImages : [],
+            },
+          });
+        } else {
+          setOverviewPage(DEFAULT_OVERVIEW_PAGE);
+        }
+      } else if (activeTab === "beginning") {
+        const pagesRes = (await authedFetch(
+          `/api/admin/schools/${selectedSchoolId}/items?collection=pages`
+        )) as { items: Array<Record<string, unknown>> };
+        const found = pagesRes.items.find((p) => p.id === "about-beginning");
+        if (found) {
+          const rawData = (found.data ?? {}) as {
+            foundingDateLabel?: string;
+            quoteHeadline?: string;
+            quoteHighlight?: string;
+            quoteBody?: string;
+            chapters?: BeginningChapterDraft[];
+          };
+          setBeginningPage({
+            id: "about-beginning",
+            title: String(found.title || "ORIGIN"),
+            subtitle: String(found.subtitle || ""),
+            heroImage: String(found.heroImage || "/image/about2.webp"),
+            status: found.status === "draft" ? "draft" : "published",
+            data: {
+              foundingDateLabel: String(rawData.foundingDateLabel || ""),
+              quoteHeadline: String(rawData.quoteHeadline || ""),
+              quoteHighlight: String(rawData.quoteHighlight || ""),
+              quoteBody: String(rawData.quoteBody || ""),
+              chapters: Array.isArray(rawData.chapters) ? rawData.chapters : [],
+            },
+          });
+        } else {
+          setBeginningPage(DEFAULT_BEGINNING_PAGE);
+        }
+      } else if (activeTab === "academics") {
+        const pagesRes = (await authedFetch(
+          `/api/admin/schools/${selectedSchoolId}/items?collection=pages`
+        )) as { items: Array<Record<string, unknown>> };
+        const found = pagesRes.items.find((p) => p.id === "academics-overview");
+        if (found) {
+          const rawData = (found.data ?? {}) as {
+            curriculumTitle?: string;
+            curriculumBody?: string;
+            affiliationRegNo?: string;
+            curriculumImage?: string;
+            stagesSubtitle?: string;
+            stages?: AcademicStageDraft[];
+            fillerImage?: string;
+            fillerText?: string;
+          };
+          setAcademicsPage({
+            id: "academics-overview",
+            title: String(found.title || "ACADEMICS"),
+            subtitle: String(found.subtitle || ""),
+            heroImage: String(found.heroImage || "/image/academics.webp"),
+            status: found.status === "draft" ? "draft" : "published",
+            data: {
+              curriculumTitle: String(rawData.curriculumTitle || ""),
+              curriculumBody: String(rawData.curriculumBody || ""),
+              affiliationRegNo: String(rawData.affiliationRegNo || ""),
+              curriculumImage: String(rawData.curriculumImage || "/image/academics2.jpg"),
+              stagesSubtitle: String(rawData.stagesSubtitle || ""),
+              stages: Array.isArray(rawData.stages) ? rawData.stages : [],
+              fillerImage: String(rawData.fillerImage || "/image/academic.jfif"),
+              fillerText: String(rawData.fillerText || ""),
+            },
+          });
+        } else {
+          setAcademicsPage(DEFAULT_ACADEMICS_PAGE);
+        }
+      } else if (activeTab === "studentCouncil") {
+        const pagesRes = (await authedFetch(
+          `/api/admin/schools/${selectedSchoolId}/items?collection=pages`
+        )) as { items: Array<Record<string, unknown>> };
+        const found = pagesRes.items.find((p) => p.id === "student-council");
+        if (found) {
+          const rawData = (found.data ?? {}) as {
+            quote?: string;
+            paragraphs?: string[];
+            roles?: string[];
+            closingNote?: string;
+          };
+          setStudentCouncilPage({
+            id: "student-council",
+            title: String(found.title || "Student Council"),
+            heroImage: String(found.heroImage || "/image/students council.jpeg"),
+            status: found.status === "draft" ? "draft" : "published",
+            data: {
+              quote: String(rawData.quote || ""),
+              paragraphs: Array.isArray(rawData.paragraphs) ? rawData.paragraphs : [],
+              roles: Array.isArray(rawData.roles) ? rawData.roles : [],
+              closingNote: String(rawData.closingNote || ""),
+            },
+          });
+        } else {
+          setStudentCouncilPage(DEFAULT_STUDENT_COUNCIL_PAGE);
+        }
+      } else if (activeTab === "chinmayaBlossoms") {
+        const pagesRes = (await authedFetch(
+          `/api/admin/schools/${selectedSchoolId}/items?collection=pages`
+        )) as { items: Array<Record<string, unknown>> };
+        const found = pagesRes.items.find((p) => p.id === "chinmaya-blossoms");
+        if (found) {
+          const rawData = (found.data ?? {}) as {
+            heading?: string;
+            paragraphs?: string[];
+            image?: string;
+          };
+          setChinmayaBlossomsPage({
+            id: "chinmaya-blossoms",
+            title: String(found.title || "Chinmaya Blossoms"),
+            heroImage: String(found.heroImage || "/image/chinmaya blossom.jpeg"),
+            status: found.status === "draft" ? "draft" : "published",
+            data: {
+              heading: String(rawData.heading || "Initiating Tiny Buds"),
+              paragraphs: Array.isArray(rawData.paragraphs) ? rawData.paragraphs : [],
+              image: String(rawData.image || "/image/chinmaya blossom1.jpeg"),
+            },
+          });
+        } else {
+          setChinmayaBlossomsPage(DEFAULT_CHINMAYA_BLOSSOMS_PAGE);
+        }
+      } else if (activeTab === "nep") {
+        const pagesRes = (await authedFetch(
+          `/api/admin/schools/${selectedSchoolId}/items?collection=pages`
+        )) as { items: Array<Record<string, unknown>> };
+        const found = pagesRes.items.find((p) => p.id === "nep");
+        if (found) {
+          const rawData = (found.data ?? {}) as {
+            items?: NepItemDraft[];
+          };
+          setNepPage({
+            id: "nep",
+            title: String(found.title || "National Education Policy"),
+            subtitle: String(
+              found.subtitle ||
+              "Innovating the future of education with modern teaching practices."
+            ),
+            heroImage: String(found.heroImage || "/image/NEP1.jpeg"),
+            status: found.status === "draft" ? "draft" : "published",
+            data: {
+              items: Array.isArray(rawData.items) ? rawData.items : [],
+            },
+          });
+        } else {
+          setNepPage(DEFAULT_NEP_PAGE);
+        }
+      } else if (activeTab === "activities") {
+        const pagesRes = (await authedFetch(
+          `/api/admin/schools/${selectedSchoolId}/items?collection=pages`
+        )) as { items: Array<Record<string, unknown>> };
+        const found = pagesRes.items.find((p) => p.id === activeActivityId);
+        const def = ACTIVITY_PAGE_META[activeActivityId].defaults;
+        if (found) {
+          const rawData = (found.data ?? {}) as {
+            heading?: string;
+            paragraphs?: string[];
+            images?: string[];
+          };
+          setActivityPage({
+            id: activeActivityId,
+            title: String(found.title || def.title),
+            subtitle: String(found.subtitle || def.subtitle),
+            heroImage: String(found.heroImage || def.heroImage),
+            status: found.status === "draft" ? "draft" : "published",
+            data: {
+              heading: String(rawData.heading || def.data.heading),
+              paragraphs: Array.isArray(rawData.paragraphs)
+                ? rawData.paragraphs
+                : def.data.paragraphs,
+              images: Array.isArray(rawData.images) ? rawData.images : def.data.images,
+            },
+          });
+        } else {
+          setActivityPage(def);
+        }
+      } else if (activeTab === "facilities") {
+        const pagesRes = (await authedFetch(
+          `/api/admin/schools/${selectedSchoolId}/items?collection=pages`
+        )) as { items: Array<Record<string, unknown>> };
+        const found = pagesRes.items.find((p) => p.id === activeFacilityId);
+        const def = FACILITY_PAGE_META[activeFacilityId].defaults;
+        if (found) {
+          const rawData = (found.data ?? {}) as {
+            heading?: string;
+            paragraphs?: string[];
+            images?: string[];
+            labs?: FacilityLabDraft[];
+          };
+          setFacilityPage({
+            id: activeFacilityId,
+            title: String(found.title || def.title),
+            subtitle: String(found.subtitle || def.subtitle),
+            heroImage: String(found.heroImage || def.heroImage),
+            status: found.status === "draft" ? "draft" : "published",
+            data: {
+              heading: String(rawData.heading || def.data.heading),
+              paragraphs: Array.isArray(rawData.paragraphs)
+                ? rawData.paragraphs
+                : def.data.paragraphs,
+              images: Array.isArray(rawData.images) ? rawData.images : def.data.images,
+              labs: Array.isArray(rawData.labs) ? rawData.labs : def.data.labs,
+            },
+          });
+        } else {
+          setFacilityPage(def);
+        }
+      } else if (activeTab === "innovation") {
+        const pagesRes = (await authedFetch(
+          `/api/admin/schools/${selectedSchoolId}/items?collection=pages`
+        )) as { items: Array<Record<string, unknown>> };
+        const found = pagesRes.items.find((p) => p.id === activeInnovationId);
+        const def = INNOVATION_PAGE_META[activeInnovationId].defaults;
+        if (found) {
+          const rawData = (found.data ?? {}) as {
+            body?: string;
+            heading?: string;
+            description?: string;
+            images?: InnovationImageDraft[];
+          };
+          setInnovationPage({
+            id: activeInnovationId,
+            title: String(found.title || def.title),
+            subtitle: String(found.subtitle || def.subtitle),
+            heroImage: String(found.heroImage || def.heroImage),
+            badge: String(found.badge || def.badge),
+            status: found.status === "draft" ? "draft" : "published",
+            data: {
+              body: String(rawData.body || ""),
+              heading: String(rawData.heading || def.data.heading),
+              description: String(rawData.description || ""),
+              images: Array.isArray(rawData.images) ? rawData.images : [],
+            },
+          });
+        } else {
+          setInnovationPage(def);
+        }
+      } else if (activeTab === "collections") {
         const itemsRes = (await authedFetch(
           `/api/admin/schools/${selectedSchoolId}/items?collection=${activeCollection}`
         )) as { items: Array<Record<string, unknown>> };
@@ -195,7 +1120,7 @@ export function AdminDashboardClient() {
     } finally {
       setBusy(false);
     }
-  }, [user, selectedSchoolId, activeTab, activeCollection, adminRole, authedFetch]);
+  }, [user, selectedSchoolId, activeTab, activeCollection, activeActivityId, activeFacilityId, activeInnovationId, adminRole, authedFetch]);
 
   useEffect(() => {
     if (!user || !selectedSchoolId) return;
@@ -240,6 +1165,258 @@ export function AdminDashboardClient() {
       setFeedback({
         type: "err",
         text: err instanceof Error ? err.message : "Save failed",
+      });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleSaveOverviewPage = async () => {
+    if (!selectedSchoolId) return;
+    setBusy(true);
+    setFeedback(null);
+    try {
+      await authedFetch(`/api/admin/schools/${selectedSchoolId}/items`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          collection: "pages",
+          item: overviewPage,
+        }),
+      });
+      await loadSchoolData();
+      setFeedback({
+        type: "ok",
+        text: "Saved Overview Page (/about/overview) & revalidated cache.",
+      });
+    } catch (err) {
+      setFeedback({
+        type: "err",
+        text: err instanceof Error ? err.message : "Failed to save Overview Page",
+      });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleSaveBeginningPage = async () => {
+    if (!selectedSchoolId) return;
+    setBusy(true);
+    setFeedback(null);
+    try {
+      await authedFetch(`/api/admin/schools/${selectedSchoolId}/items`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          collection: "pages",
+          item: beginningPage,
+        }),
+      });
+      await loadSchoolData();
+      setFeedback({
+        type: "ok",
+        text: "Saved Beginning Page (/about/beginning) & revalidated cache.",
+      });
+    } catch (err) {
+      setFeedback({
+        type: "err",
+        text: err instanceof Error ? err.message : "Failed to save Beginning Page",
+      });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleSaveAcademicsPage = async () => {
+    if (!selectedSchoolId) return;
+    setBusy(true);
+    setFeedback(null);
+    try {
+      await authedFetch(`/api/admin/schools/${selectedSchoolId}/items`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          collection: "pages",
+          item: academicsPage,
+        }),
+      });
+      await loadSchoolData();
+      setFeedback({
+        type: "ok",
+        text: "Saved Academic Page (/about/academic) & revalidated cache.",
+      });
+    } catch (err) {
+      setFeedback({
+        type: "err",
+        text: err instanceof Error ? err.message : "Failed to save Academic Page",
+      });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleSaveStudentCouncilPage = async () => {
+    if (!selectedSchoolId) return;
+    setBusy(true);
+    setFeedback(null);
+    try {
+      await authedFetch(`/api/admin/schools/${selectedSchoolId}/items`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          collection: "pages",
+          item: studentCouncilPage,
+        }),
+      });
+      await loadSchoolData();
+      setFeedback({
+        type: "ok",
+        text: "Saved Student Council (/academics/student-council) & revalidated cache.",
+      });
+    } catch (err) {
+      setFeedback({
+        type: "err",
+        text: err instanceof Error ? err.message : "Failed to save Student Council Page",
+      });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleSaveChinmayaBlossomsPage = async () => {
+    if (!selectedSchoolId) return;
+    setBusy(true);
+    setFeedback(null);
+    try {
+      await authedFetch(`/api/admin/schools/${selectedSchoolId}/items`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          collection: "pages",
+          item: chinmayaBlossomsPage,
+        }),
+      });
+      await loadSchoolData();
+      setFeedback({
+        type: "ok",
+        text: "Saved Chinmaya Blossoms (/academics/chinmaya-blossoms) & revalidated cache.",
+      });
+    } catch (err) {
+      setFeedback({
+        type: "err",
+        text: err instanceof Error ? err.message : "Failed to save Chinmaya Blossoms Page",
+      });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleSaveNepPage = async () => {
+    if (!selectedSchoolId) return;
+    setBusy(true);
+    setFeedback(null);
+    try {
+      await authedFetch(`/api/admin/schools/${selectedSchoolId}/items`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          collection: "pages",
+          item: nepPage,
+        }),
+      });
+      await loadSchoolData();
+      setFeedback({
+        type: "ok",
+        text: "Saved NEP Page (/academics/nep) & revalidated cache.",
+      });
+    } catch (err) {
+      setFeedback({
+        type: "err",
+        text: err instanceof Error ? err.message : "Failed to save NEP Page",
+      });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleSaveActivityPage = async () => {
+    if (!selectedSchoolId) return;
+    setBusy(true);
+    setFeedback(null);
+    try {
+      await authedFetch(`/api/admin/schools/${selectedSchoolId}/items`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          collection: "pages",
+          item: activityPage,
+        }),
+      });
+      await loadSchoolData();
+      setFeedback({
+        type: "ok",
+        text: `Saved ${ACTIVITY_PAGE_META[activeActivityId].label} (${ACTIVITY_PAGE_META[activeActivityId].route}) & revalidated cache.`,
+      });
+    } catch (err) {
+      setFeedback({
+        type: "err",
+        text: err instanceof Error ? err.message : "Failed to save Activity Page",
+      });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleSaveFacilityPage = async () => {
+    if (!selectedSchoolId) return;
+    setBusy(true);
+    setFeedback(null);
+    try {
+      await authedFetch(`/api/admin/schools/${selectedSchoolId}/items`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          collection: "pages",
+          item: facilityPage,
+        }),
+      });
+      await loadSchoolData();
+      setFeedback({
+        type: "ok",
+        text: `Saved ${FACILITY_PAGE_META[activeFacilityId].label} (${FACILITY_PAGE_META[activeFacilityId].route}) & revalidated cache.`,
+      });
+    } catch (err) {
+      setFeedback({
+        type: "err",
+        text: err instanceof Error ? err.message : "Failed to save Facility Page",
+      });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleSaveInnovationPage = async () => {
+    if (!selectedSchoolId) return;
+    setBusy(true);
+    setFeedback(null);
+    try {
+      await authedFetch(`/api/admin/schools/${selectedSchoolId}/items`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          collection: "pages",
+          item: innovationPage,
+        }),
+      });
+      await loadSchoolData();
+      setFeedback({
+        type: "ok",
+        text: `Saved ${INNOVATION_PAGE_META[activeInnovationId].label} (${INNOVATION_PAGE_META[activeInnovationId].route}) & revalidated cache.`,
+      });
+    } catch (err) {
+      setFeedback({
+        type: "err",
+        text: err instanceof Error ? err.message : "Failed to save Innovation Hub Page",
       });
     } finally {
       setBusy(false);
@@ -403,11 +1580,35 @@ export function AdminDashboardClient() {
     );
   }
 
-  const workspaceTabs = [
-    { id: "branding" as const, label: "Identity, Theme & Contact", icon: Palette },
-    { id: "homepage" as const, label: "Homepage Sections", icon: FileText },
-    { id: "collections" as const, label: "Content Collections", icon: Layers },
-    { id: "submissions" as const, label: "Contact Inquiries", icon: Mail },
+  const sidebarGroups = [
+    {
+      label: "Site & Settings",
+      items: [
+        { id: "branding" as const, label: "Identity, Theme & Contact", icon: Palette },
+        { id: "homepage" as const, label: "Homepage Sections", icon: FileText },
+      ],
+    },
+    {
+      label: "Website Pages",
+      items: [
+        { id: "overview" as const, label: "Overview Page", icon: BookOpen },
+        { id: "beginning" as const, label: "Beginning Page", icon: History },
+        { id: "academics" as const, label: "Academic Page", icon: GraduationCap },
+        { id: "studentCouncil" as const, label: "Student Council", icon: Award },
+        { id: "chinmayaBlossoms" as const, label: "Chinmaya Blossoms", icon: Sparkles },
+        { id: "nep" as const, label: "NEP Page", icon: BookMarked },
+        { id: "activities" as const, label: "Activities Pages", icon: Trophy },
+        { id: "facilities" as const, label: "Facilities Pages", icon: Wrench },
+        { id: "innovation" as const, label: "Innovation Hub", icon: Bot },
+      ],
+    },
+    {
+      label: "Content & Inbox",
+      items: [
+        { id: "collections" as const, label: "Content Collections", icon: Layers },
+        { id: "submissions" as const, label: "Contact Inquiries", icon: Mail },
+      ],
+    },
   ];
 
   const adminTabs =
@@ -421,7 +1622,7 @@ export function AdminDashboardClient() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-900 flex">
+    <div className="admin-shell min-h-screen bg-slate-50 text-slate-900 flex">
       {/* Mobile Sidebar Backdrop */}
       {sidebarOpen && (
         <div
@@ -432,21 +1633,19 @@ export function AdminDashboardClient() {
 
       {/* Left Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-72 bg-slate-950 text-slate-200 border-r border-slate-800/80 flex flex-col transition-transform duration-200 ease-out lg:static lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen shrink-0 ${
-          sidebarOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
+        className={`fixed inset-y-0 left-0 z-50 w-72 bg-gradient-to-b from-slate-950 via-slate-950 to-slate-900 text-slate-200 border-r border-slate-800/80 flex flex-col transition-transform duration-200 ease-out lg:static lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen shrink-0 shadow-xl lg:shadow-none ${sidebarOpen ? "translate-x-0" : "-translate-x-full"
+          }`}
       >
         {/* Brand Header */}
-        <div className="px-5 py-5 border-b border-slate-800/80 flex items-center justify-between">
+        <div className="px-5 py-4 border-b border-slate-800/80 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-400 flex items-center justify-center shrink-0">
-              <Shield className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400/25 to-amber-600/10 border border-amber-400/30 text-amber-400 flex items-center justify-center shrink-0 shadow-xs">
+              <Shield className="w-4.5 h-4.5" />
             </div>
             <div>
               <h1 className="text-sm font-bold text-white tracking-tight leading-tight">
-                Chinmaya Admin
+                Chinmaya Admin Panel
               </h1>
-              <p className="text-[11px] text-slate-400">Multi-Tenant Portal</p>
             </div>
           </div>
           <button
@@ -460,10 +1659,21 @@ export function AdminDashboardClient() {
         </div>
 
         {/* School Switcher */}
-        <div className="px-4 py-4 border-b border-slate-800/80 space-y-2.5">
-          <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400 px-1">
-            <Building2 className="w-3.5 h-3.5 text-amber-400" />
-            Active Campus
+        <div className="px-4 py-3.5 border-b border-slate-800/80 space-y-2.5 bg-slate-900/35">
+          <div className="flex items-center justify-between px-1">
+            <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+              <Building2 className="w-3.5 h-3.5 text-amber-400" />
+              Active Campus
+            </span>
+            {schoolConfig && (
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-300">
+                <span
+                  className={`w-1.5 h-1.5 rounded-full ${schoolConfig.status === "published" ? "bg-emerald-400" : "bg-amber-400"
+                    }`}
+                />
+                {schoolConfig.status}
+              </span>
+            )}
           </div>
           {accessibleSchools.length > 0 && (
             <select
@@ -474,7 +1684,7 @@ export function AdminDashboardClient() {
                 setShowNewForm(false);
               }}
               aria-label="Select school"
-              className="w-full bg-slate-900 text-white text-xs font-medium px-3 py-2.5 rounded-lg border border-slate-700/80 focus:outline-none focus:ring-2 focus:ring-amber-400/40"
+              className="w-full bg-slate-900 text-white text-xs font-semibold px-3 py-2.5 rounded-xl border border-slate-700/80 focus:outline-none focus:ring-2 focus:ring-amber-400/40 cursor-pointer"
             >
               {accessibleSchools.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -488,7 +1698,7 @@ export function AdminDashboardClient() {
               href={`https://${schoolConfig.primaryDomain}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-between px-3 py-2 rounded-lg bg-slate-900/70 hover:bg-slate-800 border border-slate-800 text-xs font-medium text-slate-300 hover:text-white transition-colors"
+              className="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-800 text-xs font-medium text-slate-300 hover:text-white transition-colors"
             >
               <span className="inline-flex items-center gap-2 truncate">
                 <Globe className="w-3.5 h-3.5 text-slate-400 shrink-0" />
@@ -500,43 +1710,47 @@ export function AdminDashboardClient() {
         </div>
 
         {/* Navigation Links */}
-        <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-6">
-          <div>
-            <p className="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-              Workspace
-            </p>
-            <div className="space-y-1">
-              {workspaceTabs.map((tab) => {
-                const Icon = tab.icon;
-                const active = activeTab === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => handleSelectTab(tab.id)}
-                    className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
-                      active
-                        ? "bg-amber-500/15 text-amber-300 border border-amber-500/25"
-                        : "text-slate-300 hover:bg-slate-900 hover:text-white border border-transparent"
-                    }`}
-                  >
-                    <span className="flex items-center gap-2.5 truncate">
-                      <Icon className={`w-4 h-4 shrink-0 ${active ? "text-amber-400" : "text-slate-400"}`} />
-                      <span className="truncate">{tab.label}</span>
-                    </span>
-                    {active && <ChevronRight className="w-3.5 h-3.5 text-amber-400 shrink-0" />}
-                  </button>
-                );
-              })}
+        <nav className="admin-sidebar-scroll flex-1 overflow-y-auto px-3 py-4 space-y-5">
+          {sidebarGroups.map((group) => (
+            <div key={group.label}>
+              <p className="px-3 mb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">
+                {group.label}
+              </p>
+              <div className="space-y-0.5">
+                {group.items.map((tab) => {
+                  const Icon = tab.icon;
+                  const active = activeTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => handleSelectTab(tab.id)}
+                      className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-medium transition-all cursor-pointer ${active
+                          ? "bg-amber-500/15 text-amber-300 border border-amber-500/25 shadow-xs"
+                          : "text-slate-300 hover:bg-slate-900/90 hover:text-white border border-transparent"
+                        }`}
+                    >
+                      <span className="flex items-center gap-2.5 truncate">
+                        <Icon
+                          className={`w-4 h-4 shrink-0 ${active ? "text-amber-400" : "text-slate-400"
+                            }`}
+                        />
+                        <span className="truncate">{tab.label}</span>
+                      </span>
+                      {active && <ChevronRight className="w-3.5 h-3.5 text-amber-400 shrink-0" />}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          ))}
 
           {adminTabs.length > 0 && (
             <div>
-              <p className="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+              <p className="px-3 mb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">
                 Administration
               </p>
-              <div className="space-y-1">
+              <div className="space-y-0.5">
                 {adminTabs.map((tab) => {
                   const Icon = tab.icon;
                   const active = activeTab === tab.id;
@@ -545,14 +1759,16 @@ export function AdminDashboardClient() {
                       key={tab.id}
                       type="button"
                       onClick={() => handleSelectTab(tab.id)}
-                      className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
-                        active
-                          ? "bg-amber-500/15 text-amber-300 border border-amber-500/25"
-                          : "text-slate-300 hover:bg-slate-900 hover:text-white border border-transparent"
-                      }`}
+                      className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-medium transition-all cursor-pointer ${active
+                          ? "bg-amber-500/15 text-amber-300 border border-amber-500/25 shadow-xs"
+                          : "text-slate-300 hover:bg-slate-900/90 hover:text-white border border-transparent"
+                        }`}
                     >
                       <span className="flex items-center gap-2.5 truncate">
-                        <Icon className={`w-4 h-4 shrink-0 ${active ? "text-amber-400" : "text-slate-400"}`} />
+                        <Icon
+                          className={`w-4 h-4 shrink-0 ${active ? "text-amber-400" : "text-slate-400"
+                            }`}
+                        />
                         <span className="truncate">{tab.label}</span>
                       </span>
                       {active && <ChevronRight className="w-3.5 h-3.5 text-amber-400 shrink-0" />}
@@ -612,11 +1828,10 @@ export function AdminDashboardClient() {
                 )}
                 {schoolConfig && (
                   <span
-                    className={`text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${
-                      schoolConfig.status === "published"
+                    className={`text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${schoolConfig.status === "published"
                         ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                         : "bg-amber-50 text-amber-700 border border-amber-200"
-                    }`}
+                      }`}
                   >
                     {schoolConfig.status}
                   </span>
@@ -650,6 +1865,114 @@ export function AdminDashboardClient() {
                 {busy ? "Saving..." : activeTab === "branding" ? "Save & Publish" : "Save Homepage"}
               </button>
             )}
+
+            {activeTab === "overview" && selectedSchoolId && (
+              <button
+                type="button"
+                onClick={handleSaveOverviewPage}
+                disabled={busy}
+                className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 text-white text-xs sm:text-sm font-bold rounded-lg hover:bg-slate-800 disabled:opacity-60 cursor-pointer shadow-xs"
+              >
+                <Save className="w-4 h-4" />
+                {busy ? "Saving..." : "Save Overview Page"}
+              </button>
+            )}
+
+            {activeTab === "beginning" && selectedSchoolId && (
+              <button
+                type="button"
+                onClick={handleSaveBeginningPage}
+                disabled={busy}
+                className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 text-white text-xs sm:text-sm font-bold rounded-lg hover:bg-slate-800 disabled:opacity-60 cursor-pointer shadow-xs"
+              >
+                <Save className="w-4 h-4" />
+                {busy ? "Saving..." : "Save Beginning Page"}
+              </button>
+            )}
+
+            {activeTab === "academics" && selectedSchoolId && (
+              <button
+                type="button"
+                onClick={handleSaveAcademicsPage}
+                disabled={busy}
+                className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 text-white text-xs sm:text-sm font-bold rounded-lg hover:bg-slate-800 disabled:opacity-60 cursor-pointer shadow-xs"
+              >
+                <Save className="w-4 h-4" />
+                {busy ? "Saving..." : "Save Academic Page"}
+              </button>
+            )}
+
+            {activeTab === "studentCouncil" && selectedSchoolId && (
+              <button
+                type="button"
+                onClick={handleSaveStudentCouncilPage}
+                disabled={busy}
+                className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 text-white text-xs sm:text-sm font-bold rounded-lg hover:bg-slate-800 disabled:opacity-60 cursor-pointer shadow-xs"
+              >
+                <Save className="w-4 h-4" />
+                {busy ? "Saving..." : "Save Student Council"}
+              </button>
+            )}
+
+            {activeTab === "chinmayaBlossoms" && selectedSchoolId && (
+              <button
+                type="button"
+                onClick={handleSaveChinmayaBlossomsPage}
+                disabled={busy}
+                className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 text-white text-xs sm:text-sm font-bold rounded-lg hover:bg-slate-800 disabled:opacity-60 cursor-pointer shadow-xs"
+              >
+                <Save className="w-4 h-4" />
+                {busy ? "Saving..." : "Save Chinmaya Blossoms"}
+              </button>
+            )}
+
+            {activeTab === "nep" && selectedSchoolId && (
+              <button
+                type="button"
+                onClick={handleSaveNepPage}
+                disabled={busy}
+                className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 text-white text-xs sm:text-sm font-bold rounded-lg hover:bg-slate-800 disabled:opacity-60 cursor-pointer shadow-xs"
+              >
+                <Save className="w-4 h-4" />
+                {busy ? "Saving..." : "Save NEP Page"}
+              </button>
+            )}
+
+            {activeTab === "activities" && selectedSchoolId && (
+              <button
+                type="button"
+                onClick={handleSaveActivityPage}
+                disabled={busy}
+                className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 text-white text-xs sm:text-sm font-bold rounded-lg hover:bg-slate-800 disabled:opacity-60 cursor-pointer shadow-xs"
+              >
+                <Save className="w-4 h-4" />
+                {busy ? "Saving..." : `Save ${ACTIVITY_PAGE_META[activeActivityId].label}`}
+              </button>
+            )}
+
+            {activeTab === "facilities" && selectedSchoolId && (
+              <button
+                type="button"
+                onClick={handleSaveFacilityPage}
+                disabled={busy}
+                className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 text-white text-xs sm:text-sm font-bold rounded-lg hover:bg-slate-800 disabled:opacity-60 cursor-pointer shadow-xs"
+              >
+                <Save className="w-4 h-4" />
+                {busy ? "Saving..." : `Save ${FACILITY_PAGE_META[activeFacilityId].label}`}
+              </button>
+            )}
+
+            {activeTab === "innovation" && selectedSchoolId && (
+              <button
+                type="button"
+                onClick={handleSaveInnovationPage}
+                disabled={busy}
+                className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 text-white text-xs sm:text-sm font-bold rounded-lg hover:bg-slate-800 disabled:opacity-60 cursor-pointer shadow-xs"
+              >
+                <Save className="w-4 h-4" />
+                {busy ? "Saving..." : `Save ${INNOVATION_PAGE_META[activeInnovationId].label}`}
+              </button>
+            )}
           </div>
         </header>
 
@@ -659,11 +1982,10 @@ export function AdminDashboardClient() {
 
           {feedback && (
             <div
-              className={`flex items-center justify-between gap-3 p-3.5 rounded-xl text-sm border shadow-xs ${
-                feedback.type === "ok"
+              className={`flex items-center justify-between gap-3 p-3.5 rounded-xl text-sm border shadow-xs ${feedback.type === "ok"
                   ? "bg-emerald-50 text-emerald-800 border-emerald-200"
                   : "bg-red-50 text-red-800 border-red-200"
-              }`}
+                }`}
             >
               <div className="flex items-center gap-2.5">
                 {feedback.type === "ok" ? (
@@ -743,11 +2065,25 @@ export function AdminDashboardClient() {
 
               {/* Theme Colors Card */}
               <section className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-5">
-                <div className="border-b border-slate-100 pb-3">
-                  <h3 className="text-base font-bold text-slate-900">Theme Palette</h3>
-                  <p className="text-xs text-slate-500 mt-0.5">
-                    CSS theme tokens applied across headers, buttons, and accents.
-                  </p>
+                <div className="border-b border-slate-100 pb-3 flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h3 className="text-base font-bold text-slate-900">Theme Palette</h3>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      CSS theme tokens applied across headers, buttons, and accents.
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-full border border-slate-200">
+                    {(
+                      ["primary", "secondary", "accent", "accentAlt", "brandBlue"] as const
+                    ).map((key) => (
+                      <span
+                        key={key}
+                        title={`${key}: ${schoolConfig.theme[key]}`}
+                        className="w-4 h-4 rounded-full border border-black/10 shadow-2xs"
+                        style={{ backgroundColor: schoolConfig.theme[key] }}
+                      />
+                    ))}
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
@@ -838,6 +2174,51 @@ export function AdminDashboardClient() {
                       className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/15"
                     />
                   </div>
+                </div>
+              </section>
+
+              {/* Navbar Visibility Card */}
+              <section className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-4">
+                <div className="border-b border-slate-100 pb-3">
+                  <h3 className="text-base font-bold text-slate-900">Navbar Menu Visibility</h3>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    Show or hide top-level navigation items on this school&apos;s website.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+                  {(
+                    [
+                      { key: "about", label: "About" },
+                      { key: "academics", label: "Academics" },
+                      { key: "activities", label: "Activities" },
+                      { key: "facilities", label: "Facilities" },
+                      { key: "accolades", label: "Accolades" },
+                      { key: "innovationHub", label: "Innovation Hub" },
+                      { key: "contact", label: "Contact" },
+                    ] as const
+                  ).map((navItem) => (
+                    <label
+                      key={navItem.key}
+                      className="flex items-center gap-2 text-sm font-medium p-3 rounded-lg border border-slate-200 bg-slate-50/70 hover:bg-slate-100/70 cursor-pointer"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={schoolConfig.navVisibility[navItem.key]}
+                        onChange={(e) =>
+                          setSchoolConfig({
+                            ...schoolConfig,
+                            navVisibility: {
+                              ...schoolConfig.navVisibility,
+                              [navItem.key]: e.target.checked,
+                            },
+                          })
+                        }
+                        className="rounded border-slate-300"
+                      />
+                      <span className="truncate">{navItem.label}</span>
+                    </label>
+                  ))}
                 </div>
               </section>
             </div>
@@ -1032,6 +2413,374 @@ export function AdminDashboardClient() {
                 </div>
               </section>
 
+              {/* Origin & History Editor */}
+              <section className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                  <div>
+                    <h3 className="text-base font-bold text-slate-900">Origin &amp; History</h3>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      Image, paragraphs, and Read More button shown in the Origin &amp; History section.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSchoolConfig({
+                        ...schoolConfig,
+                        historySummary: {
+                          ...schoolConfig.historySummary,
+                          paragraphs: [...schoolConfig.historySummary.paragraphs, ""],
+                        },
+                      })
+                    }
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-lg cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    Add Paragraph
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      History Image URL
+                    </label>
+                    <input
+                      type="text"
+                      value={schoolConfig.historySummary.image}
+                      placeholder="/image/about2.webp"
+                      onChange={(e) =>
+                        setSchoolConfig({
+                          ...schoolConfig,
+                          historySummary: {
+                            ...schoolConfig.historySummary,
+                            image: e.target.value,
+                          },
+                        })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Image Alt Text
+                    </label>
+                    <input
+                      type="text"
+                      value={schoolConfig.historySummary.imageAlt}
+                      placeholder="School campus history"
+                      onChange={(e) =>
+                        setSchoolConfig({
+                          ...schoolConfig,
+                          historySummary: {
+                            ...schoolConfig.historySummary,
+                            imageAlt: e.target.value,
+                          },
+                        })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Button Text
+                    </label>
+                    <input
+                      type="text"
+                      value={schoolConfig.historySummary.ctaText}
+                      placeholder="Read More"
+                      onChange={(e) =>
+                        setSchoolConfig({
+                          ...schoolConfig,
+                          historySummary: {
+                            ...schoolConfig.historySummary,
+                            ctaText: e.target.value,
+                          },
+                        })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Button Link
+                    </label>
+                    <input
+                      type="text"
+                      value={schoolConfig.historySummary.ctaHref}
+                      placeholder="/about/beginning"
+                      onChange={(e) =>
+                        setSchoolConfig({
+                          ...schoolConfig,
+                          historySummary: {
+                            ...schoolConfig.historySummary,
+                            ctaHref: e.target.value,
+                          },
+                        })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-500">
+                    Paragraphs ({schoolConfig.historySummary.paragraphs.length})
+                  </label>
+                  {schoolConfig.historySummary.paragraphs.length === 0 ? (
+                    <p className="text-sm text-slate-500 py-4 text-center bg-slate-50 rounded-lg border border-dashed border-slate-200">
+                      No paragraphs yet. Click &ldquo;Add Paragraph&rdquo; to add history text.
+                    </p>
+                  ) : (
+                    schoolConfig.historySummary.paragraphs.map((para, idx) => (
+                      <div key={idx} className="flex items-start gap-2">
+                        <textarea
+                          rows={3}
+                          value={para}
+                          placeholder={`Paragraph ${idx + 1}`}
+                          onChange={(e) => {
+                            const next = [...schoolConfig.historySummary.paragraphs];
+                            next[idx] = e.target.value;
+                            setSchoolConfig({
+                              ...schoolConfig,
+                              historySummary: {
+                                ...schoolConfig.historySummary,
+                                paragraphs: next,
+                              },
+                            });
+                          }}
+                          className="flex-1 px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                        />
+                        <button
+                          type="button"
+                          aria-label={`Remove paragraph ${idx + 1}`}
+                          onClick={() => {
+                            const next = schoolConfig.historySummary.paragraphs.filter(
+                              (_, i) => i !== idx
+                            );
+                            setSchoolConfig({
+                              ...schoolConfig,
+                              historySummary: {
+                                ...schoolConfig.historySummary,
+                                paragraphs: next,
+                              },
+                            });
+                          }}
+                          className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg cursor-pointer shrink-0 mt-1"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    ))
+                  )}
+                </div>
+              </section>
+
+              {/* Leadership Messages Editor (Principal / Chief Sevak) */}
+              <section className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                  <div>
+                    <h3 className="text-base font-bold text-slate-900">
+                      Leadership Messages ({schoolConfig.leadershipMessages.length})
+                    </h3>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      Message from the Principal, Chief Sevak, or Management shown on the homepage.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSchoolConfig({
+                        ...schoolConfig,
+                        leadershipMessages: [
+                          ...schoolConfig.leadershipMessages,
+                          {
+                            id:
+                              schoolConfig.leadershipMessages.some((m) => m.id === "principal")
+                                ? `leadership-${Date.now()}`
+                                : "principal",
+                            title: "",
+                            name: "",
+                            role: "",
+                            image: "",
+                            greeting: "Hari Om!",
+                            paragraphs: [""],
+                            highlightQuote: "",
+                          },
+                        ],
+                      })
+                    }
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-lg cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    Add Leadership Message
+                  </button>
+                </div>
+
+                {schoolConfig.leadershipMessages.length === 0 ? (
+                  <p className="text-sm text-slate-500 py-4 text-center bg-slate-50 rounded-lg border border-dashed border-slate-200">
+                    No leadership messages yet. Click &ldquo;Add Leadership Message&rdquo; to add one.
+                  </p>
+                ) : (
+                  <div className="space-y-4">
+                    {schoolConfig.leadershipMessages.map((msg, idx) => {
+                      const updateMsg = (patch: Partial<typeof msg>) => {
+                        const next = [...schoolConfig.leadershipMessages];
+                        next[idx] = { ...msg, ...patch };
+                        setSchoolConfig({ ...schoolConfig, leadershipMessages: next });
+                      };
+                      return (
+                        <div
+                          key={msg.id}
+                          className="bg-slate-50/80 p-4 rounded-xl border border-slate-200 space-y-4"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
+                              {msg.title || `Message #${idx + 1}`}
+                            </span>
+                            <button
+                              type="button"
+                              aria-label={`Remove ${msg.title || "message"}`}
+                              onClick={() =>
+                                setSchoolConfig({
+                                  ...schoolConfig,
+                                  leadershipMessages: schoolConfig.leadershipMessages.filter(
+                                    (_, i) => i !== idx
+                                  ),
+                                })
+                              }
+                              className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg cursor-pointer"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          </div>
+
+                          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <div>
+                              <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
+                                Card Title
+                              </label>
+                              <input
+                                type="text"
+                                value={msg.title}
+                                placeholder="MESSAGE FROM THE PRINCIPAL"
+                                onChange={(e) => updateMsg({ title: e.target.value })}
+                                className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
+                                Name
+                              </label>
+                              <input
+                                type="text"
+                                value={msg.name}
+                                placeholder="Full name"
+                                onChange={(e) => updateMsg({ name: e.target.value })}
+                                className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
+                                Role
+                              </label>
+                              <input
+                                type="text"
+                                value={msg.role}
+                                placeholder="Principal"
+                                onChange={(e) => updateMsg({ role: e.target.value })}
+                                className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
+                                Photo Image URL
+                              </label>
+                              <input
+                                type="text"
+                                value={msg.image}
+                                placeholder="/image/principal.jpg"
+                                onChange={(e) => updateMsg({ image: e.target.value })}
+                                className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
+                                Greeting
+                              </label>
+                              <input
+                                type="text"
+                                value={msg.greeting}
+                                placeholder="Hari Om!"
+                                onChange={(e) => updateMsg({ greeting: e.target.value })}
+                                className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
+                                Highlight Quote (Optional)
+                              </label>
+                              <input
+                                type="text"
+                                value={msg.highlightQuote ?? ""}
+                                placeholder="Optional featured quote"
+                                onChange={(e) => updateMsg({ highlightQuote: e.target.value })}
+                                className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                              />
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between">
+                              <label className="block text-[11px] font-bold uppercase text-slate-500">
+                                Message Paragraphs ({msg.paragraphs.length})
+                              </label>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  updateMsg({ paragraphs: [...msg.paragraphs, ""] })
+                                }
+                                className="inline-flex items-center gap-1 text-xs font-bold text-slate-700 hover:text-slate-900 cursor-pointer"
+                              >
+                                <Plus className="w-3 h-3" />
+                                Add Paragraph
+                              </button>
+                            </div>
+                            {msg.paragraphs.map((p, pIdx) => (
+                              <div key={pIdx} className="flex items-start gap-2">
+                                <textarea
+                                  rows={2}
+                                  value={p}
+                                  placeholder={`Paragraph ${pIdx + 1}`}
+                                  onChange={(e) => {
+                                    const nextParas = [...msg.paragraphs];
+                                    nextParas[pIdx] = e.target.value;
+                                    updateMsg({ paragraphs: nextParas });
+                                  }}
+                                  className="flex-1 px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                                />
+                                <button
+                                  type="button"
+                                  aria-label={`Remove message paragraph ${pIdx + 1}`}
+                                  onClick={() =>
+                                    updateMsg({
+                                      paragraphs: msg.paragraphs.filter((_, i) => i !== pIdx),
+                                    })
+                                  }
+                                  className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg cursor-pointer shrink-0"
+                                >
+                                  <Trash2 className="w-4 h-4" />
+                                </button>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </section>
+
               {/* Facilities Editor */}
               <section className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
@@ -1190,6 +2939,2160 @@ export function AdminDashboardClient() {
             </div>
           )}
 
+          {activeTab === "overview" && selectedSchoolId && (
+            <div className="space-y-6">
+              <section className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-5">
+                <div className="border-b border-slate-100 pb-3">
+                  <h3 className="text-base font-bold text-slate-900">Overview Hero &amp; Status</h3>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Hero Title
+                    </label>
+                    <input
+                      type="text"
+                      value={overviewPage.title}
+                      onChange={(e) => setOverviewPage({ ...overviewPage, title: e.target.value })}
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Hero Image URL
+                    </label>
+                    <input
+                      type="text"
+                      value={overviewPage.heroImage}
+                      onChange={(e) =>
+                        setOverviewPage({ ...overviewPage, heroImage: e.target.value })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Status
+                    </label>
+                    <select
+                      value={overviewPage.status}
+                      onChange={(e) =>
+                        setOverviewPage({
+                          ...overviewPage,
+                          status: e.target.value as "draft" | "published",
+                        })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                    >
+                      <option value="published">Published (Live)</option>
+                      <option value="draft">Draft</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                    Subtitle
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={overviewPage.subtitle}
+                    onChange={(e) =>
+                      setOverviewPage({ ...overviewPage, subtitle: e.target.value })
+                    }
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                  />
+                </div>
+              </section>
+
+              <section className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                  <div>
+                    <h3 className="text-base font-bold text-slate-900">
+                      Overview Sections ({overviewPage.data.sections.length})
+                    </h3>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      Alternating story blocks displayed on `/about/overview`.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setOverviewPage({
+                        ...overviewPage,
+                        data: {
+                          ...overviewPage.data,
+                          sections: [
+                            ...overviewPage.data.sections,
+                            {
+                              id: `section-${Date.now()}`,
+                              title: "",
+                              iconName: "Leaf",
+                              content: "",
+                              image: "/image/about1.avif",
+                              color: "from-emerald-500/20 to-teal-500/5",
+                              iconColor: "text-emerald-500",
+                            },
+                          ],
+                        },
+                      })
+                    }
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-lg cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    Add Section
+                  </button>
+                </div>
+
+                {overviewPage.data.sections.length === 0 ? (
+                  <p className="text-sm text-slate-500 py-4 text-center bg-slate-50 rounded-lg border border-dashed border-slate-200">
+                    No overview sections yet. Click &ldquo;Add Section&rdquo; to add one.
+                  </p>
+                ) : (
+                  <div className="space-y-4">
+                    {overviewPage.data.sections.map((sec, idx) => {
+                      const updateSec = (patch: Partial<OverviewSectionDraft>) => {
+                        const next = [...overviewPage.data.sections];
+                        next[idx] = { ...sec, ...patch };
+                        setOverviewPage({
+                          ...overviewPage,
+                          data: { ...overviewPage.data, sections: next },
+                        });
+                      };
+                      return (
+                        <div
+                          key={sec.id}
+                          className="bg-slate-50/80 p-4 rounded-xl border border-slate-200 space-y-3"
+                        >
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
+                              {sec.title || `Section #${idx + 1}`}
+                            </span>
+                            <button
+                              type="button"
+                              aria-label={`Remove ${sec.title || "section"}`}
+                              onClick={() =>
+                                setOverviewPage({
+                                  ...overviewPage,
+                                  data: {
+                                    ...overviewPage.data,
+                                    sections: overviewPage.data.sections.filter(
+                                      (_, i) => i !== idx
+                                    ),
+                                  },
+                                })
+                              }
+                              className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg cursor-pointer"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          </div>
+                          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <div>
+                              <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
+                                Section Title
+                              </label>
+                              <input
+                                type="text"
+                                value={sec.title}
+                                placeholder="e.g. In the Lap of Nature"
+                                onChange={(e) => updateSec({ title: e.target.value })}
+                                className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
+                                Icon
+                              </label>
+                              <select
+                                value={sec.iconName}
+                                onChange={(e) => updateSec({ iconName: e.target.value })}
+                                className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                              >
+                                <option value="Leaf">Leaf</option>
+                                <option value="BookOpen">BookOpen</option>
+                                <option value="MonitorPlay">MonitorPlay</option>
+                                <option value="History">History</option>
+                              </select>
+                            </div>
+                            <div>
+                              <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
+                                Image URL
+                              </label>
+                              <input
+                                type="text"
+                                value={sec.image}
+                                placeholder="/image/about1.avif"
+                                onChange={(e) => updateSec({ image: e.target.value })}
+                                className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                              />
+                            </div>
+                          </div>
+                          <div>
+                            <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
+                              Content
+                            </label>
+                            <textarea
+                              rows={3}
+                              value={sec.content}
+                              placeholder="Section description..."
+                              onChange={(e) => updateSec({ content: e.target.value })}
+                              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                            />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </section>
+
+              <section className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                  <div>
+                    <h3 className="text-base font-bold text-slate-900">
+                      Overview Gallery Images ({overviewPage.data.galleryImages.length})
+                    </h3>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setOverviewPage({
+                        ...overviewPage,
+                        data: {
+                          ...overviewPage.data,
+                          galleryImages: [
+                            ...overviewPage.data.galleryImages,
+                            {
+                              src: "",
+                              colSpan: "col-span-2 md:col-span-1",
+                              rowSpan: "row-span-1",
+                            },
+                          ],
+                        },
+                      })
+                    }
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-lg cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    Add Gallery Image
+                  </button>
+                </div>
+                <div className="space-y-2.5">
+                  {overviewPage.data.galleryImages.map((img, idx) => (
+                    <div key={idx} className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        value={img.src}
+                        placeholder="Image URL (e.g. /image/about4.jpg)"
+                        onChange={(e) => {
+                          const next = [...overviewPage.data.galleryImages];
+                          next[idx] = { ...img, src: e.target.value };
+                          setOverviewPage({
+                            ...overviewPage,
+                            data: { ...overviewPage.data, galleryImages: next },
+                          });
+                        }}
+                        className="flex-1 px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                      />
+                      <button
+                        type="button"
+                        aria-label={`Remove gallery image ${idx + 1}`}
+                        onClick={() =>
+                          setOverviewPage({
+                            ...overviewPage,
+                            data: {
+                              ...overviewPage.data,
+                              galleryImages: overviewPage.data.galleryImages.filter(
+                                (_, i) => i !== idx
+                              ),
+                            },
+                          })
+                        }
+                        className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg cursor-pointer"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            </div>
+          )}
+
+          {activeTab === "beginning" && selectedSchoolId && (
+            <div className="space-y-6">
+              <section className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-5">
+                <div className="border-b border-slate-100 pb-3">
+                  <h3 className="text-base font-bold text-slate-900">Beginning Hero &amp; Quote</h3>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Hero Title
+                    </label>
+                    <input
+                      type="text"
+                      value={beginningPage.title}
+                      onChange={(e) =>
+                        setBeginningPage({ ...beginningPage, title: e.target.value })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Hero Image URL
+                    </label>
+                    <input
+                      type="text"
+                      value={beginningPage.heroImage}
+                      onChange={(e) =>
+                        setBeginningPage({ ...beginningPage, heroImage: e.target.value })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Status
+                    </label>
+                    <select
+                      value={beginningPage.status}
+                      onChange={(e) =>
+                        setBeginningPage({
+                          ...beginningPage,
+                          status: e.target.value as "draft" | "published",
+                        })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                    >
+                      <option value="published">Published (Live)</option>
+                      <option value="draft">Draft</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                    Subtitle
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={beginningPage.subtitle}
+                    onChange={(e) =>
+                      setBeginningPage({ ...beginningPage, subtitle: e.target.value })
+                    }
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                  />
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Founding Date Label
+                    </label>
+                    <input
+                      type="text"
+                      value={beginningPage.data.foundingDateLabel}
+                      placeholder="e.g. 23 Oct 1985"
+                      onChange={(e) =>
+                        setBeginningPage({
+                          ...beginningPage,
+                          data: { ...beginningPage.data, foundingDateLabel: e.target.value },
+                        })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Quote Headline
+                    </label>
+                    <input
+                      type="text"
+                      value={beginningPage.data.quoteHeadline}
+                      onChange={(e) =>
+                        setBeginningPage({
+                          ...beginningPage,
+                          data: { ...beginningPage.data, quoteHeadline: e.target.value },
+                        })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Quote Highlight
+                    </label>
+                    <input
+                      type="text"
+                      value={beginningPage.data.quoteHighlight}
+                      onChange={(e) =>
+                        setBeginningPage({
+                          ...beginningPage,
+                          data: { ...beginningPage.data, quoteHighlight: e.target.value },
+                        })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                    Quote Body
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={beginningPage.data.quoteBody}
+                    onChange={(e) =>
+                      setBeginningPage({
+                        ...beginningPage,
+                        data: { ...beginningPage.data, quoteBody: e.target.value },
+                      })
+                    }
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                  />
+                </div>
+              </section>
+
+              <section className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                  <div>
+                    <h3 className="text-base font-bold text-slate-900">
+                      Timeline Chapters ({beginningPage.data.chapters.length})
+                    </h3>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      Historical milestones shown on `/about/beginning`.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setBeginningPage({
+                        ...beginningPage,
+                        data: {
+                          ...beginningPage.data,
+                          chapters: [
+                            ...beginningPage.data.chapters,
+                            {
+                              year: "",
+                              label: "",
+                              date: "",
+                              headline: "",
+                              body: "",
+                              accent: "#FF6A00",
+                              milestone: false,
+                            },
+                          ],
+                        },
+                      })
+                    }
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-lg cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    Add Chapter
+                  </button>
+                </div>
+
+                {beginningPage.data.chapters.length === 0 ? (
+                  <p className="text-sm text-slate-500 py-4 text-center bg-slate-50 rounded-lg border border-dashed border-slate-200">
+                    No timeline chapters yet. Click &ldquo;Add Chapter&rdquo; to add one.
+                  </p>
+                ) : (
+                  <div className="space-y-4">
+                    {beginningPage.data.chapters.map((ch, idx) => {
+                      const updateChapter = (patch: Partial<BeginningChapterDraft>) => {
+                        const next = [...beginningPage.data.chapters];
+                        next[idx] = { ...ch, ...patch };
+                        setBeginningPage({
+                          ...beginningPage,
+                          data: { ...beginningPage.data, chapters: next },
+                        });
+                      };
+                      return (
+                        <div
+                          key={idx}
+                          className="bg-slate-50/80 p-4 rounded-xl border border-slate-200 space-y-3"
+                        >
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
+                              {ch.year || `Chapter #${idx + 1}`} {ch.headline ? `— ${ch.headline}` : ""}
+                            </span>
+                            <button
+                              type="button"
+                              aria-label={`Remove chapter ${idx + 1}`}
+                              onClick={() =>
+                                setBeginningPage({
+                                  ...beginningPage,
+                                  data: {
+                                    ...beginningPage.data,
+                                    chapters: beginningPage.data.chapters.filter(
+                                      (_, i) => i !== idx
+                                    ),
+                                  },
+                                })
+                              }
+                              className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg cursor-pointer"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          </div>
+                          <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
+                            <div>
+                              <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
+                                Year
+                              </label>
+                              <input
+                                type="text"
+                                value={ch.year}
+                                placeholder="e.g. 1985"
+                                onChange={(e) => updateChapter({ year: e.target.value })}
+                                className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
+                                Label
+                              </label>
+                              <input
+                                type="text"
+                                value={ch.label}
+                                placeholder="e.g. The Founding"
+                                onChange={(e) => updateChapter({ label: e.target.value })}
+                                className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
+                                Date / Subtitle
+                              </label>
+                              <input
+                                type="text"
+                                value={ch.date}
+                                placeholder="e.g. 23 October"
+                                onChange={(e) => updateChapter({ date: e.target.value })}
+                                className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
+                                Headline
+                              </label>
+                              <input
+                                type="text"
+                                value={ch.headline}
+                                placeholder="e.g. A Dream Takes Root"
+                                onChange={(e) => updateChapter({ headline: e.target.value })}
+                                className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                              />
+                            </div>
+                          </div>
+                          <div>
+                            <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
+                              Body
+                            </label>
+                            <textarea
+                              rows={2}
+                              value={ch.body}
+                              placeholder="Chapter story..."
+                              onChange={(e) => updateChapter({ body: e.target.value })}
+                              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                            />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </section>
+            </div>
+          )}
+
+          {activeTab === "academics" && selectedSchoolId && (
+            <div className="space-y-6">
+              <section className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-5">
+                <div className="border-b border-slate-100 pb-3">
+                  <h3 className="text-base font-bold text-slate-900">
+                    Academic Hero &amp; Curriculum
+                  </h3>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Hero Image URL
+                    </label>
+                    <input
+                      type="text"
+                      value={academicsPage.heroImage}
+                      onChange={(e) =>
+                        setAcademicsPage({ ...academicsPage, heroImage: e.target.value })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Affiliation / Reg No.
+                    </label>
+                    <input
+                      type="text"
+                      value={academicsPage.data.affiliationRegNo}
+                      placeholder="e.g. Reg No. 930434"
+                      onChange={(e) =>
+                        setAcademicsPage({
+                          ...academicsPage,
+                          data: { ...academicsPage.data, affiliationRegNo: e.target.value },
+                        })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Status
+                    </label>
+                    <select
+                      value={academicsPage.status}
+                      onChange={(e) =>
+                        setAcademicsPage({
+                          ...academicsPage,
+                          status: e.target.value as "draft" | "published",
+                        })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                    >
+                      <option value="published">Published (Live)</option>
+                      <option value="draft">Draft</option>
+                    </select>
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Curriculum Title
+                    </label>
+                    <input
+                      type="text"
+                      value={academicsPage.data.curriculumTitle}
+                      onChange={(e) =>
+                        setAcademicsPage({
+                          ...academicsPage,
+                          data: { ...academicsPage.data, curriculumTitle: e.target.value },
+                        })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Curriculum Image URL
+                    </label>
+                    <input
+                      type="text"
+                      value={academicsPage.data.curriculumImage}
+                      onChange={(e) =>
+                        setAcademicsPage({
+                          ...academicsPage,
+                          data: { ...academicsPage.data, curriculumImage: e.target.value },
+                        })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                    Curriculum Description
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={academicsPage.data.curriculumBody}
+                    onChange={(e) =>
+                      setAcademicsPage({
+                        ...academicsPage,
+                        data: { ...academicsPage.data, curriculumBody: e.target.value },
+                      })
+                    }
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                  />
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Banner Image URL
+                    </label>
+                    <input
+                      type="text"
+                      value={academicsPage.data.fillerImage}
+                      onChange={(e) =>
+                        setAcademicsPage({
+                          ...academicsPage,
+                          data: { ...academicsPage.data, fillerImage: e.target.value },
+                        })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Banner Quote Text
+                    </label>
+                    <input
+                      type="text"
+                      value={academicsPage.data.fillerText}
+                      onChange={(e) =>
+                        setAcademicsPage({
+                          ...academicsPage,
+                          data: { ...academicsPage.data, fillerText: e.target.value },
+                        })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                  </div>
+                </div>
+              </section>
+
+              <section className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                  <div>
+                    <h3 className="text-base font-bold text-slate-900">
+                      Academic Stages ({academicsPage.data.stages.length})
+                    </h3>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      Stages displayed on `/about/academic` and `/academics`.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setAcademicsPage({
+                        ...academicsPage,
+                        data: {
+                          ...academicsPage.data,
+                          stages: [
+                            ...academicsPage.data.stages,
+                            {
+                              id: `stage-${Date.now()}`,
+                              name: "",
+                              age: "",
+                              desc: "",
+                              iconName: "Shapes",
+                              color: "from-amber-400 to-orange-500",
+                              bg: "bg-orange-50",
+                              border: "border-orange-100",
+                            },
+                          ],
+                        },
+                      })
+                    }
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-lg cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    Add Stage
+                  </button>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                    Stages Intro Subtitle
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={academicsPage.data.stagesSubtitle}
+                    onChange={(e) =>
+                      setAcademicsPage({
+                        ...academicsPage,
+                        data: { ...academicsPage.data, stagesSubtitle: e.target.value },
+                      })
+                    }
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                  />
+                </div>
+
+                {academicsPage.data.stages.length === 0 ? (
+                  <p className="text-sm text-slate-500 py-4 text-center bg-slate-50 rounded-lg border border-dashed border-slate-200">
+                    No academic stages yet. Click &ldquo;Add Stage&rdquo; to create one.
+                  </p>
+                ) : (
+                  <div className="space-y-4">
+                    {academicsPage.data.stages.map((st, idx) => {
+                      const updateStage = (patch: Partial<AcademicStageDraft>) => {
+                        const next = [...academicsPage.data.stages];
+                        next[idx] = { ...st, ...patch };
+                        setAcademicsPage({
+                          ...academicsPage,
+                          data: { ...academicsPage.data, stages: next },
+                        });
+                      };
+                      return (
+                        <div
+                          key={st.id}
+                          className="bg-slate-50/80 p-4 rounded-xl border border-slate-200 space-y-3"
+                        >
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
+                              {st.name || `Stage #${idx + 1}`}
+                            </span>
+                            <button
+                              type="button"
+                              aria-label={`Remove ${st.name || "stage"}`}
+                              onClick={() =>
+                                setAcademicsPage({
+                                  ...academicsPage,
+                                  data: {
+                                    ...academicsPage.data,
+                                    stages: academicsPage.data.stages.filter((_, i) => i !== idx),
+                                  },
+                                })
+                              }
+                              className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg cursor-pointer"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          </div>
+                          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <div>
+                              <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
+                                Stage Name
+                              </label>
+                              <input
+                                type="text"
+                                value={st.name}
+                                placeholder="e.g. Pre-Primary"
+                                onChange={(e) => updateStage({ name: e.target.value })}
+                                className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
+                                Age / Level Label
+                              </label>
+                              <input
+                                type="text"
+                                value={st.age}
+                                placeholder="e.g. Early Years"
+                                onChange={(e) => updateStage({ age: e.target.value })}
+                                className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
+                                Icon
+                              </label>
+                              <select
+                                value={st.iconName}
+                                onChange={(e) => updateStage({ iconName: e.target.value })}
+                                className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                              >
+                                <option value="Shapes">Shapes</option>
+                                <option value="Library">Library</option>
+                                <option value="Layers">Layers</option>
+                                <option value="BookMarked">BookMarked</option>
+                                <option value="GraduationCap">GraduationCap</option>
+                              </select>
+                            </div>
+                          </div>
+                          <div>
+                            <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
+                              Description
+                            </label>
+                            <textarea
+                              rows={2}
+                              value={st.desc}
+                              placeholder="Stage description..."
+                              onChange={(e) => updateStage({ desc: e.target.value })}
+                              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                            />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </section>
+            </div>
+          )}
+
+          {activeTab === "studentCouncil" && selectedSchoolId && (
+            <div className="space-y-6">
+              <section className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-5">
+                <div className="border-b border-slate-100 pb-3">
+                  <h3 className="text-base font-bold text-slate-900">
+                    Student Council Hero &amp; Quote
+                  </h3>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Page Title
+                    </label>
+                    <input
+                      type="text"
+                      value={studentCouncilPage.title}
+                      onChange={(e) =>
+                        setStudentCouncilPage({ ...studentCouncilPage, title: e.target.value })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Hero Image URL
+                    </label>
+                    <input
+                      type="text"
+                      value={studentCouncilPage.heroImage}
+                      onChange={(e) =>
+                        setStudentCouncilPage({
+                          ...studentCouncilPage,
+                          heroImage: e.target.value,
+                        })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Status
+                    </label>
+                    <select
+                      value={studentCouncilPage.status}
+                      onChange={(e) =>
+                        setStudentCouncilPage({
+                          ...studentCouncilPage,
+                          status: e.target.value as "draft" | "published",
+                        })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                    >
+                      <option value="published">Published (Live)</option>
+                      <option value="draft">Draft</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                    Featured Quote
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={studentCouncilPage.data.quote}
+                    onChange={(e) =>
+                      setStudentCouncilPage({
+                        ...studentCouncilPage,
+                        data: { ...studentCouncilPage.data, quote: e.target.value },
+                      })
+                    }
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                    Closing Note
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={studentCouncilPage.data.closingNote}
+                    onChange={(e) =>
+                      setStudentCouncilPage({
+                        ...studentCouncilPage,
+                        data: { ...studentCouncilPage.data, closingNote: e.target.value },
+                      })
+                    }
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                  />
+                </div>
+              </section>
+
+              <section className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                  <h3 className="text-base font-bold text-slate-900">
+                    Description Paragraphs ({studentCouncilPage.data.paragraphs.length})
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setStudentCouncilPage({
+                        ...studentCouncilPage,
+                        data: {
+                          ...studentCouncilPage.data,
+                          paragraphs: [...studentCouncilPage.data.paragraphs, ""],
+                        },
+                      })
+                    }
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-lg cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    Add Paragraph
+                  </button>
+                </div>
+                {studentCouncilPage.data.paragraphs.map((p, idx) => (
+                  <div key={idx} className="flex items-start gap-2">
+                    <textarea
+                      rows={3}
+                      value={p}
+                      placeholder={`Paragraph ${idx + 1}`}
+                      onChange={(e) => {
+                        const next = [...studentCouncilPage.data.paragraphs];
+                        next[idx] = e.target.value;
+                        setStudentCouncilPage({
+                          ...studentCouncilPage,
+                          data: { ...studentCouncilPage.data, paragraphs: next },
+                        });
+                      }}
+                      className="flex-1 px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                    <button
+                      type="button"
+                      aria-label={`Remove paragraph ${idx + 1}`}
+                      onClick={() =>
+                        setStudentCouncilPage({
+                          ...studentCouncilPage,
+                          data: {
+                            ...studentCouncilPage.data,
+                            paragraphs: studentCouncilPage.data.paragraphs.filter(
+                              (_, i) => i !== idx
+                            ),
+                          },
+                        })
+                      }
+                      className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg cursor-pointer mt-1"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                ))}
+              </section>
+
+              <section className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                  <h3 className="text-base font-bold text-slate-900">
+                    Council Roles ({studentCouncilPage.data.roles.length})
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setStudentCouncilPage({
+                        ...studentCouncilPage,
+                        data: {
+                          ...studentCouncilPage.data,
+                          roles: [...studentCouncilPage.data.roles, ""],
+                        },
+                      })
+                    }
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-lg cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    Add Role
+                  </button>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {studentCouncilPage.data.roles.map((r, idx) => (
+                    <div key={idx} className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        value={r}
+                        placeholder="e.g. Head Boy & Head Girl"
+                        onChange={(e) => {
+                          const next = [...studentCouncilPage.data.roles];
+                          next[idx] = e.target.value;
+                          setStudentCouncilPage({
+                            ...studentCouncilPage,
+                            data: { ...studentCouncilPage.data, roles: next },
+                          });
+                        }}
+                        className="flex-1 px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                      />
+                      <button
+                        type="button"
+                        aria-label={`Remove role ${idx + 1}`}
+                        onClick={() =>
+                          setStudentCouncilPage({
+                            ...studentCouncilPage,
+                            data: {
+                              ...studentCouncilPage.data,
+                              roles: studentCouncilPage.data.roles.filter((_, i) => i !== idx),
+                            },
+                          })
+                        }
+                        className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg cursor-pointer"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            </div>
+          )}
+
+          {activeTab === "chinmayaBlossoms" && selectedSchoolId && (
+            <div className="space-y-6">
+              <section className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-5">
+                <div className="border-b border-slate-100 pb-3">
+                  <h3 className="text-base font-bold text-slate-900">
+                    Chinmaya Blossoms Details
+                  </h3>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Page Title
+                    </label>
+                    <input
+                      type="text"
+                      value={chinmayaBlossomsPage.title}
+                      onChange={(e) =>
+                        setChinmayaBlossomsPage({
+                          ...chinmayaBlossomsPage,
+                          title: e.target.value,
+                        })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Hero Image URL
+                    </label>
+                    <input
+                      type="text"
+                      value={chinmayaBlossomsPage.heroImage}
+                      onChange={(e) =>
+                        setChinmayaBlossomsPage({
+                          ...chinmayaBlossomsPage,
+                          heroImage: e.target.value,
+                        })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Status
+                    </label>
+                    <select
+                      value={chinmayaBlossomsPage.status}
+                      onChange={(e) =>
+                        setChinmayaBlossomsPage({
+                          ...chinmayaBlossomsPage,
+                          status: e.target.value as "draft" | "published",
+                        })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                    >
+                      <option value="published">Published (Live)</option>
+                      <option value="draft">Draft</option>
+                    </select>
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Section Heading
+                    </label>
+                    <input
+                      type="text"
+                      value={chinmayaBlossomsPage.data.heading}
+                      onChange={(e) =>
+                        setChinmayaBlossomsPage({
+                          ...chinmayaBlossomsPage,
+                          data: { ...chinmayaBlossomsPage.data, heading: e.target.value },
+                        })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Feature Image URL
+                    </label>
+                    <input
+                      type="text"
+                      value={chinmayaBlossomsPage.data.image}
+                      onChange={(e) =>
+                        setChinmayaBlossomsPage({
+                          ...chinmayaBlossomsPage,
+                          data: { ...chinmayaBlossomsPage.data, image: e.target.value },
+                        })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                  </div>
+                </div>
+              </section>
+
+              <section className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                  <h3 className="text-base font-bold text-slate-900">
+                    Paragraphs ({chinmayaBlossomsPage.data.paragraphs.length})
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setChinmayaBlossomsPage({
+                        ...chinmayaBlossomsPage,
+                        data: {
+                          ...chinmayaBlossomsPage.data,
+                          paragraphs: [...chinmayaBlossomsPage.data.paragraphs, ""],
+                        },
+                      })
+                    }
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-lg cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    Add Paragraph
+                  </button>
+                </div>
+                {chinmayaBlossomsPage.data.paragraphs.map((p, idx) => (
+                  <div key={idx} className="flex items-start gap-2">
+                    <textarea
+                      rows={3}
+                      value={p}
+                      placeholder={`Paragraph ${idx + 1}`}
+                      onChange={(e) => {
+                        const next = [...chinmayaBlossomsPage.data.paragraphs];
+                        next[idx] = e.target.value;
+                        setChinmayaBlossomsPage({
+                          ...chinmayaBlossomsPage,
+                          data: { ...chinmayaBlossomsPage.data, paragraphs: next },
+                        });
+                      }}
+                      className="flex-1 px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                    <button
+                      type="button"
+                      aria-label={`Remove paragraph ${idx + 1}`}
+                      onClick={() =>
+                        setChinmayaBlossomsPage({
+                          ...chinmayaBlossomsPage,
+                          data: {
+                            ...chinmayaBlossomsPage.data,
+                            paragraphs: chinmayaBlossomsPage.data.paragraphs.filter(
+                              (_, i) => i !== idx
+                            ),
+                          },
+                        })
+                      }
+                      className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg cursor-pointer mt-1"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                ))}
+              </section>
+            </div>
+          )}
+
+          {activeTab === "nep" && selectedSchoolId && (
+            <div className="space-y-6">
+              <section className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-5">
+                <div className="border-b border-slate-100 pb-3">
+                  <h3 className="text-base font-bold text-slate-900">NEP Hero &amp; Status</h3>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Page Title
+                    </label>
+                    <input
+                      type="text"
+                      value={nepPage.title}
+                      onChange={(e) => setNepPage({ ...nepPage, title: e.target.value })}
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Hero Image URL
+                    </label>
+                    <input
+                      type="text"
+                      value={nepPage.heroImage}
+                      onChange={(e) => setNepPage({ ...nepPage, heroImage: e.target.value })}
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Status
+                    </label>
+                    <select
+                      value={nepPage.status}
+                      onChange={(e) =>
+                        setNepPage({
+                          ...nepPage,
+                          status: e.target.value as "draft" | "published",
+                        })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                    >
+                      <option value="published">Published (Live)</option>
+                      <option value="draft">Draft</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                    Subtitle
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={nepPage.subtitle}
+                    onChange={(e) => setNepPage({ ...nepPage, subtitle: e.target.value })}
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                  />
+                </div>
+              </section>
+
+              <section className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                  <div>
+                    <h3 className="text-base font-bold text-slate-900">
+                      NEP Gallery Items ({nepPage.data.items.length})
+                    </h3>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      Images and captions shown in `/academics/nep`.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setNepPage({
+                        ...nepPage,
+                        data: {
+                          items: [
+                            ...nepPage.data.items,
+                            { id: `nep-${Date.now()}`, src: "", alt: "" },
+                          ],
+                        },
+                      })
+                    }
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-lg cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    Add NEP Image
+                  </button>
+                </div>
+
+                {nepPage.data.items.length === 0 ? (
+                  <p className="text-sm text-slate-500 py-4 text-center bg-slate-50 rounded-lg border border-dashed border-slate-200">
+                    No NEP images yet. Click &ldquo;Add NEP Image&rdquo; to add one.
+                  </p>
+                ) : (
+                  <div className="space-y-3">
+                    {nepPage.data.items.map((item, idx) => (
+                      <div
+                        key={item.id}
+                        className="grid grid-cols-1 md:grid-cols-2 gap-3 bg-slate-50/80 p-3.5 rounded-xl border border-slate-200 items-end"
+                      >
+                        <div>
+                          <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
+                            Image URL
+                          </label>
+                          <input
+                            type="text"
+                            value={item.src}
+                            placeholder="/image/NEP1.jpeg"
+                            onChange={(e) => {
+                              const next = [...nepPage.data.items];
+                              next[idx] = { ...item, src: e.target.value };
+                              setNepPage({ ...nepPage, data: { items: next } });
+                            }}
+                            className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                          />
+                        </div>
+                        <div className="flex items-end gap-2">
+                          <div className="flex-1">
+                            <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
+                              Title / Caption
+                            </label>
+                            <input
+                              type="text"
+                              value={item.alt}
+                              placeholder="e.g. NEP Activity 1"
+                              onChange={(e) => {
+                                const next = [...nepPage.data.items];
+                                next[idx] = { ...item, alt: e.target.value };
+                                setNepPage({ ...nepPage, data: { items: next } });
+                              }}
+                              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                            />
+                          </div>
+                          <button
+                            type="button"
+                            aria-label={`Remove ${item.alt || "NEP image"}`}
+                            onClick={() =>
+                              setNepPage({
+                                ...nepPage,
+                                data: {
+                                  items: nepPage.data.items.filter((_, i) => i !== idx),
+                                },
+                              })
+                            }
+                            className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg cursor-pointer shrink-0"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </section>
+            </div>
+          )}
+
+          {activeTab === "activities" && selectedSchoolId && (
+            <div className="space-y-6">
+              <div className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-4 flex flex-wrap gap-2">
+                {(Object.keys(ACTIVITY_PAGE_META) as ActivityPageId[]).map((actId) => (
+                  <button
+                    key={actId}
+                    type="button"
+                    onClick={() => setActiveActivityId(actId)}
+                    className={`px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wide cursor-pointer transition-colors ${activeActivityId === actId
+                        ? "bg-slate-900 text-white shadow-xs"
+                        : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                      }`}
+                  >
+                    {ACTIVITY_PAGE_META[actId].label}
+                  </button>
+                ))}
+              </div>
+
+              <section className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-5">
+                <div className="border-b border-slate-100 pb-3 flex items-center justify-between gap-2">
+                  <h3 className="text-base font-bold text-slate-900">
+                    {ACTIVITY_PAGE_META[activeActivityId].label} (
+                    {ACTIVITY_PAGE_META[activeActivityId].route})
+                  </h3>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Page Title
+                    </label>
+                    <input
+                      type="text"
+                      value={activityPage.title}
+                      onChange={(e) => setActivityPage({ ...activityPage, title: e.target.value })}
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Hero Image URL
+                    </label>
+                    <input
+                      type="text"
+                      value={activityPage.heroImage}
+                      onChange={(e) =>
+                        setActivityPage({ ...activityPage, heroImage: e.target.value })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Status
+                    </label>
+                    <select
+                      value={activityPage.status}
+                      onChange={(e) =>
+                        setActivityPage({
+                          ...activityPage,
+                          status: e.target.value as "draft" | "published",
+                        })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                    >
+                      <option value="published">Published (Live)</option>
+                      <option value="draft">Draft</option>
+                    </select>
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Subtitle
+                    </label>
+                    <input
+                      type="text"
+                      value={activityPage.subtitle}
+                      onChange={(e) =>
+                        setActivityPage({ ...activityPage, subtitle: e.target.value })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Section Heading
+                    </label>
+                    <input
+                      type="text"
+                      value={activityPage.data.heading}
+                      onChange={(e) =>
+                        setActivityPage({
+                          ...activityPage,
+                          data: { ...activityPage.data, heading: e.target.value },
+                        })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Gallery Image 1 URL
+                    </label>
+                    <input
+                      type="text"
+                      value={activityPage.data.images[0] ?? ""}
+                      onChange={(e) => {
+                        const next = [...activityPage.data.images];
+                        next[0] = e.target.value;
+                        setActivityPage({
+                          ...activityPage,
+                          data: { ...activityPage.data, images: next },
+                        });
+                      }}
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Gallery Image 2 URL
+                    </label>
+                    <input
+                      type="text"
+                      value={activityPage.data.images[1] ?? ""}
+                      onChange={(e) => {
+                        const next = [...activityPage.data.images];
+                        next[1] = e.target.value;
+                        setActivityPage({
+                          ...activityPage,
+                          data: { ...activityPage.data, images: next },
+                        });
+                      }}
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                  </div>
+                </div>
+              </section>
+
+              <section className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                  <h3 className="text-base font-bold text-slate-900">
+                    Paragraphs ({activityPage.data.paragraphs.length})
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActivityPage({
+                        ...activityPage,
+                        data: {
+                          ...activityPage.data,
+                          paragraphs: [...activityPage.data.paragraphs, ""],
+                        },
+                      })
+                    }
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-lg cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    Add Paragraph
+                  </button>
+                </div>
+                {activityPage.data.paragraphs.map((p, idx) => (
+                  <div key={idx} className="flex items-start gap-2">
+                    <textarea
+                      rows={3}
+                      value={p}
+                      placeholder={`Paragraph ${idx + 1}`}
+                      onChange={(e) => {
+                        const next = [...activityPage.data.paragraphs];
+                        next[idx] = e.target.value;
+                        setActivityPage({
+                          ...activityPage,
+                          data: { ...activityPage.data, paragraphs: next },
+                        });
+                      }}
+                      className="flex-1 px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                    <button
+                      type="button"
+                      aria-label={`Remove paragraph ${idx + 1}`}
+                      onClick={() =>
+                        setActivityPage({
+                          ...activityPage,
+                          data: {
+                            ...activityPage.data,
+                            paragraphs: activityPage.data.paragraphs.filter(
+                              (_, i) => i !== idx
+                            ),
+                          },
+                        })
+                      }
+                      className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg cursor-pointer mt-1"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                ))}
+              </section>
+            </div>
+          )}
+
+          {activeTab === "facilities" && selectedSchoolId && (
+            <div className="space-y-6">
+              <div className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-4 flex flex-wrap gap-2">
+                {(Object.keys(FACILITY_PAGE_META) as FacilityPageId[]).map((facId) => (
+                  <button
+                    key={facId}
+                    type="button"
+                    onClick={() => setActiveFacilityId(facId)}
+                    className={`px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wide cursor-pointer transition-colors ${activeFacilityId === facId
+                        ? "bg-slate-900 text-white shadow-xs"
+                        : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                      }`}
+                  >
+                    {FACILITY_PAGE_META[facId].label}
+                  </button>
+                ))}
+              </div>
+
+              <section className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-5">
+                <div className="border-b border-slate-100 pb-3">
+                  <h3 className="text-base font-bold text-slate-900">
+                    {FACILITY_PAGE_META[activeFacilityId].label} (
+                    {FACILITY_PAGE_META[activeFacilityId].route})
+                  </h3>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Page Title
+                    </label>
+                    <input
+                      type="text"
+                      value={facilityPage.title}
+                      onChange={(e) => setFacilityPage({ ...facilityPage, title: e.target.value })}
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Hero Image URL
+                    </label>
+                    <input
+                      type="text"
+                      value={facilityPage.heroImage}
+                      onChange={(e) =>
+                        setFacilityPage({ ...facilityPage, heroImage: e.target.value })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Status
+                    </label>
+                    <select
+                      value={facilityPage.status}
+                      onChange={(e) =>
+                        setFacilityPage({
+                          ...facilityPage,
+                          status: e.target.value as "draft" | "published",
+                        })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                    >
+                      <option value="published">Published (Live)</option>
+                      <option value="draft">Draft</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                    Subtitle
+                  </label>
+                  <input
+                    type="text"
+                    value={facilityPage.subtitle}
+                    onChange={(e) =>
+                      setFacilityPage({ ...facilityPage, subtitle: e.target.value })
+                    }
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                  />
+                </div>
+
+                {activeFacilityId !== "facilities-labs" && (
+                  <>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                          Section Heading
+                        </label>
+                        <input
+                          type="text"
+                          value={facilityPage.data.heading}
+                          onChange={(e) =>
+                            setFacilityPage({
+                              ...facilityPage,
+                              data: { ...facilityPage.data, heading: e.target.value },
+                            })
+                          }
+                          className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                          Feature Image 1 URL
+                        </label>
+                        <input
+                          type="text"
+                          value={facilityPage.data.images[0] ?? ""}
+                          onChange={(e) => {
+                            const next = [...facilityPage.data.images];
+                            next[0] = e.target.value;
+                            setFacilityPage({
+                              ...facilityPage,
+                              data: { ...facilityPage.data, images: next },
+                            });
+                          }}
+                          className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                        />
+                      </div>
+                    </div>
+                    {activeFacilityId === "facilities-sports-games" && (
+                      <div>
+                        <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                          Feature Image 2 URL
+                        </label>
+                        <input
+                          type="text"
+                          value={facilityPage.data.images[1] ?? ""}
+                          onChange={(e) => {
+                            const next = [...facilityPage.data.images];
+                            next[1] = e.target.value;
+                            setFacilityPage({
+                              ...facilityPage,
+                              data: { ...facilityPage.data, images: next },
+                            });
+                          }}
+                          className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                        />
+                      </div>
+                    )}
+                  </>
+                )}
+              </section>
+
+              {activeFacilityId === "facilities-labs" ? (
+                <section className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                    <h3 className="text-base font-bold text-slate-900">
+                      Laboratories ({facilityPage.data.labs.length})
+                    </h3>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setFacilityPage({
+                          ...facilityPage,
+                          data: {
+                            ...facilityPage.data,
+                            labs: [
+                              ...facilityPage.data.labs,
+                              { title: "", image: "", description: "" },
+                            ],
+                          },
+                        })
+                      }
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-lg cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      Add Lab
+                    </button>
+                  </div>
+                  <div className="space-y-4">
+                    {facilityPage.data.labs.map((lab, idx) => {
+                      const updateLab = (patch: Partial<FacilityLabDraft>) => {
+                        const next = [...facilityPage.data.labs];
+                        next[idx] = { ...lab, ...patch };
+                        setFacilityPage({
+                          ...facilityPage,
+                          data: { ...facilityPage.data, labs: next },
+                        });
+                      };
+                      return (
+                        <div
+                          key={idx}
+                          className="bg-slate-50/80 p-4 rounded-xl border border-slate-200 space-y-3"
+                        >
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
+                              {lab.title || `Lab #${idx + 1}`}
+                            </span>
+                            <button
+                              type="button"
+                              aria-label={`Remove ${lab.title || "lab"}`}
+                              onClick={() =>
+                                setFacilityPage({
+                                  ...facilityPage,
+                                  data: {
+                                    ...facilityPage.data,
+                                    labs: facilityPage.data.labs.filter((_, i) => i !== idx),
+                                  },
+                                })
+                              }
+                              className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg cursor-pointer"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          </div>
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div>
+                              <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
+                                Lab Name
+                              </label>
+                              <input
+                                type="text"
+                                value={lab.title}
+                                placeholder="e.g. Physics Lab"
+                                onChange={(e) => updateLab({ title: e.target.value })}
+                                className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
+                                Image URL
+                              </label>
+                              <input
+                                type="text"
+                                value={lab.image}
+                                placeholder="/facilities/phy lab.jpg"
+                                onChange={(e) => updateLab({ image: e.target.value })}
+                                className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                              />
+                            </div>
+                          </div>
+                          <div>
+                            <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
+                              Description
+                            </label>
+                            <textarea
+                              rows={2}
+                              value={lab.description}
+                              onChange={(e) => updateLab({ description: e.target.value })}
+                              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                            />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
+              ) : (
+                <section className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                    <h3 className="text-base font-bold text-slate-900">
+                      Paragraphs ({facilityPage.data.paragraphs.length})
+                    </h3>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setFacilityPage({
+                          ...facilityPage,
+                          data: {
+                            ...facilityPage.data,
+                            paragraphs: [...facilityPage.data.paragraphs, ""],
+                          },
+                        })
+                      }
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-lg cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      Add Paragraph
+                    </button>
+                  </div>
+                  {facilityPage.data.paragraphs.map((p, idx) => (
+                    <div key={idx} className="flex items-start gap-2">
+                      <textarea
+                        rows={3}
+                        value={p}
+                        placeholder={`Paragraph ${idx + 1}`}
+                        onChange={(e) => {
+                          const next = [...facilityPage.data.paragraphs];
+                          next[idx] = e.target.value;
+                          setFacilityPage({
+                            ...facilityPage,
+                            data: { ...facilityPage.data, paragraphs: next },
+                          });
+                        }}
+                        className="flex-1 px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                      />
+                      <button
+                        type="button"
+                        aria-label={`Remove paragraph ${idx + 1}`}
+                        onClick={() =>
+                          setFacilityPage({
+                            ...facilityPage,
+                            data: {
+                              ...facilityPage.data,
+                              paragraphs: facilityPage.data.paragraphs.filter(
+                                (_, i) => i !== idx
+                              ),
+                            },
+                          })
+                        }
+                        className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg cursor-pointer mt-1"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  ))}
+                </section>
+              )}
+            </div>
+          )}
+
+          {activeTab === "innovation" && selectedSchoolId && (
+            <div className="space-y-6">
+              <div className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-4 flex flex-wrap gap-2">
+                {(Object.keys(INNOVATION_PAGE_META) as InnovationPageId[]).map((invId) => (
+                  <button
+                    key={invId}
+                    type="button"
+                    onClick={() => setActiveInnovationId(invId)}
+                    className={`px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wide cursor-pointer transition-colors ${activeInnovationId === invId
+                        ? "bg-slate-900 text-white shadow-xs"
+                        : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                      }`}
+                  >
+                    {INNOVATION_PAGE_META[invId].label}
+                  </button>
+                ))}
+              </div>
+
+              <section className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-5">
+                <div className="border-b border-slate-100 pb-3">
+                  <h3 className="text-base font-bold text-slate-900">
+                    {INNOVATION_PAGE_META[activeInnovationId].label} (
+                    {INNOVATION_PAGE_META[activeInnovationId].route})
+                  </h3>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Page Title
+                    </label>
+                    <input
+                      type="text"
+                      value={innovationPage.title}
+                      onChange={(e) =>
+                        setInnovationPage({ ...innovationPage, title: e.target.value })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Hero Image URL
+                    </label>
+                    <input
+                      type="text"
+                      value={innovationPage.heroImage}
+                      onChange={(e) =>
+                        setInnovationPage({ ...innovationPage, heroImage: e.target.value })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Status
+                    </label>
+                    <select
+                      value={innovationPage.status}
+                      onChange={(e) =>
+                        setInnovationPage({
+                          ...innovationPage,
+                          status: e.target.value as "draft" | "published",
+                        })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                    >
+                      <option value="published">Published (Live)</option>
+                      <option value="draft">Draft</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                    Subtitle
+                  </label>
+                  <input
+                    type="text"
+                    value={innovationPage.subtitle}
+                    onChange={(e) =>
+                      setInnovationPage({ ...innovationPage, subtitle: e.target.value })
+                    }
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                  />
+                </div>
+
+                {activeInnovationId === "innovation-csrs" ? (
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      CSRS Content Body
+                    </label>
+                    <textarea
+                      rows={5}
+                      value={innovationPage.data.body}
+                      placeholder="Describe the Chinmaya Social Responsibility Scheme initiatives..."
+                      onChange={(e) =>
+                        setInnovationPage({
+                          ...innovationPage,
+                          data: { ...innovationPage.data, body: e.target.value },
+                        })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                  </div>
+                ) : (
+                  <>
+                    <div>
+                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                        Section Heading
+                      </label>
+                      <input
+                        type="text"
+                        value={innovationPage.data.heading}
+                        onChange={(e) =>
+                          setInnovationPage({
+                            ...innovationPage,
+                            data: { ...innovationPage.data, heading: e.target.value },
+                          })
+                        }
+                        className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                        Description
+                      </label>
+                      <textarea
+                        rows={4}
+                        value={innovationPage.data.description}
+                        onChange={(e) =>
+                          setInnovationPage({
+                            ...innovationPage,
+                            data: { ...innovationPage.data, description: e.target.value },
+                          })
+                        }
+                        className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                      />
+                    </div>
+                  </>
+                )}
+              </section>
+
+              {activeInnovationId !== "innovation-csrs" && (
+                <section className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                    <h3 className="text-base font-bold text-slate-900">
+                      Gallery Images ({innovationPage.data.images.length})
+                    </h3>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setInnovationPage({
+                          ...innovationPage,
+                          data: {
+                            ...innovationPage.data,
+                            images: [
+                              ...innovationPage.data.images,
+                              { id: `inv-${Date.now()}`, src: "", title: "" },
+                            ],
+                          },
+                        })
+                      }
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-lg cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      Add Image
+                    </button>
+                  </div>
+                  <div className="space-y-3">
+                    {innovationPage.data.images.map((img, idx) => (
+                      <div
+                        key={img.id}
+                        className="grid grid-cols-1 md:grid-cols-2 gap-3 bg-slate-50/80 p-3.5 rounded-xl border border-slate-200 items-end"
+                      >
+                        <div>
+                          <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
+                            Image URL
+                          </label>
+                          <input
+                            type="text"
+                            value={img.src}
+                            placeholder="/image/AI and robotics.jpeg"
+                            onChange={(e) => {
+                              const next = [...innovationPage.data.images];
+                              next[idx] = { ...img, src: e.target.value };
+                              setInnovationPage({
+                                ...innovationPage,
+                                data: { ...innovationPage.data, images: next },
+                              });
+                            }}
+                            className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                          />
+                        </div>
+                        <div className="flex items-end gap-2">
+                          <div className="flex-1">
+                            <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
+                              Title
+                            </label>
+                            <input
+                              type="text"
+                              value={img.title}
+                              placeholder="Image caption"
+                              onChange={(e) => {
+                                const next = [...innovationPage.data.images];
+                                next[idx] = { ...img, title: e.target.value };
+                                setInnovationPage({
+                                  ...innovationPage,
+                                  data: { ...innovationPage.data, images: next },
+                                });
+                              }}
+                              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                            />
+                          </div>
+                          <button
+                            type="button"
+                            aria-label={`Remove ${img.title || "image"}`}
+                            onClick={() =>
+                              setInnovationPage({
+                                ...innovationPage,
+                                data: {
+                                  ...innovationPage.data,
+                                  images: innovationPage.data.images.filter((_, i) => i !== idx),
+                                },
+                              })
+                            }
+                            className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg cursor-pointer shrink-0"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
+            </div>
+          )}
+
           {activeTab === "collections" && selectedSchoolId && user && (
             <div className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
@@ -1213,11 +5116,10 @@ export function AdminDashboardClient() {
                         setEditingItem(null);
                         setShowNewForm(false);
                       }}
-                      className={`px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wide cursor-pointer transition-colors ${
-                        activeCollection === col
+                      className={`px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wide cursor-pointer transition-colors ${activeCollection === col
                           ? "bg-slate-900 text-white shadow-xs"
                           : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                      }`}
+                        }`}
                     >
                       {col}
                     </button>
@@ -1238,9 +5140,14 @@ export function AdminDashboardClient() {
 
               {(showNewForm || editingItem) && (
                 <CollectionItemForm
-                  key={String(editingItem?.id ?? `new-${activeCollection}`)}
+                  key={String(editingItem?.id ?? `new-${activeCollection}-${peopleKindFilter}`)}
                   collection={activeCollection}
-                  initialItem={editingItem}
+                  initialItem={
+                    editingItem ??
+                    (activeCollection === "people" && peopleKindFilter !== "all"
+                      ? { kind: peopleKindFilter }
+                      : null)
+                  }
                   schoolId={selectedSchoolId}
                   getToken={() => user.getIdToken()}
                   onSave={handleSaveCollectionItem}
@@ -1251,16 +5158,123 @@ export function AdminDashboardClient() {
                 />
               )}
 
+              {activeCollection === "people" && (
+                <div className="bg-slate-50/80 border border-slate-200 rounded-xl p-4 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex flex-wrap gap-1.5">
+                      {(
+                        [
+                          { id: "all", label: "All People" },
+                          { id: "management-featured", label: "Management Featured" },
+                          { id: "management-member", label: "Management Member" },
+                          { id: "principal-desk", label: "Principal Desk" },
+                          { id: "frontrunner", label: "Frontrunners" },
+                          { id: "mentor-faculty", label: "Mentor Faculty" },
+                          { id: "mentor-office", label: "Mentor Office" },
+                          { id: "testimonial", label: "Testimonials" },
+                        ] as const
+                      ).map((opt) => {
+                        const count =
+                          opt.id === "all"
+                            ? collectionItems.length
+                            : collectionItems.filter((it) => String(it.kind || "") === opt.id)
+                              .length;
+                        return (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() => setPeopleKindFilter(opt.id)}
+                            className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${peopleKindFilter === opt.id
+                                ? "bg-slate-900 text-white"
+                                : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100"
+                              }`}
+                          >
+                            {opt.label} ({count})
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <input
+                      type="text"
+                      value={peopleSearch}
+                      onChange={(e) => setPeopleSearch(e.target.value)}
+                      placeholder="Search name, role, or ID..."
+                      className="w-full sm:w-64 px-3 py-1.5 border border-slate-200 rounded-lg text-xs bg-white"
+                    />
+                  </div>
+                </div>
+              )}
+
               <div className="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden">
-                {collectionItems.length === 0 ? (
-                  <p className="p-8 text-sm text-slate-500 text-center">
-                    No records in {activeCollection} yet. Click &ldquo;Add New&rdquo; above to create one.
-                  </p>
-                ) : (
-                  collectionItems.map((item) => {
+                {(() => {
+                  const KIND_ORDER: Record<string, number> = {
+                    "management-featured": 1,
+                    "management-member": 2,
+                    "principal-desk": 3,
+                    frontrunner: 4,
+                    "mentor-faculty": 5,
+                    "mentor-office": 6,
+                    testimonial: 7,
+                  };
+                  const KIND_LABELS: Record<string, string> = {
+                    "management-featured": "Management Featured",
+                    "management-member": "Management Member",
+                    "principal-desk": "Principal Desk",
+                    frontrunner: "Frontrunner",
+                    "mentor-faculty": "Mentor Faculty",
+                    "mentor-office": "Mentor Office",
+                    testimonial: "Testimonial",
+                  };
+                  const filteredItems =
+                    activeCollection === "people"
+                      ? [...collectionItems]
+                        .filter((item) => {
+                          if (
+                            peopleKindFilter !== "all" &&
+                            String(item.kind || "") !== peopleKindFilter
+                          ) {
+                            return false;
+                          }
+                          if (peopleSearch.trim()) {
+                            const q = peopleSearch.trim().toLowerCase();
+                            const hay = `${String(item.name || "")} ${String(item.role || "")} ${String(item.id || "")} ${String(item.kind || "")}`.toLowerCase();
+                            return hay.includes(q);
+                          }
+                          return true;
+                        })
+                        .sort((a, b) => {
+                          const ka = KIND_ORDER[String(a.kind || "")] ?? 99;
+                          const kb = KIND_ORDER[String(b.kind || "")] ?? 99;
+                          if (ka !== kb) return ka - kb;
+                          const oa = Number(a.order ?? 0);
+                          const ob = Number(b.order ?? 0);
+                          if (oa !== ob) return oa - ob;
+                          return String(a.name || "").localeCompare(String(b.name || ""));
+                        })
+                      : collectionItems;
+
+                  if (filteredItems.length === 0) {
+                    return (
+                      <p className="p-8 text-sm text-slate-500 text-center">
+                        {collectionItems.length === 0
+                          ? `No records in ${activeCollection} yet. Click "Add New" above to create one.`
+                          : "No matching records for the selected filter."}
+                      </p>
+                    );
+                  }
+
+                  return filteredItems.map((item) => {
                     const id = String(item.id);
                     const title = String(item.title || item.name || id);
-                    const subtitle = String(item.kind || item.category || item.role || "");
+                    const kindStr = String(item.kind || "");
+                    const kindLabel =
+                      activeCollection === "people" && kindStr
+                        ? (KIND_LABELS[kindStr] ?? kindStr)
+                        : "";
+                    const subtitle =
+                      activeCollection === "people"
+                        ? String(item.role || "")
+                        : String(item.kind || item.category || item.role || "");
                     const status = String(item.status || "published");
                     return (
                       <div
@@ -1268,7 +5282,14 @@ export function AdminDashboardClient() {
                         className="p-4 flex flex-wrap items-center justify-between gap-4 hover:bg-slate-50/80 transition-colors"
                       >
                         <div className="min-w-0">
-                          <p className="font-semibold text-sm text-slate-900 truncate">{title}</p>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <p className="font-semibold text-sm text-slate-900 truncate">{title}</p>
+                            {kindLabel && (
+                              <span className="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200">
+                                {kindLabel}
+                              </span>
+                            )}
+                          </div>
                           <p className="text-xs text-slate-500 mt-0.5">
                             {subtitle ? `${subtitle} · ` : ""}
                             <span className="font-mono">{id}</span>
@@ -1293,11 +5314,10 @@ export function AdminDashboardClient() {
                           <button
                             type="button"
                             onClick={() => handleToggleItemStatus(item)}
-                            className={`px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer ${
-                              status === "published"
+                            className={`px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer ${status === "published"
                                 ? "bg-emerald-100 text-emerald-800 hover:bg-emerald-200/70"
                                 : "bg-amber-100 text-amber-800 hover:bg-amber-200/70"
-                            }`}
+                              }`}
                           >
                             {status}
                           </button>
@@ -1312,8 +5332,8 @@ export function AdminDashboardClient() {
                         </div>
                       </div>
                     );
-                  })
-                )}
+                  });
+                })()}
               </div>
             </div>
           )}

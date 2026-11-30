@@ -1,5 +1,5 @@
 import "server-only";
-import { cert, getApps, initializeApp, type App } from "firebase-admin/app";
+import { cert, getApps, initializeApp, type App, type ServiceAccount } from "firebase-admin/app";
 import { getAuth, type Auth } from "firebase-admin/auth";
 import { getFirestore, initializeFirestore, type Firestore } from "firebase-admin/firestore";
 
@@ -65,7 +65,10 @@ export function getFirebaseAdminApp(): App {
       projectId,
       clientEmail,
       privateKey,
-    }),
+      project_id: projectId,
+      client_email: clientEmail,
+      private_key: privateKey,
+    } as unknown as ServiceAccount),
     projectId,
   });
 

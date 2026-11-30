@@ -194,7 +194,11 @@ export function AboutBeginningClient({
                   className="group relative"
                 >
                   <div
-                    className="absolute -left-4 top-1/2 -translate-y-1/2 text-[8rem] lg:text-[11rem] font-black leading-none select-none pointer-events-none transition-opacity duration-500 opacity-[0.07] group-hover:opacity-[0.14]"
+                    className={`absolute -left-4 top-1/2 -translate-y-1/2 font-black leading-none select-none pointer-events-none transition-opacity duration-500 opacity-[0.07] group-hover:opacity-[0.14] ${
+                      c.year.length > 5
+                        ? "text-6xl lg:text-8xl"
+                        : "text-[8rem] lg:text-[11rem]"
+                    }`}
                     style={{ color: c.accent }}
                   >
                     {c.year}
@@ -213,8 +217,8 @@ export function AboutBeginningClient({
                     />
 
                     <div className="p-7 md:p-9">
-                      <div className="flex flex-col md:flex-row md:items-start gap-6">
-                        <div className="md:w-48 shrink-0">
+                      <div className="flex flex-col md:flex-row md:items-start gap-6 md:gap-8">
+                        <div className="md:w-56 shrink-0 min-w-0">
                           <div className="inline-flex items-center gap-2 mb-3">
                             {c.milestone && (
                               <span
@@ -226,7 +230,11 @@ export function AboutBeginningClient({
                             )}
                           </div>
                           <p
-                            className="text-4xl md:text-5xl font-black leading-none mb-2"
+                            className={`font-black leading-tight mb-2 break-words ${
+                              c.year.length > 5
+                                ? "text-2xl md:text-3xl"
+                                : "text-4xl md:text-5xl leading-none"
+                            }`}
                             style={{ color: c.accent }}
                           >
                             {c.year}
@@ -237,7 +245,7 @@ export function AboutBeginningClient({
                           <div className="mt-4 w-8 h-0.5 rounded-full" style={{ background: c.accent }} />
                         </div>
 
-                        <div className="flex-1">
+                        <div className="flex-1 min-w-0">
                           <p className="text-slate-400 text-[10px] font-black uppercase tracking-[0.25em] mb-2">
                             {c.label}
                           </p>

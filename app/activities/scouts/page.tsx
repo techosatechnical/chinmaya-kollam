@@ -6,6 +6,11 @@ import { getSchoolPageContent } from "@/lib/data/school-repository";
 export default async function ScoutsGuidesPage() {
   const school = await requireActiveSchool();
   const page = await getSchoolPageContent(school.id, "activities-scouts");
+  const heading = (page?.data?.heading as string | undefined) || "Be Prepared";
+  const images = (page?.data?.images as string[] | undefined) ?? [
+    "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=1000&auto=format&fit=crop",
+    "https://jsspshsr.com/wp-content/uploads/2022/03/DSCN0059-scaled.jpg",
+  ];
   const paragraphs = (page?.data?.paragraphs as string[] | undefined) ?? [
     `The Scout and Guide unit at ${school.name} functions with energy, discipline, and community spirit.`,
     "Students participate in camps, leadership activities, and national service initiatives.",
@@ -35,19 +40,23 @@ export default async function ScoutsGuidesPage() {
         <div className="bg-white rounded-md shadow-xl shadow-slate-200/50 border border-slate-200 p-8 md:p-12">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="grid grid-cols-2 gap-4">
-              <img
-                src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=1000&auto=format&fit=crop"
-                alt="Camping"
-                className="w-full h-64 object-cover rounded-md shadow-lg hover:scale-105 transition-transform duration-500 mb-8"
-              />
-              <img
-                src="https://jsspshsr.com/wp-content/uploads/2022/03/DSCN0059-scaled.jpg"
-                alt="Scout activities"
-                className="w-full h-64 object-cover rounded-md shadow-lg hover:scale-105 transition-transform duration-500 mt-8"
-              />
+              {images[0] && (
+                <img
+                  src={images[0]}
+                  alt="Scouts highlight 1"
+                  className="w-full h-64 object-cover rounded-md shadow-lg hover:scale-105 transition-transform duration-500 mb-8"
+                />
+              )}
+              {images[1] && (
+                <img
+                  src={images[1]}
+                  alt="Scouts highlight 2"
+                  className="w-full h-64 object-cover rounded-md shadow-lg hover:scale-105 transition-transform duration-500 mt-8"
+                />
+              )}
             </div>
             <div className="space-y-6 text-slate-600 text-lg leading-relaxed">
-              <h2 className="text-3xl font-bold text-slate-900 mb-6">Be Prepared</h2>
+              <h2 className="text-3xl font-bold text-slate-900 mb-6">{heading}</h2>
               {paragraphs.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
