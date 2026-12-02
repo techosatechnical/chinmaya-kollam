@@ -10,9 +10,11 @@ const ALLOWED_IMAGE_TYPES = new Set([
   "image/avif",
 ]);
 const ALLOWED_DOC_TYPES = new Set(["application/pdf"]);
+const ALLOWED_VIDEO_TYPES = new Set(["video/mp4", "video/webm", "video/quicktime"]);
 
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // 5 MB
 const MAX_PDF_BYTES = 10 * 1024 * 1024; // 10 MB
+const MAX_VIDEO_BYTES = 50 * 1024 * 1024; // 50 MB
 
 export interface UploadResult {
   url: string;
@@ -31,18 +33,22 @@ export function validateUploadFile(
   fileName: string,
   contentType: string,
   sizeBytes: number
-): { kind: "image" | "pdf"; sanitizedName: string } {
+): { kind: "image" | "pdf" | "video"; sanitizedName: string } {
   const isImage = ALLOWED_IMAGE_TYPES.has(contentType);
   const isPdf = ALLOWED_DOC_TYPES.has(contentType);
+  const isVideo = ALLOWED_VIDEO_TYPES.has(contentType);
 
-  if (!isImage && !isPdf) {
-    throw new Error("Unsupported file type. Allowed: JPEG, PNG, WebP, AVIF, PDF.");
+  if (!isImage && !isPdf && !isVideo) {
+    throw new Error("Unsupported file type. Allowed: JPEG, PNG, WebP, AVIF, PDF, MP4, WebM.");
   }
   if (isImage && sizeBytes > MAX_IMAGE_BYTES) {
     throw new Error("Image exceeds maximum size of 5 MB.");
   }
   if (isPdf && sizeBytes > MAX_PDF_BYTES) {
     throw new Error("PDF exceeds maximum size of 10 MB.");
+  }
+  if (isVideo && sizeBytes > MAX_VIDEO_BYTES) {
+    throw new Error("Video exceeds maximum size of 50 MB.");
   }
 
   const sanitizedName = fileName
@@ -51,7 +57,7 @@ export function validateUploadFile(
     .replace(/^-+|-+$/g, "");
 
   return {
-    kind: isImage ? "image" : "pdf",
+    kind: isImage ? "image" : isPdf ? "pdf" : "video",
     sanitizedName: sanitizedName || `upload-${Date.now()}`,
   };
 }
@@ -63,7 +69,7 @@ export function validateUploadFile(
  */
 export async function uploadSchoolMedia(params: {
   schoolId: SchoolId;
-  folder: "images" | "documents" | "logos";
+  folder: "images" | "documents" | "logos" | "videos";
   fileName: string;
   contentType: string;
   buffer: Buffer;
@@ -105,5 +111,63 @@ export async function uploadSchoolMedia(params: {
     storagePath,
     contentType: params.contentType,
     sizeBytes: params.buffer.byteLength,
+  };
+}
+
+export async function createSignedUploadUrl(params: {
+  schoolId: SchoolId;
+  folder: "images" | "documents" | "logos" | "videos";
+  fileName: string;
+  contentType: string;
+  sizeBytes: number;
+}): Promise<{ uploadUrl: string; storagePath: string; publicUrl: string }> {
+  if (!isStorageConfigured()) {
+    throw new Error(
+      "Firebase Storage bucket is not configured. Set FIREBASE_STORAGE_BUCKET or provide a direct asset URL."
+    );
+  }
+
+  const { sanitizedName } = validateUploadFile(
+    params.fileName,
+    params.contentType,
+    params.sizeBytes
+  );
+
+  const bucketName =
+    process.env.FIREBASE_STORAGE_BUCKET || process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET;
+  const app = getFirebaseAdminApp();
+  const bucket = getStorage(app).bucket(bucketName);
+  const storagePath = `schools/${params.schoolId}/public/${params.folder}/${Date.now()}-${sanitizedName}`;
+  const file = bucket.file(storagePath);
+
+  const [uploadUrl] = await file.getSignedUrl({
+    version: "v4",
+    action: "write",
+    expires: Date.now() + 15 * 60 * 1000,
+    contentType: params.contentType,
+  });
+
+  const publicUrl = `https://storage.googleapis.com/${bucket.name}/${storagePath}`;
+  return { uploadUrl, storagePath, publicUrl };
+}
+
+export async function finalizeSignedUpload(params: {
+  schoolId: SchoolId;
+  storagePath: string;
+}): Promise<{ url: string }> {
+  const expectedPrefix = `schools/${params.schoolId}/public/`;
+  if (!params.storagePath.startsWith(expectedPrefix)) {
+    throw new Error("Invalid storagePath for this school.");
+  }
+
+  const bucketName =
+    process.env.FIREBASE_STORAGE_BUCKET || process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET;
+  const app = getFirebaseAdminApp();
+  const bucket = getStorage(app).bucket(bucketName);
+  const file = bucket.file(params.storagePath);
+  await file.makePublic();
+
+  return {
+    url: `https://storage.googleapis.com/${bucket.name}/${params.storagePath}`,
   };
 }

@@ -9,6 +9,7 @@ import {
   CollectionItemForm,
   type CollectionName,
 } from "@/components/admin/CollectionItemForm";
+import { AdminUploadButton } from "@/components/admin/AdminUploadButton";
 import {
   LogOut,
   Save,
@@ -2063,6 +2064,128 @@ export function AdminDashboardClient() {
                 </div>
               </section>
 
+              {/* Website Logos Card */}
+              {selectedSchoolId && user && (
+                <section className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-5">
+                  <div className="border-b border-slate-100 pb-3 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <h3 className="text-base font-bold text-slate-900">Website Logos (Images)</h3>
+                      <p className="text-xs text-slate-500 mt-0.5">
+                        Upload or paste logo image URLs for the navbar badge, wordmark, mobile menu, and footer.
+                      </p>
+                    </div>
+                    <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={schoolConfig.branding.tintLogoText}
+                        onChange={(e) =>
+                          setSchoolConfig({
+                            ...schoolConfig,
+                            branding: {
+                              ...schoolConfig.branding,
+                              tintLogoText: e.target.checked,
+                            },
+                          })
+                        }
+                        className="rounded border-slate-300"
+                      />
+                      Tint Navbar Wordmark Orange
+                    </label>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {(
+                      [
+                        {
+                          key: "logoWhiteBadge",
+                          label: "Navbar Badge Logo (White/Icon)",
+                          placeholder: "/logos/CV Kollam white logo.png",
+                          darkPreview: true,
+                        },
+                        {
+                          key: "logoTextWhite",
+                          label: "Navbar Wordmark Logo (Horizontal)",
+                          placeholder: "/logos/CV Kollam text white.png",
+                          darkPreview: false,
+                        },
+                        {
+                          key: "logoDark",
+                          label: "Mobile Menu Logo (Dark)",
+                          placeholder: "/logos/CV Kollam BLACK.png",
+                          darkPreview: false,
+                        },
+                        {
+                          key: "logoWhiteFull",
+                          label: "Footer Logo (White Full)",
+                          placeholder: "/logos/CV Kollam WHITE.png",
+                          darkPreview: true,
+                        },
+                      ] as const
+                    ).map((logoField) => {
+                      const val = schoolConfig.branding[logoField.key];
+                      return (
+                        <div
+                          key={logoField.key}
+                          className="border border-slate-200 rounded-xl p-4 bg-slate-50/60 space-y-2.5"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <label className="block text-xs font-bold uppercase tracking-wider text-slate-600">
+                              {logoField.label}
+                            </label>
+                            {val && (
+                              <div
+                                className={`h-8 px-2 rounded border border-slate-200 flex items-center justify-center ${
+                                  logoField.darkPreview ? "bg-slate-900" : "bg-white"
+                                }`}
+                              >
+                                <img
+                                  src={val}
+                                  alt={logoField.label}
+                                  className="max-h-6 w-auto object-contain"
+                                />
+                              </div>
+                            )}
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <input
+                              type="text"
+                              value={val}
+                              placeholder={logoField.placeholder}
+                              onChange={(e) =>
+                                setSchoolConfig({
+                                  ...schoolConfig,
+                                  branding: {
+                                    ...schoolConfig.branding,
+                                    [logoField.key]: e.target.value,
+                                  },
+                                })
+                              }
+                              className="flex-1 min-w-0 px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                            />
+                            <AdminUploadButton
+                              schoolId={selectedSchoolId}
+                              folder="logos"
+                              label="Upload"
+                              getToken={() => user.getIdToken()}
+                              onUploaded={(url) =>
+                                setSchoolConfig({
+                                  ...schoolConfig,
+                                  branding: {
+                                    ...schoolConfig.branding,
+                                    [logoField.key]: url,
+                                  },
+                                })
+                              }
+                              onError={(msg) => setFeedback({ type: "err", text: msg })}
+                            />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
+              )}
+
               {/* Theme Colors Card */}
               <section className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-5">
                 <div className="border-b border-slate-100 pb-3 flex flex-wrap items-center justify-between gap-3">
@@ -2335,17 +2458,39 @@ export function AdminDashboardClient() {
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                       Hero Media URL
                     </label>
-                    <input
-                      type="text"
-                      value={schoolConfig.hero.mediaUrl}
-                      onChange={(e) =>
-                        setSchoolConfig({
-                          ...schoolConfig,
-                          hero: { ...schoolConfig.hero, mediaUrl: e.target.value },
-                        })
-                      }
-                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/15"
-                    />
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        value={schoolConfig.hero.mediaUrl}
+                        onChange={(e) =>
+                          setSchoolConfig({
+                            ...schoolConfig,
+                            hero: { ...schoolConfig.hero, mediaUrl: e.target.value },
+                          })
+                        }
+                        className="flex-1 min-w-0 px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                      />
+                      {selectedSchoolId && user && (
+                        <AdminUploadButton
+                          schoolId={selectedSchoolId}
+                          folder={schoolConfig.hero.mediaType === "video" ? "videos" : "images"}
+                          accept={
+                            schoolConfig.hero.mediaType === "video"
+                              ? "video/mp4,video/webm,video/quicktime"
+                              : "image/jpeg,image/png,image/webp,image/avif"
+                          }
+                          label={schoolConfig.hero.mediaType === "video" ? "Upload Video" : "Upload Image"}
+                          getToken={() => user.getIdToken()}
+                          onUploaded={(url) =>
+                            setSchoolConfig({
+                              ...schoolConfig,
+                              hero: { ...schoolConfig.hero, mediaUrl: url },
+                            })
+                          }
+                          onError={(msg) => setFeedback({ type: "err", text: msg })}
+                        />
+                      )}
+                    </div>
                   </div>
                   <div>
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
@@ -2445,21 +2590,38 @@ export function AdminDashboardClient() {
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                       History Image URL
                     </label>
-                    <input
-                      type="text"
-                      value={schoolConfig.historySummary.image}
-                      placeholder="/image/about2.webp"
-                      onChange={(e) =>
-                        setSchoolConfig({
-                          ...schoolConfig,
-                          historySummary: {
-                            ...schoolConfig.historySummary,
-                            image: e.target.value,
-                          },
-                        })
-                      }
-                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/15"
-                    />
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        value={schoolConfig.historySummary.image}
+                        placeholder="/image/about2.webp"
+                        onChange={(e) =>
+                          setSchoolConfig({
+                            ...schoolConfig,
+                            historySummary: {
+                              ...schoolConfig.historySummary,
+                              image: e.target.value,
+                            },
+                          })
+                        }
+                        className="flex-1 min-w-0 px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                      />
+                      {selectedSchoolId && user && (
+                        <AdminUploadButton
+                          schoolId={selectedSchoolId}
+                          folder="images"
+                          label="Upload"
+                          getToken={() => user.getIdToken()}
+                          onUploaded={(url) =>
+                            setSchoolConfig({
+                              ...schoolConfig,
+                              historySummary: { ...schoolConfig.historySummary, image: url },
+                            })
+                          }
+                          onError={(msg) => setFeedback({ type: "err", text: msg })}
+                        />
+                      )}
+                    </div>
                   </div>
                   <div>
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
@@ -2696,13 +2858,25 @@ export function AdminDashboardClient() {
                               <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
                                 Photo Image URL
                               </label>
-                              <input
-                                type="text"
-                                value={msg.image}
-                                placeholder="/image/principal.jpg"
-                                onChange={(e) => updateMsg({ image: e.target.value })}
-                                className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
-                              />
+                              <div className="flex items-center gap-2">
+                                <input
+                                  type="text"
+                                  value={msg.image}
+                                  placeholder="/image/principal.jpg"
+                                  onChange={(e) => updateMsg({ image: e.target.value })}
+                                  className="flex-1 min-w-0 px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                                />
+                                {selectedSchoolId && user && (
+                                  <AdminUploadButton
+                                    schoolId={selectedSchoolId}
+                                    folder="images"
+                                    label="Upload"
+                                    getToken={() => user.getIdToken()}
+                                    onUploaded={(url) => updateMsg({ image: url })}
+                                    onError={(errMsg) => setFeedback({ type: "err", text: errMsg })}
+                                  />
+                                )}
+                              </div>
                             </div>
                             <div>
                               <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
@@ -2873,20 +3047,45 @@ export function AdminDashboardClient() {
                           <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
                             Image URL
                           </label>
-                          <input
-                            type="text"
-                            value={fac.image}
-                            placeholder="Image URL (e.g. /facilities/library.jpg)"
-                            onChange={(e) => {
-                              const next = [...schoolConfig.facilitiesSection.items];
-                              next[idx] = { ...fac, image: e.target.value };
-                              setSchoolConfig({
-                                ...schoolConfig,
-                                facilitiesSection: { ...schoolConfig.facilitiesSection, items: next },
-                              });
-                            }}
-                            className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
-                          />
+                          <div className="flex items-center gap-1.5">
+                            <input
+                              type="text"
+                              value={fac.image}
+                              placeholder="Image URL (e.g. /facilities/library.jpg)"
+                              onChange={(e) => {
+                                const next = [...schoolConfig.facilitiesSection.items];
+                                next[idx] = { ...fac, image: e.target.value };
+                                setSchoolConfig({
+                                  ...schoolConfig,
+                                  facilitiesSection: {
+                                    ...schoolConfig.facilitiesSection,
+                                    items: next,
+                                  },
+                                });
+                              }}
+                              className="flex-1 min-w-0 px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                            />
+                            {selectedSchoolId && user && (
+                              <AdminUploadButton
+                                schoolId={selectedSchoolId}
+                                folder="images"
+                                label="Upload"
+                                getToken={() => user.getIdToken()}
+                                onUploaded={(url) => {
+                                  const next = [...schoolConfig.facilitiesSection.items];
+                                  next[idx] = { ...fac, image: url };
+                                  setSchoolConfig({
+                                    ...schoolConfig,
+                                    facilitiesSection: {
+                                      ...schoolConfig.facilitiesSection,
+                                      items: next,
+                                    },
+                                  });
+                                }}
+                                onError={(msg) => setFeedback({ type: "err", text: msg })}
+                              />
+                            )}
+                          </div>
                         </div>
                         <div>
                           <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
@@ -2961,14 +3160,28 @@ export function AdminDashboardClient() {
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                       Hero Image URL
                     </label>
-                    <input
-                      type="text"
-                      value={overviewPage.heroImage}
-                      onChange={(e) =>
-                        setOverviewPage({ ...overviewPage, heroImage: e.target.value })
-                      }
-                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
-                    />
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        value={overviewPage.heroImage}
+                        onChange={(e) =>
+                          setOverviewPage({ ...overviewPage, heroImage: e.target.value })
+                        }
+                        className="flex-1 min-w-0 px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                      />
+                      {user && (
+                        <AdminUploadButton
+                          schoolId={selectedSchoolId}
+                          folder="images"
+                          label="Upload"
+                          getToken={() => user.getIdToken()}
+                          onUploaded={(url) =>
+                            setOverviewPage({ ...overviewPage, heroImage: url })
+                          }
+                          onError={(msg) => setFeedback({ type: "err", text: msg })}
+                        />
+                      )}
+                    </div>
                   </div>
                   <div>
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
@@ -3118,13 +3331,25 @@ export function AdminDashboardClient() {
                               <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
                                 Image URL
                               </label>
-                              <input
-                                type="text"
-                                value={sec.image}
-                                placeholder="/image/about1.avif"
-                                onChange={(e) => updateSec({ image: e.target.value })}
-                                className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
-                              />
+                              <div className="flex items-center gap-1.5">
+                                <input
+                                  type="text"
+                                  value={sec.image}
+                                  placeholder="/image/about1.avif"
+                                  onChange={(e) => updateSec({ image: e.target.value })}
+                                  className="flex-1 min-w-0 px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                                />
+                                {user && (
+                                  <AdminUploadButton
+                                    schoolId={selectedSchoolId}
+                                    folder="images"
+                                    label="Upload"
+                                    getToken={() => user.getIdToken()}
+                                    onUploaded={(url) => updateSec({ image: url })}
+                                    onError={(msg) => setFeedback({ type: "err", text: msg })}
+                                  />
+                                )}
+                              </div>
                             </div>
                           </div>
                           <div>
@@ -3194,6 +3419,23 @@ export function AdminDashboardClient() {
                         }}
                         className="flex-1 px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
                       />
+                      {user && (
+                        <AdminUploadButton
+                          schoolId={selectedSchoolId}
+                          folder="images"
+                          label="Upload"
+                          getToken={() => user.getIdToken()}
+                          onUploaded={(url) => {
+                            const next = [...overviewPage.data.galleryImages];
+                            next[idx] = { ...img, src: url };
+                            setOverviewPage({
+                              ...overviewPage,
+                              data: { ...overviewPage.data, galleryImages: next },
+                            });
+                          }}
+                          onError={(msg) => setFeedback({ type: "err", text: msg })}
+                        />
+                      )}
                       <button
                         type="button"
                         aria-label={`Remove gallery image ${idx + 1}`}
@@ -3243,14 +3485,28 @@ export function AdminDashboardClient() {
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                       Hero Image URL
                     </label>
-                    <input
-                      type="text"
-                      value={beginningPage.heroImage}
-                      onChange={(e) =>
-                        setBeginningPage({ ...beginningPage, heroImage: e.target.value })
-                      }
-                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
-                    />
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        value={beginningPage.heroImage}
+                        onChange={(e) =>
+                          setBeginningPage({ ...beginningPage, heroImage: e.target.value })
+                        }
+                        className="flex-1 min-w-0 px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                      />
+                      {user && (
+                        <AdminUploadButton
+                          schoolId={selectedSchoolId}
+                          folder="images"
+                          label="Upload"
+                          getToken={() => user.getIdToken()}
+                          onUploaded={(url) =>
+                            setBeginningPage({ ...beginningPage, heroImage: url })
+                          }
+                          onError={(msg) => setFeedback({ type: "err", text: msg })}
+                        />
+                      )}
+                    </div>
                   </div>
                   <div>
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
@@ -3519,14 +3775,28 @@ export function AdminDashboardClient() {
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                       Hero Image URL
                     </label>
-                    <input
-                      type="text"
-                      value={academicsPage.heroImage}
-                      onChange={(e) =>
-                        setAcademicsPage({ ...academicsPage, heroImage: e.target.value })
-                      }
-                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
-                    />
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        value={academicsPage.heroImage}
+                        onChange={(e) =>
+                          setAcademicsPage({ ...academicsPage, heroImage: e.target.value })
+                        }
+                        className="flex-1 min-w-0 px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                      />
+                      {user && (
+                        <AdminUploadButton
+                          schoolId={selectedSchoolId}
+                          folder="images"
+                          label="Upload"
+                          getToken={() => user.getIdToken()}
+                          onUploaded={(url) =>
+                            setAcademicsPage({ ...academicsPage, heroImage: url })
+                          }
+                          onError={(msg) => setFeedback({ type: "err", text: msg })}
+                        />
+                      )}
+                    </div>
                   </div>
                   <div>
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
@@ -3585,17 +3855,34 @@ export function AdminDashboardClient() {
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                       Curriculum Image URL
                     </label>
-                    <input
-                      type="text"
-                      value={academicsPage.data.curriculumImage}
-                      onChange={(e) =>
-                        setAcademicsPage({
-                          ...academicsPage,
-                          data: { ...academicsPage.data, curriculumImage: e.target.value },
-                        })
-                      }
-                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
-                    />
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        value={academicsPage.data.curriculumImage}
+                        onChange={(e) =>
+                          setAcademicsPage({
+                            ...academicsPage,
+                            data: { ...academicsPage.data, curriculumImage: e.target.value },
+                          })
+                        }
+                        className="flex-1 min-w-0 px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                      />
+                      {user && (
+                        <AdminUploadButton
+                          schoolId={selectedSchoolId}
+                          folder="images"
+                          label="Upload"
+                          getToken={() => user.getIdToken()}
+                          onUploaded={(url) =>
+                            setAcademicsPage({
+                              ...academicsPage,
+                              data: { ...academicsPage.data, curriculumImage: url },
+                            })
+                          }
+                          onError={(msg) => setFeedback({ type: "err", text: msg })}
+                        />
+                      )}
+                    </div>
                   </div>
                 </div>
                 <div>
@@ -3619,17 +3906,34 @@ export function AdminDashboardClient() {
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                       Banner Image URL
                     </label>
-                    <input
-                      type="text"
-                      value={academicsPage.data.fillerImage}
-                      onChange={(e) =>
-                        setAcademicsPage({
-                          ...academicsPage,
-                          data: { ...academicsPage.data, fillerImage: e.target.value },
-                        })
-                      }
-                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
-                    />
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        value={academicsPage.data.fillerImage}
+                        onChange={(e) =>
+                          setAcademicsPage({
+                            ...academicsPage,
+                            data: { ...academicsPage.data, fillerImage: e.target.value },
+                          })
+                        }
+                        className="flex-1 min-w-0 px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                      />
+                      {user && (
+                        <AdminUploadButton
+                          schoolId={selectedSchoolId}
+                          folder="images"
+                          label="Upload"
+                          getToken={() => user.getIdToken()}
+                          onUploaded={(url) =>
+                            setAcademicsPage({
+                              ...academicsPage,
+                              data: { ...academicsPage.data, fillerImage: url },
+                            })
+                          }
+                          onError={(msg) => setFeedback({ type: "err", text: msg })}
+                        />
+                      )}
+                    </div>
                   </div>
                   <div>
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
@@ -3837,17 +4141,31 @@ export function AdminDashboardClient() {
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                       Hero Image URL
                     </label>
-                    <input
-                      type="text"
-                      value={studentCouncilPage.heroImage}
-                      onChange={(e) =>
-                        setStudentCouncilPage({
-                          ...studentCouncilPage,
-                          heroImage: e.target.value,
-                        })
-                      }
-                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
-                    />
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        value={studentCouncilPage.heroImage}
+                        onChange={(e) =>
+                          setStudentCouncilPage({
+                            ...studentCouncilPage,
+                            heroImage: e.target.value,
+                          })
+                        }
+                        className="flex-1 min-w-0 px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                      />
+                      {user && (
+                        <AdminUploadButton
+                          schoolId={selectedSchoolId}
+                          folder="images"
+                          label="Upload"
+                          getToken={() => user.getIdToken()}
+                          onUploaded={(url) =>
+                            setStudentCouncilPage({ ...studentCouncilPage, heroImage: url })
+                          }
+                          onError={(msg) => setFeedback({ type: "err", text: msg })}
+                        />
+                      )}
+                    </div>
                   </div>
                   <div>
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
@@ -4053,17 +4371,31 @@ export function AdminDashboardClient() {
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                       Hero Image URL
                     </label>
-                    <input
-                      type="text"
-                      value={chinmayaBlossomsPage.heroImage}
-                      onChange={(e) =>
-                        setChinmayaBlossomsPage({
-                          ...chinmayaBlossomsPage,
-                          heroImage: e.target.value,
-                        })
-                      }
-                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
-                    />
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        value={chinmayaBlossomsPage.heroImage}
+                        onChange={(e) =>
+                          setChinmayaBlossomsPage({
+                            ...chinmayaBlossomsPage,
+                            heroImage: e.target.value,
+                          })
+                        }
+                        className="flex-1 min-w-0 px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                      />
+                      {user && (
+                        <AdminUploadButton
+                          schoolId={selectedSchoolId}
+                          folder="images"
+                          label="Upload"
+                          getToken={() => user.getIdToken()}
+                          onUploaded={(url) =>
+                            setChinmayaBlossomsPage({ ...chinmayaBlossomsPage, heroImage: url })
+                          }
+                          onError={(msg) => setFeedback({ type: "err", text: msg })}
+                        />
+                      )}
+                    </div>
                   </div>
                   <div>
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
@@ -4105,17 +4437,34 @@ export function AdminDashboardClient() {
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                       Feature Image URL
                     </label>
-                    <input
-                      type="text"
-                      value={chinmayaBlossomsPage.data.image}
-                      onChange={(e) =>
-                        setChinmayaBlossomsPage({
-                          ...chinmayaBlossomsPage,
-                          data: { ...chinmayaBlossomsPage.data, image: e.target.value },
-                        })
-                      }
-                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
-                    />
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        value={chinmayaBlossomsPage.data.image}
+                        onChange={(e) =>
+                          setChinmayaBlossomsPage({
+                            ...chinmayaBlossomsPage,
+                            data: { ...chinmayaBlossomsPage.data, image: e.target.value },
+                          })
+                        }
+                        className="flex-1 min-w-0 px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                      />
+                      {user && (
+                        <AdminUploadButton
+                          schoolId={selectedSchoolId}
+                          folder="images"
+                          label="Upload"
+                          getToken={() => user.getIdToken()}
+                          onUploaded={(url) =>
+                            setChinmayaBlossomsPage({
+                              ...chinmayaBlossomsPage,
+                              data: { ...chinmayaBlossomsPage.data, image: url },
+                            })
+                          }
+                          onError={(msg) => setFeedback({ type: "err", text: msg })}
+                        />
+                      )}
+                    </div>
                   </div>
                 </div>
               </section>
@@ -4204,12 +4553,24 @@ export function AdminDashboardClient() {
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                       Hero Image URL
                     </label>
-                    <input
-                      type="text"
-                      value={nepPage.heroImage}
-                      onChange={(e) => setNepPage({ ...nepPage, heroImage: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
-                    />
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        value={nepPage.heroImage}
+                        onChange={(e) => setNepPage({ ...nepPage, heroImage: e.target.value })}
+                        className="flex-1 min-w-0 px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                      />
+                      {user && (
+                        <AdminUploadButton
+                          schoolId={selectedSchoolId}
+                          folder="images"
+                          label="Upload"
+                          getToken={() => user.getIdToken()}
+                          onUploaded={(url) => setNepPage({ ...nepPage, heroImage: url })}
+                          onError={(msg) => setFeedback({ type: "err", text: msg })}
+                        />
+                      )}
+                    </div>
                   </div>
                   <div>
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
@@ -4288,17 +4649,33 @@ export function AdminDashboardClient() {
                           <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
                             Image URL
                           </label>
-                          <input
-                            type="text"
-                            value={item.src}
-                            placeholder="/image/NEP1.jpeg"
-                            onChange={(e) => {
-                              const next = [...nepPage.data.items];
-                              next[idx] = { ...item, src: e.target.value };
-                              setNepPage({ ...nepPage, data: { items: next } });
-                            }}
-                            className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
-                          />
+                          <div className="flex items-center gap-1.5">
+                            <input
+                              type="text"
+                              value={item.src}
+                              placeholder="/image/NEP1.jpeg"
+                              onChange={(e) => {
+                                const next = [...nepPage.data.items];
+                                next[idx] = { ...item, src: e.target.value };
+                                setNepPage({ ...nepPage, data: { items: next } });
+                              }}
+                              className="flex-1 min-w-0 px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                            />
+                            {user && (
+                              <AdminUploadButton
+                                schoolId={selectedSchoolId}
+                                folder="images"
+                                label="Upload"
+                                getToken={() => user.getIdToken()}
+                                onUploaded={(url) => {
+                                  const next = [...nepPage.data.items];
+                                  next[idx] = { ...item, src: url };
+                                  setNepPage({ ...nepPage, data: { items: next } });
+                                }}
+                                onError={(msg) => setFeedback({ type: "err", text: msg })}
+                              />
+                            )}
+                          </div>
                         </div>
                         <div className="flex items-end gap-2">
                           <div className="flex-1">
@@ -4382,14 +4759,28 @@ export function AdminDashboardClient() {
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                       Hero Image URL
                     </label>
-                    <input
-                      type="text"
-                      value={activityPage.heroImage}
-                      onChange={(e) =>
-                        setActivityPage({ ...activityPage, heroImage: e.target.value })
-                      }
-                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
-                    />
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        value={activityPage.heroImage}
+                        onChange={(e) =>
+                          setActivityPage({ ...activityPage, heroImage: e.target.value })
+                        }
+                        className="flex-1 min-w-0 px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                      />
+                      {user && (
+                        <AdminUploadButton
+                          schoolId={selectedSchoolId}
+                          folder="images"
+                          label="Upload"
+                          getToken={() => user.getIdToken()}
+                          onUploaded={(url) =>
+                            setActivityPage({ ...activityPage, heroImage: url })
+                          }
+                          onError={(msg) => setFeedback({ type: "err", text: msg })}
+                        />
+                      )}
+                    </div>
                   </div>
                   <div>
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
@@ -4446,37 +4837,75 @@ export function AdminDashboardClient() {
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                       Gallery Image 1 URL
                     </label>
-                    <input
-                      type="text"
-                      value={activityPage.data.images[0] ?? ""}
-                      onChange={(e) => {
-                        const next = [...activityPage.data.images];
-                        next[0] = e.target.value;
-                        setActivityPage({
-                          ...activityPage,
-                          data: { ...activityPage.data, images: next },
-                        });
-                      }}
-                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
-                    />
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        value={activityPage.data.images[0] ?? ""}
+                        onChange={(e) => {
+                          const next = [...activityPage.data.images];
+                          next[0] = e.target.value;
+                          setActivityPage({
+                            ...activityPage,
+                            data: { ...activityPage.data, images: next },
+                          });
+                        }}
+                        className="flex-1 min-w-0 px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                      />
+                      {user && (
+                        <AdminUploadButton
+                          schoolId={selectedSchoolId}
+                          folder="images"
+                          label="Upload"
+                          getToken={() => user.getIdToken()}
+                          onUploaded={(url) => {
+                            const next = [...activityPage.data.images];
+                            next[0] = url;
+                            setActivityPage({
+                              ...activityPage,
+                              data: { ...activityPage.data, images: next },
+                            });
+                          }}
+                          onError={(msg) => setFeedback({ type: "err", text: msg })}
+                        />
+                      )}
+                    </div>
                   </div>
                   <div>
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                       Gallery Image 2 URL
                     </label>
-                    <input
-                      type="text"
-                      value={activityPage.data.images[1] ?? ""}
-                      onChange={(e) => {
-                        const next = [...activityPage.data.images];
-                        next[1] = e.target.value;
-                        setActivityPage({
-                          ...activityPage,
-                          data: { ...activityPage.data, images: next },
-                        });
-                      }}
-                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
-                    />
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        value={activityPage.data.images[1] ?? ""}
+                        onChange={(e) => {
+                          const next = [...activityPage.data.images];
+                          next[1] = e.target.value;
+                          setActivityPage({
+                            ...activityPage,
+                            data: { ...activityPage.data, images: next },
+                          });
+                        }}
+                        className="flex-1 min-w-0 px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                      />
+                      {user && (
+                        <AdminUploadButton
+                          schoolId={selectedSchoolId}
+                          folder="images"
+                          label="Upload"
+                          getToken={() => user.getIdToken()}
+                          onUploaded={(url) => {
+                            const next = [...activityPage.data.images];
+                            next[1] = url;
+                            setActivityPage({
+                              ...activityPage,
+                              data: { ...activityPage.data, images: next },
+                            });
+                          }}
+                          onError={(msg) => setFeedback({ type: "err", text: msg })}
+                        />
+                      )}
+                    </div>
                   </div>
                 </div>
               </section>
@@ -4584,14 +5013,28 @@ export function AdminDashboardClient() {
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                       Hero Image URL
                     </label>
-                    <input
-                      type="text"
-                      value={facilityPage.heroImage}
-                      onChange={(e) =>
-                        setFacilityPage({ ...facilityPage, heroImage: e.target.value })
-                      }
-                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
-                    />
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        value={facilityPage.heroImage}
+                        onChange={(e) =>
+                          setFacilityPage({ ...facilityPage, heroImage: e.target.value })
+                        }
+                        className="flex-1 min-w-0 px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                      />
+                      {user && (
+                        <AdminUploadButton
+                          schoolId={selectedSchoolId}
+                          folder="images"
+                          label="Upload"
+                          getToken={() => user.getIdToken()}
+                          onUploaded={(url) =>
+                            setFacilityPage({ ...facilityPage, heroImage: url })
+                          }
+                          onError={(msg) => setFeedback({ type: "err", text: msg })}
+                        />
+                      )}
+                    </div>
                   </div>
                   <div>
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
@@ -4649,19 +5092,38 @@ export function AdminDashboardClient() {
                         <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                           Feature Image 1 URL
                         </label>
-                        <input
-                          type="text"
-                          value={facilityPage.data.images[0] ?? ""}
-                          onChange={(e) => {
-                            const next = [...facilityPage.data.images];
-                            next[0] = e.target.value;
-                            setFacilityPage({
-                              ...facilityPage,
-                              data: { ...facilityPage.data, images: next },
-                            });
-                          }}
-                          className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
-                        />
+                        <div className="flex items-center gap-2">
+                          <input
+                            type="text"
+                            value={facilityPage.data.images[0] ?? ""}
+                            onChange={(e) => {
+                              const next = [...facilityPage.data.images];
+                              next[0] = e.target.value;
+                              setFacilityPage({
+                                ...facilityPage,
+                                data: { ...facilityPage.data, images: next },
+                              });
+                            }}
+                            className="flex-1 min-w-0 px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                          />
+                          {user && (
+                            <AdminUploadButton
+                              schoolId={selectedSchoolId}
+                              folder="images"
+                              label="Upload"
+                              getToken={() => user.getIdToken()}
+                              onUploaded={(url) => {
+                                const next = [...facilityPage.data.images];
+                                next[0] = url;
+                                setFacilityPage({
+                                  ...facilityPage,
+                                  data: { ...facilityPage.data, images: next },
+                                });
+                              }}
+                              onError={(msg) => setFeedback({ type: "err", text: msg })}
+                            />
+                          )}
+                        </div>
                       </div>
                     </div>
                     {activeFacilityId === "facilities-sports-games" && (
@@ -4669,19 +5131,38 @@ export function AdminDashboardClient() {
                         <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                           Feature Image 2 URL
                         </label>
-                        <input
-                          type="text"
-                          value={facilityPage.data.images[1] ?? ""}
-                          onChange={(e) => {
-                            const next = [...facilityPage.data.images];
-                            next[1] = e.target.value;
-                            setFacilityPage({
-                              ...facilityPage,
-                              data: { ...facilityPage.data, images: next },
-                            });
-                          }}
-                          className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
-                        />
+                        <div className="flex items-center gap-2">
+                          <input
+                            type="text"
+                            value={facilityPage.data.images[1] ?? ""}
+                            onChange={(e) => {
+                              const next = [...facilityPage.data.images];
+                              next[1] = e.target.value;
+                              setFacilityPage({
+                                ...facilityPage,
+                                data: { ...facilityPage.data, images: next },
+                              });
+                            }}
+                            className="flex-1 min-w-0 px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                          />
+                          {user && (
+                            <AdminUploadButton
+                              schoolId={selectedSchoolId}
+                              folder="images"
+                              label="Upload"
+                              getToken={() => user.getIdToken()}
+                              onUploaded={(url) => {
+                                const next = [...facilityPage.data.images];
+                                next[1] = url;
+                                setFacilityPage({
+                                  ...facilityPage,
+                                  data: { ...facilityPage.data, images: next },
+                                });
+                              }}
+                              onError={(msg) => setFeedback({ type: "err", text: msg })}
+                            />
+                          )}
+                        </div>
                       </div>
                     )}
                   </>
@@ -4767,13 +5248,25 @@ export function AdminDashboardClient() {
                               <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
                                 Image URL
                               </label>
-                              <input
-                                type="text"
-                                value={lab.image}
-                                placeholder="/facilities/phy lab.jpg"
-                                onChange={(e) => updateLab({ image: e.target.value })}
-                                className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
-                              />
+                              <div className="flex items-center gap-1.5">
+                                <input
+                                  type="text"
+                                  value={lab.image}
+                                  placeholder="/facilities/phy lab.jpg"
+                                  onChange={(e) => updateLab({ image: e.target.value })}
+                                  className="flex-1 min-w-0 px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                                />
+                                {user && (
+                                  <AdminUploadButton
+                                    schoolId={selectedSchoolId}
+                                    folder="images"
+                                    label="Upload"
+                                    getToken={() => user.getIdToken()}
+                                    onUploaded={(url) => updateLab({ image: url })}
+                                    onError={(msg) => setFeedback({ type: "err", text: msg })}
+                                  />
+                                )}
+                              </div>
                             </div>
                           </div>
                           <div>
@@ -4899,14 +5392,28 @@ export function AdminDashboardClient() {
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                       Hero Image URL
                     </label>
-                    <input
-                      type="text"
-                      value={innovationPage.heroImage}
-                      onChange={(e) =>
-                        setInnovationPage({ ...innovationPage, heroImage: e.target.value })
-                      }
-                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
-                    />
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        value={innovationPage.heroImage}
+                        onChange={(e) =>
+                          setInnovationPage({ ...innovationPage, heroImage: e.target.value })
+                        }
+                        className="flex-1 min-w-0 px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                      />
+                      {user && (
+                        <AdminUploadButton
+                          schoolId={selectedSchoolId}
+                          folder="images"
+                          label="Upload"
+                          getToken={() => user.getIdToken()}
+                          onUploaded={(url) =>
+                            setInnovationPage({ ...innovationPage, heroImage: url })
+                          }
+                          onError={(msg) => setFeedback({ type: "err", text: msg })}
+                        />
+                      )}
+                    </div>
                   </div>
                   <div>
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
@@ -5033,20 +5540,39 @@ export function AdminDashboardClient() {
                           <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
                             Image URL
                           </label>
-                          <input
-                            type="text"
-                            value={img.src}
-                            placeholder="/image/AI and robotics.jpeg"
-                            onChange={(e) => {
-                              const next = [...innovationPage.data.images];
-                              next[idx] = { ...img, src: e.target.value };
-                              setInnovationPage({
-                                ...innovationPage,
-                                data: { ...innovationPage.data, images: next },
-                              });
-                            }}
-                            className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
-                          />
+                          <div className="flex items-center gap-1.5">
+                            <input
+                              type="text"
+                              value={img.src}
+                              placeholder="/image/AI and robotics.jpeg"
+                              onChange={(e) => {
+                                const next = [...innovationPage.data.images];
+                                next[idx] = { ...img, src: e.target.value };
+                                setInnovationPage({
+                                  ...innovationPage,
+                                  data: { ...innovationPage.data, images: next },
+                                });
+                              }}
+                              className="flex-1 min-w-0 px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                            />
+                            {user && (
+                              <AdminUploadButton
+                                schoolId={selectedSchoolId}
+                                folder="images"
+                                label="Upload"
+                                getToken={() => user.getIdToken()}
+                                onUploaded={(url) => {
+                                  const next = [...innovationPage.data.images];
+                                  next[idx] = { ...img, src: url };
+                                  setInnovationPage({
+                                    ...innovationPage,
+                                    data: { ...innovationPage.data, images: next },
+                                  });
+                                }}
+                                onError={(msg) => setFeedback({ type: "err", text: msg })}
+                              />
+                            )}
+                          </div>
                         </div>
                         <div className="flex items-end gap-2">
                           <div className="flex-1">

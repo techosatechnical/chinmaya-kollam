@@ -22,6 +22,23 @@ export function Footer({ school }: FooterProps) {
                   alt={`${school.name} Logo`}
                   className="h-20 w-auto"
                 />
+              ) : branding.logoTextWhite || branding.logoWhiteBadge ? (
+                <div className="flex items-center gap-3">
+                  {branding.logoWhiteBadge && (
+                    <img
+                      src={branding.logoWhiteBadge}
+                      alt={`${school.name} Badge`}
+                      className="h-14 w-auto"
+                    />
+                  )}
+                  {branding.logoTextWhite && (
+                    <img
+                      src={branding.logoTextWhite}
+                      alt={school.name}
+                      className="h-8 w-auto"
+                    />
+                  )}
+                </div>
               ) : (
                 <span className="text-xl font-bold text-white">{school.name}</span>
               )}

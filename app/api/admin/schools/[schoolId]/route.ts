@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { AdminAuthError, requireSchoolAdminFromRequest } from "@/lib/auth/admin-auth";
 import { getAdminFirestore } from "@/lib/firebase/admin";
 import { getSchoolConfig, schoolCacheTag } from "@/lib/data/school-repository";
@@ -71,6 +71,7 @@ export async function PATCH(
     // Invalidate ONLY this school's cache tags
     revalidateTag(schoolCacheTag(validSchoolId), "max");
     revalidateTag(schoolCacheTag(validSchoolId, "config"), "max");
+    revalidatePath("/", "layout");
 
     return NextResponse.json({ ok: true, config: parsed.data });
   } catch (err) {

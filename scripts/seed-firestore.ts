@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { cert, getApps, initializeApp } from "firebase-admin/app";
+import { cert, getApps, initializeApp, type ServiceAccount } from "firebase-admin/app";
 import { getFirestore, initializeFirestore, type Firestore } from "firebase-admin/firestore";
 import { KOLLAM_SEED_BUNDLE, type SchoolSeedBundle } from "../lib/data/kollam-seed";
 import { OTHER_SCHOOLS_BUNDLES } from "../lib/data/other-schools-seed";
@@ -42,7 +42,14 @@ function initFirestore(): Firestore {
         throw new Error("FIREBASE_CLIENT_EMAIL and FIREBASE_PRIVATE_KEY are required outside emulator.");
       }
       initializeApp({
-        credential: cert({ projectId, clientEmail, privateKey }),
+        credential: cert({
+          projectId,
+          clientEmail,
+          privateKey,
+          project_id: projectId,
+          client_email: clientEmail,
+          private_key: privateKey,
+        } as unknown as ServiceAccount),
         projectId,
       });
     }
@@ -139,15 +146,21 @@ async function seedBundle(
   ];
 
   for (const col of subcollections) {
-    for (const item of col.items) {
-      await upsertDocIfSafe(
-        db,
-        `schools/${sid}/${col.name}/${item.id}`,
-        item as unknown as Record<string, unknown>,
-        options,
-        report,
-        item.status ?? "published",
-        item.reviewNote
+    const chunkSize = 5;
+    for (let i = 0; i < col.items.length; i += chunkSize) {
+      const chunk = col.items.slice(i, i + chunkSize);
+      await Promise.all(
+        chunk.map((item) =>
+          upsertDocIfSafe(
+            db,
+            `schools/${sid}/${col.name}/${item.id}`,
+            item as unknown as Record<string, unknown>,
+            options,
+            report,
+            item.status ?? "published",
+            item.reviewNote
+          )
+        )
       );
     }
   }
