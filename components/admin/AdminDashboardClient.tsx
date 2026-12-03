@@ -40,6 +40,7 @@ import {
   Trophy,
   Wrench,
   Bot,
+  ClipboardList,
 } from "lucide-react";
 
 type TabId =
@@ -51,6 +52,7 @@ type TabId =
   | "studentCouncil"
   | "chinmayaBlossoms"
   | "nep"
+  | "examination"
   | "activities"
   | "facilities"
   | "innovation"
@@ -642,6 +644,28 @@ const INNOVATION_PAGE_META: Record<
   },
 };
 
+interface ExaminationPageDraft {
+  id: string;
+  title: string;
+  subtitle: string;
+  heroImage: string;
+  status: "draft" | "published";
+  data: {
+    body: string;
+  };
+}
+
+const DEFAULT_EXAMINATION_PAGE: ExaminationPageDraft = {
+  id: "examination",
+  title: "Examination",
+  subtitle: "Schedules, guidelines, and results information.",
+  heroImage: "/image/academics.webp",
+  status: "published",
+  data: {
+    body: "",
+  },
+};
+
 interface SessionResponse {
   admin: AdminUserRecord;
   currentHostSchoolId?: SchoolId | null;
@@ -680,6 +704,10 @@ const TAB_META: Record<TabId, { title: string; subtitle: string }> = {
   nep: {
     title: "NEP Page (/academics/nep)",
     subtitle: "Edit the National Education Policy hero and gallery images.",
+  },
+  examination: {
+    title: "Examination Page (/academics/examination)",
+    subtitle: "Edit examination schedules, guidelines, and details.",
   },
   activities: {
     title: "Activities Pages",
@@ -734,6 +762,9 @@ export function AdminDashboardClient() {
     DEFAULT_CHINMAYA_BLOSSOMS_PAGE
   );
   const [nepPage, setNepPage] = useState<NepPageDraft>(DEFAULT_NEP_PAGE);
+  const [examinationPage, setExaminationPage] = useState<ExaminationPageDraft>(
+    DEFAULT_EXAMINATION_PAGE
+  );
   const [activeActivityId, setActiveActivityId] = useState<ActivityPageId>("activities-sports");
   const [activityPage, setActivityPage] = useState<ActivityPageDraft>(
     ACTIVITY_PAGE_META["activities-sports"].defaults
@@ -1006,6 +1037,26 @@ export function AdminDashboardClient() {
           });
         } else {
           setNepPage(DEFAULT_NEP_PAGE);
+        }
+      } else if (activeTab === "examination") {
+        const pagesRes = (await authedFetch(
+          `/api/admin/schools/${selectedSchoolId}/items?collection=pages`
+        )) as { items: Array<Record<string, unknown>> };
+        const found = pagesRes.items.find((p) => p.id === "examination");
+        if (found) {
+          const rawData = (found.data ?? {}) as { body?: string };
+          setExaminationPage({
+            id: "examination",
+            title: String(found.title || "Examination"),
+            subtitle: String(found.subtitle || "Schedules, guidelines, and results information."),
+            heroImage: String(found.heroImage || "/image/academics.webp"),
+            status: found.status === "draft" ? "draft" : "published",
+            data: {
+              body: String(rawData.body || ""),
+            },
+          });
+        } else {
+          setExaminationPage(DEFAULT_EXAMINATION_PAGE);
         }
       } else if (activeTab === "activities") {
         const pagesRes = (await authedFetch(
@@ -1340,6 +1391,34 @@ export function AdminDashboardClient() {
     }
   };
 
+  const handleSaveExaminationPage = async () => {
+    if (!selectedSchoolId) return;
+    setBusy(true);
+    setFeedback(null);
+    try {
+      await authedFetch(`/api/admin/schools/${selectedSchoolId}/items`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          collection: "pages",
+          item: examinationPage,
+        }),
+      });
+      await loadSchoolData();
+      setFeedback({
+        type: "ok",
+        text: "Saved Examination Page (/academics/examination) & revalidated cache.",
+      });
+    } catch (err) {
+      setFeedback({
+        type: "err",
+        text: err instanceof Error ? err.message : "Failed to save Examination Page",
+      });
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const handleSaveActivityPage = async () => {
     if (!selectedSchoolId) return;
     setBusy(true);
@@ -1598,6 +1677,7 @@ export function AdminDashboardClient() {
         { id: "studentCouncil" as const, label: "Student Council", icon: Award },
         { id: "chinmayaBlossoms" as const, label: "Chinmaya Blossoms", icon: Sparkles },
         { id: "nep" as const, label: "NEP Page", icon: BookMarked },
+        { id: "examination" as const, label: "Examination Page", icon: ClipboardList },
         { id: "activities" as const, label: "Activities Pages", icon: Trophy },
         { id: "facilities" as const, label: "Facilities Pages", icon: Wrench },
         { id: "innovation" as const, label: "Innovation Hub", icon: Bot },
@@ -1936,6 +2016,18 @@ export function AdminDashboardClient() {
               >
                 <Save className="w-4 h-4" />
                 {busy ? "Saving..." : "Save NEP Page"}
+              </button>
+            )}
+
+            {activeTab === "examination" && selectedSchoolId && (
+              <button
+                type="button"
+                onClick={handleSaveExaminationPage}
+                disabled={busy}
+                className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 text-white text-xs sm:text-sm font-bold rounded-lg hover:bg-slate-800 disabled:opacity-60 cursor-pointer shadow-xs"
+              >
+                <Save className="w-4 h-4" />
+                {busy ? "Saving..." : "Save Examination"}
               </button>
             )}
 
@@ -4714,6 +4806,111 @@ export function AdminDashboardClient() {
                     ))}
                   </div>
                 )}
+              </section>
+            </div>
+          )}
+
+          {activeTab === "examination" && selectedSchoolId && (
+            <div className="space-y-6">
+              <section className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-5">
+                <div className="border-b border-slate-100 pb-3">
+                  <h3 className="text-base font-bold text-slate-900">
+                    Examination Details
+                  </h3>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Page Title
+                    </label>
+                    <input
+                      type="text"
+                      value={examinationPage.title}
+                      onChange={(e) =>
+                        setExaminationPage({ ...examinationPage, title: e.target.value })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Hero Image URL
+                    </label>
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        value={examinationPage.heroImage}
+                        onChange={(e) =>
+                          setExaminationPage({
+                            ...examinationPage,
+                            heroImage: e.target.value,
+                          })
+                        }
+                        className="flex-1 min-w-0 px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                      />
+                      {user && (
+                        <AdminUploadButton
+                          schoolId={selectedSchoolId}
+                          folder="images"
+                          label="Upload"
+                          getToken={() => user.getIdToken()}
+                          onUploaded={(url) =>
+                            setExaminationPage({ ...examinationPage, heroImage: url })
+                          }
+                          onError={(msg) => setFeedback({ type: "err", text: msg })}
+                        />
+                      )}
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Status
+                    </label>
+                    <select
+                      value={examinationPage.status}
+                      onChange={(e) =>
+                        setExaminationPage({
+                          ...examinationPage,
+                          status: e.target.value as "draft" | "published",
+                        })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                    >
+                      <option value="published">Published (Live)</option>
+                      <option value="draft">Draft</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                    Subtitle
+                  </label>
+                  <input
+                    type="text"
+                    value={examinationPage.subtitle}
+                    onChange={(e) =>
+                      setExaminationPage({ ...examinationPage, subtitle: e.target.value })
+                    }
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                    Examination Guidelines / Schedule Body
+                  </label>
+                  <textarea
+                    rows={6}
+                    value={examinationPage.data.body}
+                    placeholder="Enter examination schedule, assessment pattern, and guidelines..."
+                    onChange={(e) =>
+                      setExaminationPage({
+                        ...examinationPage,
+                        data: { body: e.target.value },
+                      })
+                    }
+                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                  />
+                </div>
               </section>
             </div>
           )}

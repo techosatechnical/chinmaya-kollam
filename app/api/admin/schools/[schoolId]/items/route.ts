@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { AdminAuthError, requireSchoolAdminFromRequest } from "@/lib/auth/admin-auth";
 import { getAdminFirestore } from "@/lib/firebase/admin";
 import { schoolCacheTag } from "@/lib/data/school-repository";
@@ -118,6 +118,7 @@ export async function POST(
 
     revalidateTag(schoolCacheTag(validSchoolId), "max");
     revalidateTag(schoolCacheTag(validSchoolId, collection), "max");
+    revalidatePath("/", "layout");
 
     return NextResponse.json({ ok: true, item: parsed.data });
   } catch (err) {
@@ -153,6 +154,7 @@ export async function DELETE(
 
     revalidateTag(schoolCacheTag(validSchoolId), "max");
     revalidateTag(schoolCacheTag(validSchoolId, collection), "max");
+    revalidatePath("/", "layout");
 
     return NextResponse.json({ ok: true });
   } catch (err) {

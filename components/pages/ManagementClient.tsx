@@ -93,59 +93,59 @@ export function ManagementClient({
 
       {featured.length > 0 && (
         <section className="bg-white py-10 relative overflow-hidden">
-          <div className="container mx-auto px-4 max-w-4xl relative z-10">
-            <div className="flex flex-col gap-10 md:gap-12">
+          <div className="container mx-auto px-4 max-w-6xl relative z-10">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {featured.map((person, i) => {
-                const isEven = i % 2 === 0;
                 const Icon = i === 0 ? Shield : Star;
                 const colorClass = featuredColors[i % featuredColors.length]!;
                 return (
                   <motion.div
                     key={person.id}
-                    initial={{ opacity: 0, y: 40 }}
+                    initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-100px" }}
-                    transition={{ duration: 0.8, delay: i * 0.1 }}
-                    className="group flex flex-col md:flex-row bg-white rounded-[2.5rem] overflow-hidden shadow-2xl shadow-slate-200/40 border border-slate-100 hover:shadow-orange-100/50 transition-shadow duration-500"
+                    viewport={{ once: true, margin: "-60px" }}
+                    transition={{ duration: 0.55, delay: i * 0.08 }}
+                    className="group bg-white rounded-xl p-6 md:p-7 border border-slate-200 hover:border-slate-300 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5 flex items-center gap-5 overflow-hidden relative"
                   >
-                    <div className={`relative h-72 md:h-auto md:w-5/12 overflow-hidden ${isEven ? "order-1" : "order-1 md:order-2"}`}>
+                    <div
+                      className={`absolute left-0 top-0 bottom-0 w-1.5 bg-linear-to-b ${colorClass} opacity-75 group-hover:opacity-100 transition-opacity duration-300`}
+                    />
+
+                    <div
+                      className={`shrink-0 w-24 h-24 rounded-full bg-linear-to-br ${colorClass} flex items-center justify-center shadow-md group-hover:scale-105 transition-transform duration-300 overflow-hidden relative border-2 border-slate-100`}
+                    >
                       {person.image ? (
                         <Image
                           src={person.image}
                           alt={person.name}
                           fill
-                          sizes="(max-width: 768px) 100vw, 42vw"
-                          className="object-cover transition-transform duration-1000 group-hover:scale-110"
+                          sizes="192px"
+                          className="object-cover object-center"
                         />
                       ) : (
-                        <div className={`absolute inset-0 bg-linear-to-br ${colorClass} flex items-center justify-center`}>
-                          <span className="text-white font-black text-6xl opacity-50">
-                            {person.initials || person.name.slice(0, 2).toUpperCase()}
-                          </span>
-                        </div>
+                        <span className="text-white font-black text-xl">
+                          {person.initials || person.name.slice(0, 2).toUpperCase()}
+                        </span>
                       )}
-                      <div className="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors duration-500" />
                     </div>
 
-                    <div className={`p-8 md:p-10 flex flex-col justify-center md:w-7/12 relative ${isEven ? "order-2" : "order-2 md:order-1"}`}>
-                      <Icon className="absolute right-6 bottom-6 w-32 h-32 opacity-[0.02] -rotate-12 group-hover:scale-110 transition-transform duration-700 pointer-events-none" />
-
-                      <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-linear-to-r ${colorClass} text-white text-[10px] font-black uppercase tracking-[0.25em] mb-4 shadow-md w-fit`}>
-                        <Icon className="w-3.5 h-3.5" />
+                    <div className="min-w-0 flex-1">
+                      <div
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-linear-to-r ${colorClass} text-white text-[10px] font-black uppercase tracking-widest mb-2 shadow-xs`}
+                      >
+                        <Icon className="w-3 h-3" />
                         {person.role}
                       </div>
 
-                      <h3 className="text-2xl md:text-4xl font-black text-slate-800 leading-tight mb-4">
+                      <h3 className="text-lg md:text-xl font-black text-slate-800 leading-snug">
                         {person.name}
                       </h3>
 
                       {person.bio && (
-                        <p className="text-slate-500 leading-relaxed text-base max-w-lg">
+                        <p className="text-slate-500 leading-relaxed text-xs mt-1.5 line-clamp-3">
                           {person.bio}
                         </p>
                       )}
-
-                      <div className={`mt-8 w-12 h-1.5 rounded-full bg-linear-to-r ${colorClass}`} />
                     </div>
                   </motion.div>
                 );
@@ -197,7 +197,7 @@ export function ManagementClient({
 
                     <div className={`shrink-0 w-16 h-16 rounded-full bg-linear-to-br ${gradient} flex items-center justify-center shadow-md group-hover:scale-105 transition-transform duration-300 overflow-hidden relative border border-slate-100`}>
                       {member.image ? (
-                        <Image src={member.image} alt={member.name} fill sizes="64px" className="object-cover" />
+                        <Image src={member.image} alt={member.name} fill sizes="64px" className="object-cover object-top" />
                       ) : (
                         <span className="text-white font-black text-base">
                           {member.initials || member.name.slice(0, 2).toUpperCase()}
