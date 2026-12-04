@@ -68,6 +68,7 @@ export default async function RootLayout({
       className="h-full antialiased"
     >
       <head>
+        <link rel="preconnect" href="https://storage.googleapis.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link

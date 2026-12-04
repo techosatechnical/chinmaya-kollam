@@ -95,16 +95,16 @@ export function AboutOverviewClient({
       </section>
 
       {sections.length > 0 && (
-        <section className="bg-slate-50 relative">
+        <section className="bg-slate-50 relative pb-12 lg:pb-16">
           <div className="container mx-auto px-4 max-w-6xl">
-            <div className="space-y-32">
+            <div className="space-y-14 lg:space-y-24">
               {sections.map((section, index) => {
                 const isEven = index % 2 === 0;
                 const Icon = ICON_MAP[section.iconName] ?? BookOpen;
                 return (
                   <div
                     key={section.id}
-                    className={`flex flex-col ${isEven ? "lg:flex-row" : "lg:flex-row-reverse"} gap-12 lg:gap-24 items-center`}
+                    className={`flex flex-col ${isEven ? "lg:flex-row" : "lg:flex-row-reverse"} gap-8 lg:gap-24 items-center`}
                   >
                     <motion.div
                       initial={{ opacity: 0, x: isEven ? -50 : 50, rotateY: isEven ? -15 : 15 }}
@@ -149,7 +149,7 @@ export function AboutOverviewClient({
                           {section.content}
                         </p>
 
-                        <div className="mt-10 pt-10 border-t border-slate-200/60">
+                        <div className="mt-6 pt-6 lg:mt-10 lg:pt-10 border-t border-slate-200/60">
                           <div className="flex items-center gap-4">
                             <span className="w-8 h-1 bg-accent rounded-full" />
                             <span className="text-sm font-bold text-slate-400 uppercase tracking-widest">

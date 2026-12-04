@@ -288,7 +288,9 @@ export type AlbumPhoto = z.infer<typeof AlbumPhotoSchema>;
 
 export const VideoItemSchema = z.object({
   id: z.string(),
-  youtubeId: z.string(),
+  youtubeId: z.string().default(""),
+  videoUrl: z.string().optional(),
+  thumbnailUrl: z.string().optional(),
   title: z.string(),
   academicYear: z.string(),
   order: z.number().default(0),

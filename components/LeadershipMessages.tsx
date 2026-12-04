@@ -71,7 +71,7 @@ export function LeadershipMessages({ messages }: LeadershipMessagesProps) {
                   </div>
                 </div>
 
-                <div className="w-full sm:w-1/2 relative h-64 sm:h-full overflow-hidden bg-slate-200 flex items-center justify-center">
+                <div className="w-full aspect-[4/5] max-h-96 sm:aspect-auto sm:max-h-none sm:w-1/2 relative sm:h-full overflow-hidden bg-slate-200 flex items-center justify-center">
                   {item.image ? (
                     <Image
                       src={item.image}

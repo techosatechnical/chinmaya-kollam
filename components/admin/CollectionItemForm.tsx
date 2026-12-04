@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { Upload, Save, X } from "lucide-react";
+import { AdminUploadButton } from "@/components/admin/AdminUploadButton";
 
 export type CollectionName =
   | "announcements"
@@ -706,7 +707,7 @@ export function CollectionItemForm({
       )}
 
       {collection === "videos" && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs font-bold uppercase text-slate-500 mb-1">
               Video Title
@@ -721,19 +722,6 @@ export function CollectionItemForm({
           </div>
           <div>
             <label className="block text-xs font-bold uppercase text-slate-500 mb-1">
-              YouTube URL or Video ID
-            </label>
-            <input
-              type="text"
-              required
-              value={youtubeId}
-              onChange={(e) => setYoutubeId(e.target.value)}
-              placeholder="https://youtube.com/watch?v=... or ID"
-              className="w-full px-3 py-2 border border-slate-200 rounded-md text-sm bg-white"
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-bold uppercase text-slate-500 mb-1">
               Academic Year
             </label>
             <input
@@ -742,6 +730,19 @@ export function CollectionItemForm({
               value={academicYear}
               onChange={(e) => setAcademicYear(e.target.value)}
               placeholder="e.g. 2026-27"
+              className="w-full px-3 py-2 border border-slate-200 rounded-md text-sm bg-white"
+            />
+          </div>
+          <div className="md:col-span-2">
+            <label className="block text-xs font-bold uppercase text-slate-500 mb-1">
+              YouTube URL or Video ID
+            </label>
+            <input
+              type="text"
+              required
+              value={youtubeId}
+              onChange={(e) => setYoutubeId(e.target.value)}
+              placeholder="https://youtube.com/watch?v=... or ID"
               className="w-full px-3 py-2 border border-slate-200 rounded-md text-sm bg-white"
             />
           </div>

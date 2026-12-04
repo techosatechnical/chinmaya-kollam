@@ -8,15 +8,19 @@ interface HeroProps {
 }
 
 export function Hero({ hero, schoolName }: HeroProps) {
+  const posterSrc = hero.posterUrl || "/image/about2.webp";
+
   return (
-    <section className="relative w-full h-[85vh] min-h-150 overflow-hidden bg-black">
+    <section className="relative w-full h-[85vh] min-h-150 overflow-hidden bg-slate-950">
       {hero.mediaType === "video" ? (
         <video
+          key={hero.mediaUrl}
           autoPlay
           loop
           muted
           playsInline
-          poster={hero.posterUrl}
+          preload="auto"
+          poster={posterSrc}
           className="absolute inset-0 w-full h-full object-cover"
         >
           <source src={hero.mediaUrl} type="video/mp4" />

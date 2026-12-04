@@ -14,7 +14,7 @@ const ALLOWED_VIDEO_TYPES = new Set(["video/mp4", "video/webm", "video/quicktime
 
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // 5 MB
 const MAX_PDF_BYTES = 10 * 1024 * 1024; // 10 MB
-const MAX_VIDEO_BYTES = 50 * 1024 * 1024; // 50 MB
+const MAX_VIDEO_BYTES = 100 * 1024 * 1024; // 100 MB
 
 export interface UploadResult {
   url: string;
@@ -48,7 +48,7 @@ export function validateUploadFile(
     throw new Error("PDF exceeds maximum size of 10 MB.");
   }
   if (isVideo && sizeBytes > MAX_VIDEO_BYTES) {
-    throw new Error("Video exceeds maximum size of 50 MB.");
+    throw new Error("Video exceeds maximum size of 100 MB.");
   }
 
   const sanitizedName = fileName
@@ -165,6 +165,7 @@ export async function finalizeSignedUpload(params: {
   const app = getFirebaseAdminApp();
   const bucket = getStorage(app).bucket(bucketName);
   const file = bucket.file(params.storagePath);
+  await file.setMetadata({ cacheControl: "public, max-age=31536000" });
   await file.makePublic();
 
   return {

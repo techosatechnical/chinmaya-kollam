@@ -567,6 +567,13 @@ interface InnovationImageDraft {
   title: string;
 }
 
+interface CsrsVisitDraft {
+  id: string;
+  title: string;
+  description: string;
+  images: InnovationImageDraft[];
+}
+
 interface InnovationPageDraft {
   id: InnovationPageId;
   title: string;
@@ -579,6 +586,7 @@ interface InnovationPageDraft {
     heading: string;
     description: string;
     images: InnovationImageDraft[];
+    visits: CsrsVisitDraft[];
   };
 }
 
@@ -601,6 +609,7 @@ const INNOVATION_PAGE_META: Record<
         heading: "",
         description: "",
         images: [],
+        visits: [],
       },
     },
   },
@@ -620,6 +629,7 @@ const INNOVATION_PAGE_META: Record<
         heading: "Preparing for Tomorrow",
         description: "",
         images: [],
+        visits: [],
       },
     },
   },
@@ -639,6 +649,7 @@ const INNOVATION_PAGE_META: Record<
         heading: "Empowering Educators",
         description: "",
         images: [],
+        visits: [],
       },
     },
   },
@@ -775,6 +786,7 @@ export function AdminDashboardClient() {
   );
   const [activeInnovationId, setActiveInnovationId] =
     useState<InnovationPageId>("innovation-csrs");
+  const [editingCsrsVisitId, setEditingCsrsVisitId] = useState<string | null>(null);
   const [innovationPage, setInnovationPage] = useState<InnovationPageDraft>(
     INNOVATION_PAGE_META["innovation-csrs"].defaults
   );
@@ -1130,6 +1142,7 @@ export function AdminDashboardClient() {
             heading?: string;
             description?: string;
             images?: InnovationImageDraft[];
+            visits?: CsrsVisitDraft[];
           };
           setInnovationPage({
             id: activeInnovationId,
@@ -1143,6 +1156,7 @@ export function AdminDashboardClient() {
               heading: String(rawData.heading || def.data.heading),
               description: String(rawData.description || ""),
               images: Array.isArray(rawData.images) ? rawData.images : [],
+              visits: Array.isArray(rawData.visits) ? rawData.visits : [],
             },
           });
         } else {
@@ -2389,6 +2403,62 @@ export function AdminDashboardClient() {
                       className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/15"
                     />
                   </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Short Location
+                    </label>
+                    <input
+                      type="text"
+                      value={schoolConfig.contact.shortLocation}
+                      placeholder="Attukal, Thiruvananthapuram"
+                      onChange={(e) =>
+                        setSchoolConfig({
+                          ...schoolConfig,
+                          contact: { ...schoolConfig.contact, shortLocation: e.target.value },
+                        })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Google Maps Embed URL (or paste iframe)
+                    </label>
+                    <input
+                      type="text"
+                      value={schoolConfig.contact.mapEmbedUrl ?? ""}
+                      placeholder="https://www.google.com/maps/embed?pb=..."
+                      onChange={(e) => {
+                        const raw = e.target.value.trim();
+                        const srcMatch = raw.match(/src=["']([^"']+)["']/i);
+                        const cleaned = srcMatch?.[1] ?? raw;
+                        setSchoolConfig({
+                          ...schoolConfig,
+                          contact: { ...schoolConfig.contact, mapEmbedUrl: cleaned },
+                        });
+                      }}
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                  </div>
+                  <div className="md:col-span-2">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Address Lines (one per line)
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={schoolConfig.contact.addressLines.join("\n")}
+                      onChange={(e) =>
+                        setSchoolConfig({
+                          ...schoolConfig,
+                          contact: {
+                            ...schoolConfig.contact,
+                            addressLines: e.target.value.split(/\r?\n/),
+                          },
+                        })
+                      }
+                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                    />
+                  </div>
                 </div>
               </section>
 
@@ -2606,6 +2676,43 @@ export function AdminDashboardClient() {
                     </select>
                   </div>
                 </div>
+
+                {schoolConfig.hero.mediaType === "video" && (
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                      Hero Poster Image URL (shown instantly while video loads)
+                    </label>
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        value={schoolConfig.hero.posterUrl ?? ""}
+                        placeholder="/image/about2.webp"
+                        onChange={(e) =>
+                          setSchoolConfig({
+                            ...schoolConfig,
+                            hero: { ...schoolConfig.hero, posterUrl: e.target.value },
+                          })
+                        }
+                        className="flex-1 min-w-0 px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                      />
+                      {selectedSchoolId && user && (
+                        <AdminUploadButton
+                          schoolId={selectedSchoolId}
+                          folder="images"
+                          label="Upload Poster"
+                          getToken={() => user.getIdToken()}
+                          onUploaded={(url) =>
+                            setSchoolConfig({
+                              ...schoolConfig,
+                              hero: { ...schoolConfig.hero, posterUrl: url },
+                            })
+                          }
+                          onError={(msg) => setFeedback({ type: "err", text: msg })}
+                        />
+                      )}
+                    </div>
+                  </div>
+                )}
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
@@ -5701,7 +5808,241 @@ export function AdminDashboardClient() {
                 )}
               </section>
 
-              {activeInnovationId !== "innovation-csrs" && (
+              {activeInnovationId === "innovation-csrs" ? (
+                <section className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                    <div>
+                      <h3 className="text-base font-bold text-slate-900">
+                        Visits &amp; Photo Galleries ({innovationPage.data.visits.length})
+                      </h3>
+                      <p className="text-xs text-slate-500 mt-0.5">
+                        Add titled visit sections (e.g. VISIT TO CLIF AT KARYAVATTOM) and upload multiple photos.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const newId = `visit-${Date.now()}`;
+                        setInnovationPage({
+                          ...innovationPage,
+                          data: {
+                            ...innovationPage.data,
+                            visits: [
+                              ...innovationPage.data.visits,
+                              {
+                                id: newId,
+                                title: "",
+                                description: "",
+                                images: [],
+                              },
+                            ],
+                          },
+                        });
+                        setEditingCsrsVisitId(newId);
+                      }}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-lg cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      Add Visit / Event
+                    </button>
+                  </div>
+
+                  {innovationPage.data.visits.length === 0 ? (
+                    <p className="text-sm text-slate-500 py-4 text-center bg-slate-50 rounded-lg border border-dashed border-slate-200">
+                      No visits added yet. Click &ldquo;Add Visit / Event&rdquo; to add a title and photos.
+                    </p>
+                  ) : (
+                    <div className="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden">
+                      {innovationPage.data.visits.map((visit, vIdx) => {
+                        const isExpanded = editingCsrsVisitId === visit.id;
+                        const updateVisit = (patch: Partial<CsrsVisitDraft>) => {
+                          const next = [...innovationPage.data.visits];
+                          next[vIdx] = { ...visit, ...patch };
+                          setInnovationPage({
+                            ...innovationPage,
+                            data: { ...innovationPage.data, visits: next },
+                          });
+                        };
+                        return (
+                          <div key={visit.id} className="bg-white">
+                            <div className="p-4 flex flex-wrap items-center justify-between gap-4 hover:bg-slate-50/80 transition-colors">
+                              <div className="min-w-0">
+                                <p className="font-semibold text-sm text-slate-900 truncate">
+                                  {visit.title || `Untitled Visit #${vIdx + 1}`}
+                                </p>
+                                <p className="text-xs text-slate-500 mt-0.5 truncate">
+                                  {visit.images.length}{" "}
+                                  {visit.images.length === 1 ? "photo" : "photos"}
+                                  {visit.description ? ` · ${visit.description}` : ""}
+                                </p>
+                              </div>
+                              <div className="flex items-center gap-2 shrink-0">
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setEditingCsrsVisitId(isExpanded ? null : visit.id)
+                                  }
+                                  className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
+                                    isExpanded
+                                      ? "bg-slate-900 text-white"
+                                      : "bg-slate-100 hover:bg-slate-200 text-slate-700"
+                                  }`}
+                                >
+                                  <Pencil className="w-3 h-3" />
+                                  {isExpanded ? "Done" : "Edit"}
+                                </button>
+                                <button
+                                  type="button"
+                                  aria-label={`Remove ${visit.title || "visit"}`}
+                                  onClick={() => {
+                                    if (isExpanded) setEditingCsrsVisitId(null);
+                                    setInnovationPage({
+                                      ...innovationPage,
+                                      data: {
+                                        ...innovationPage.data,
+                                        visits: innovationPage.data.visits.filter(
+                                          (_, i) => i !== vIdx
+                                        ),
+                                      },
+                                    });
+                                  }}
+                                  className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg cursor-pointer"
+                                >
+                                  <Trash2 className="w-4 h-4" />
+                                </button>
+                              </div>
+                            </div>
+
+                            {isExpanded && (
+                              <div className="bg-slate-50/80 p-4 border-t border-slate-200 space-y-4">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                  <div>
+                                    <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
+                                      Visit / Event Title
+                                    </label>
+                                    <input
+                                      type="text"
+                                      value={visit.title}
+                                      placeholder="e.g. VISIT TO CLIF AT KARYAVATTOM"
+                                      onChange={(e) => updateVisit({ title: e.target.value })}
+                                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                                    />
+                                  </div>
+                                  <div>
+                                    <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
+                                      Short Description (Optional)
+                                    </label>
+                                    <input
+                                      type="text"
+                                      value={visit.description}
+                                      placeholder="Optional description"
+                                      onChange={(e) => updateVisit({ description: e.target.value })}
+                                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                                    />
+                                  </div>
+                                </div>
+
+                                <div className="space-y-2.5 pt-2 border-t border-slate-200/80">
+                                  <div className="flex items-center justify-between">
+                                    <span className="text-[11px] font-bold uppercase text-slate-500">
+                                      Photos ({visit.images.length})
+                                    </span>
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        updateVisit({
+                                          images: [
+                                            ...visit.images,
+                                            { id: `visit-img-${Date.now()}`, src: "", title: "" },
+                                          ],
+                                        })
+                                      }
+                                      className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold rounded-lg cursor-pointer"
+                                    >
+                                      <Plus className="w-3 h-3" />
+                                      Add Photo
+                                    </button>
+                                  </div>
+
+                                  {visit.images.map((img, iIdx) => (
+                                    <div
+                                      key={img.id}
+                                      className="grid grid-cols-1 md:grid-cols-2 gap-2.5 items-end bg-white p-3 rounded-lg border border-slate-200"
+                                    >
+                                      <div>
+                                        <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
+                                          Photo URL
+                                        </label>
+                                        <div className="flex items-center gap-1.5">
+                                          <input
+                                            type="text"
+                                            value={img.src}
+                                            placeholder="Image URL"
+                                            onChange={(e) => {
+                                              const nextImgs = [...visit.images];
+                                              nextImgs[iIdx] = { ...img, src: e.target.value };
+                                              updateVisit({ images: nextImgs });
+                                            }}
+                                            className="flex-1 min-w-0 px-3 py-1.5 border border-slate-200 rounded-lg text-sm"
+                                          />
+                                          {user && (
+                                            <AdminUploadButton
+                                              schoolId={selectedSchoolId}
+                                              folder="images"
+                                              label="Upload"
+                                              getToken={() => user.getIdToken()}
+                                              onUploaded={(url) => {
+                                                const nextImgs = [...visit.images];
+                                                nextImgs[iIdx] = { ...img, src: url };
+                                                updateVisit({ images: nextImgs });
+                                              }}
+                                              onError={(msg) => setFeedback({ type: "err", text: msg })}
+                                            />
+                                          )}
+                                        </div>
+                                      </div>
+                                      <div className="flex items-end gap-2">
+                                        <div className="flex-1">
+                                          <label className="block text-[11px] font-bold uppercase text-slate-500 mb-1">
+                                            Caption (Optional)
+                                          </label>
+                                          <input
+                                            type="text"
+                                            value={img.title}
+                                            placeholder="Photo caption"
+                                            onChange={(e) => {
+                                              const nextImgs = [...visit.images];
+                                              nextImgs[iIdx] = { ...img, title: e.target.value };
+                                              updateVisit({ images: nextImgs });
+                                            }}
+                                            className="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-sm"
+                                          />
+                                        </div>
+                                        <button
+                                          type="button"
+                                          aria-label={`Remove photo ${iIdx + 1}`}
+                                          onClick={() =>
+                                            updateVisit({
+                                              images: visit.images.filter((_, i) => i !== iIdx),
+                                            })
+                                          }
+                                          className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg cursor-pointer shrink-0"
+                                        >
+                                          <Trash2 className="w-4 h-4" />
+                                        </button>
+                                      </div>
+                                    </div>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </section>
+              ) : (
                 <section className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
                     <h3 className="text-base font-bold text-slate-900">
