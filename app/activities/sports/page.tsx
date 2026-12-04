@@ -37,27 +37,27 @@ export default async function SportsTeamPage() {
       </section>
 
       <section className="max-w-6xl mx-auto px-6 lg:px-8 py-10">
-        <div className="bg-white rounded-md shadow-xl shadow-slate-200/50 border border-slate-200 p-8 md:p-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div className="bg-white rounded-md shadow-xl shadow-slate-200/50 border border-slate-200 p-5 sm:p-8 md:p-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <div className="space-y-6 text-slate-600 text-lg leading-relaxed">
               <h2 className="text-3xl font-bold text-slate-900 mb-6">{heading}</h2>
               {paragraphs.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {images[0] && (
                 <img
                   src={images[0]}
                   alt="Sports highlight 1"
-                  className="w-full h-64 object-cover rounded-md shadow-lg hover:scale-105 transition-transform duration-500"
+                  className="w-full aspect-[16/10] sm:aspect-auto sm:h-64 object-cover rounded-md shadow-lg hover:scale-105 transition-transform duration-500"
                 />
               )}
               {images[1] && (
                 <img
                   src={images[1]}
                   alt="Sports highlight 2"
-                  className="w-full h-64 object-cover rounded-md shadow-lg hover:scale-105 transition-transform duration-500 mt-8"
+                  className="w-full aspect-[16/10] sm:aspect-auto sm:h-64 object-cover rounded-md shadow-lg hover:scale-105 transition-transform duration-500 sm:mt-8"
                 />
               )}
             </div>
