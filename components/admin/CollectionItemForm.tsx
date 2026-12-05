@@ -201,6 +201,7 @@ export function CollectionItemForm({
           ...base,
           kind,
           title,
+          dateLabel: dateLabel || undefined,
           imageUrl: image,
         };
     }
@@ -773,6 +774,18 @@ export function CollectionItemForm({
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
+              className="w-full px-3 py-2 border border-slate-200 rounded-md text-sm bg-white"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-bold uppercase text-slate-500 mb-1">
+              Event Date
+            </label>
+            <input
+              type="text"
+              value={dateLabel}
+              onChange={(e) => setDateLabel(e.target.value)}
+              placeholder="e.g. Nov 14, 2026"
               className="w-full px-3 py-2 border border-slate-200 rounded-md text-sm bg-white"
             />
           </div>

@@ -52,6 +52,8 @@ export default async function AiRoboticsPage() {
         )}
 
         <ImageLightboxGrid
+          variant="grid-3"
+          aspectClass="aspect-[4/3]"
           items={data.images ?? []}
           emptyMessage={`AI & Robotics highlights for ${school.name} will be published soon.`}
         />

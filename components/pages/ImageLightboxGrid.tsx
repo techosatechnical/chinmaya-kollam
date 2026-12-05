@@ -6,12 +6,14 @@ export interface LightboxItem {
   id: string;
   src: string;
   title: string;
+  dateLabel?: string;
 }
 
 interface ImageLightboxGridProps {
   items: LightboxItem[];
   variant?: "masonry" | "grid-3";
   aspectClass?: string;
+  showFooter?: boolean;
   emptyMessage?: string;
 }
 
@@ -19,6 +21,7 @@ export function ImageLightboxGrid({
   items,
   variant = "masonry",
   aspectClass = "h-auto",
+  showFooter = false,
   emptyMessage = "No items published yet.",
 }: ImageLightboxGridProps) {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
@@ -53,7 +56,7 @@ export function ImageLightboxGrid({
                 className={`w-full ${aspectClass} object-cover transform group-hover:scale-105 transition-transform duration-700 ease-in-out`}
                 loading="lazy"
               />
-              {item.title && (
+              {!showFooter && item.title && (
                 <div className="absolute inset-0 bg-linear-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
                   <span className="text-white font-bold tracking-wide text-lg drop-shadow-md">
                     {item.title}
@@ -61,6 +64,20 @@ export function ImageLightboxGrid({
                 </div>
               )}
             </div>
+            {(showFooter || item.dateLabel) && (item.title || item.dateLabel) && (
+              <div className="p-4 bg-white border-t border-slate-100">
+                {item.dateLabel && (
+                  <p className="text-xs font-semibold uppercase tracking-wider text-amber-700 mb-1">
+                    {item.dateLabel}
+                  </p>
+                )}
+                {item.title && (
+                  <h3 className="text-base font-bold text-slate-900 leading-snug line-clamp-2">
+                    {item.title}
+                  </h3>
+                )}
+              </div>
+            )}
           </div>
         ))}
       </div>

@@ -302,6 +302,7 @@ export const AccoladeItemSchema = z.object({
   id: z.string(),
   kind: z.enum(["accolade", "academic-result"]),
   title: z.string(),
+  dateLabel: z.string().optional(),
   imageUrl: z.string(),
   order: z.number().default(0),
   status: PublishStatusSchema.default("published"),

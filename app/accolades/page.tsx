@@ -30,7 +30,15 @@ export default async function AccoladesPage() {
 
       <section className="max-w-7xl mx-auto px-6 lg:px-8 py-10">
         <ImageLightboxGrid
-          items={accolades.map((a) => ({ id: a.id, src: a.imageUrl, title: a.title }))}
+          variant="grid-3"
+          aspectClass="aspect-[4/3]"
+          showFooter
+          items={accolades.map((a) => ({
+            id: a.id,
+            src: a.imageUrl,
+            title: a.title,
+            dateLabel: a.dateLabel,
+          }))}
           emptyMessage={`Accolades for ${school.name} will be published soon.`}
         />
       </section>

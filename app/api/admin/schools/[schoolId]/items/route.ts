@@ -116,8 +116,8 @@ export async function POST(
       .doc(id)
       .set({ ...parsed.data, updatedAt: new Date().toISOString() }, { merge: false });
 
-    revalidateTag(schoolCacheTag(validSchoolId), "max");
-    revalidateTag(schoolCacheTag(validSchoolId, collection), "max");
+    revalidateTag(schoolCacheTag(validSchoolId), { expire: 0 });
+    revalidateTag(schoolCacheTag(validSchoolId, collection), { expire: 0 });
     revalidatePath("/", "layout");
 
     return NextResponse.json({ ok: true, item: parsed.data });
@@ -152,8 +152,8 @@ export async function DELETE(
       .doc(itemId)
       .delete();
 
-    revalidateTag(schoolCacheTag(validSchoolId), "max");
-    revalidateTag(schoolCacheTag(validSchoolId, collection), "max");
+    revalidateTag(schoolCacheTag(validSchoolId), { expire: 0 });
+    revalidateTag(schoolCacheTag(validSchoolId, collection), { expire: 0 });
     revalidatePath("/", "layout");
 
     return NextResponse.json({ ok: true });
