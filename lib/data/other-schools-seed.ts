@@ -268,7 +268,7 @@ export function buildUnpublishedSchoolBundle(meta: OtherSchoolMeta): SchoolSeedB
       description: `${meta.name} — fostering holistic development and academic excellence.`,
       copyrightName: meta.name,
       poweredByText: "techosa.it",
-      poweredByUrl: "#",
+      poweredByUrl: "https://robolabs.techosa.in/",
     },
     seo: {
       titleTemplate: `%s | ${meta.name}`,

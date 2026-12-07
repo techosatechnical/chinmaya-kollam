@@ -214,7 +214,16 @@ export function Footer({ school }: FooterProps) {
         {footer.poweredByText && (
           <div className="mt-8 text-center text-xs text-slate-600">
             Powered by{" "}
-            <a href={footer.poweredByUrl || "#"} className="text-slate-400 hover:text-white transition-colors font-medium">
+            <a
+              href={
+                footer.poweredByUrl && footer.poweredByUrl !== "#"
+                  ? footer.poweredByUrl
+                  : "https://robolabs.techosa.in/"
+              }
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-slate-400 hover:text-white transition-colors font-medium"
+            >
               {footer.poweredByText}
             </a>
           </div>

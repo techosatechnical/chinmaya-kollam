@@ -188,7 +188,7 @@ export const SchoolConfigSchema = z.object({
     description: z.string(),
     copyrightName: z.string(),
     poweredByText: z.string().default("techosa.it"),
-    poweredByUrl: z.string().default("#"),
+    poweredByUrl: z.string().default("https://robolabs.techosa.in/"),
   }),
   seo: SchoolSeoSchema,
   updatedAt: z.string().optional(),

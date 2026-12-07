@@ -222,7 +222,7 @@ export const KOLLAM_SCHOOL_CONFIG: SchoolConfig = {
       "Providing a strong foundation for students to discover their innate talents and skills, fostering holistic development and academic excellence.",
     copyrightName: "Chinmaya Vidyalaya Kollam",
     poweredByText: "techosa.it",
-    poweredByUrl: "#",
+    poweredByUrl: "https://robolabs.techosa.in/",
   },
   seo: {
     titleTemplate: "%s | Chinmaya Vidyalaya Kollam",
