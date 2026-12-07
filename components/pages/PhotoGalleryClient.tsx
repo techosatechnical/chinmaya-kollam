@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
+import { ImageLightboxGrid } from "@/components/pages/ImageLightboxGrid";
 import type { AlbumPhoto } from "@/lib/types/school";
 
 interface PhotoGalleryClientProps {
@@ -8,9 +9,15 @@ interface PhotoGalleryClientProps {
   photos: AlbumPhoto[];
 }
 
+function getAlbumImages(photo: AlbumPhoto): string[] {
+  if (Array.isArray(photo.images) && photo.images.length > 0) {
+    return photo.images.filter(Boolean);
+  }
+  return photo.imageUrl ? [photo.imageUrl] : [];
+}
+
 export function PhotoGalleryClient({ schoolName, photos }: PhotoGalleryClientProps) {
   const [activeYear, setActiveYear] = useState("All");
-  const [selectedPhoto, setSelectedPhoto] = useState<AlbumPhoto | null>(null);
 
   const years = useMemo(() => {
     const unique = Array.from(new Set(photos.map((p) => p.year).filter(Boolean))).sort((a, b) =>
@@ -71,35 +78,48 @@ export function PhotoGalleryClient({ schoolName, photos }: PhotoGalleryClientPro
         </div>
       )}
 
-      <section className="max-w-7xl mx-auto px-6 lg:px-8 py-10">
+      <section className="max-w-7xl mx-auto px-6 lg:px-8 py-10 space-y-10">
         {filteredPhotos.length > 0 ? (
-          <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
-            {filteredPhotos.map((photo) => (
+          filteredPhotos.map((photo, idx) => {
+            const albumImages = getAlbumImages(photo);
+            return (
               <div
                 key={photo.id}
-                className={`relative group rounded-md overflow-hidden cursor-pointer bg-slate-200 break-inside-avoid shadow-sm hover:shadow-2xl transition-all duration-500 ${
-                  photo.heightClass || "h-80"
-                }`}
-                onClick={() => setSelectedPhoto(photo)}
+                className="bg-white rounded-2xl shadow-xl shadow-slate-200/50 border border-slate-200/80 p-6 sm:p-10 space-y-8 relative overflow-hidden"
               >
-                <img
-                  src={photo.imageUrl}
-                  alt={photo.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  loading="lazy"
-                />
+                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-brand-blue to-accent" />
 
-                <div className="absolute inset-0 bg-linear-to-t from-slate-950/80 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6 md:p-8">
-                  <span className="inline-block px-3 py-1 bg-blue-600 text-white text-xs font-bold rounded-full mb-3 w-max backdrop-blur-md">
-                    {photo.year}
-                  </span>
-                  <h3 className="text-white font-bold text-xl md:text-2xl drop-shadow-md translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                    {photo.title}
-                  </h3>
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-100 pb-6">
+                  <div className="space-y-2.5">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold uppercase tracking-widest">
+                      <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+                      Album {String(idx + 1).padStart(2, "0")}
+                      {photo.year ? ` • ${photo.year}` : ""}
+                    </div>
+                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tight text-slate-900">
+                      {photo.title}
+                    </h2>
+                  </div>
+
+                  {albumImages.length > 0 && (
+                    <span className="inline-flex items-center self-start sm:self-end px-3.5 py-1.5 rounded-full bg-slate-900 text-white text-xs font-bold tracking-wide shrink-0">
+                      {albumImages.length} {albumImages.length === 1 ? "Photo" : "Photos"}
+                    </span>
+                  )}
                 </div>
+
+                <ImageLightboxGrid
+                  items={albumImages.map((src, imgIdx) => ({
+                    id: `${photo.id}-${imgIdx}`,
+                    src,
+                    title: photo.title,
+                  }))}
+                  variant="grid-3"
+                  aspectClass="aspect-4/3"
+                />
               </div>
-            ))}
-          </div>
+            );
+          })
         ) : (
           <div className="text-center py-10 bg-white rounded-md border border-slate-200">
             <h2 className="text-2xl font-bold text-slate-400">
@@ -110,34 +130,6 @@ export function PhotoGalleryClient({ schoolName, photos }: PhotoGalleryClientPro
           </div>
         )}
       </section>
-
-      {selectedPhoto && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-slate-950/90 backdrop-blur-xl animate-in fade-in duration-200">
-          <button
-            onClick={() => setSelectedPhoto(null)}
-            aria-label="Close photo"
-            className="absolute top-6 right-6 md:top-10 md:right-10 text-white/50 hover:text-white transition-colors p-3 bg-white/10 hover:bg-white/20 rounded-full z-50 backdrop-blur-md cursor-pointer"
-          >
-            <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-
-          <div className="relative max-w-5xl w-full max-h-full flex flex-col items-center animate-in zoom-in-95 duration-300">
-            <img
-              src={selectedPhoto.imageUrl}
-              alt={selectedPhoto.title}
-              className="max-w-full max-h-[80vh] object-contain rounded-md shadow-2xl"
-            />
-            <div className="mt-6 text-center">
-              <span className="inline-block px-4 py-1.5 bg-blue-600 text-white text-sm font-bold rounded-full mb-3">
-                {selectedPhoto.year}
-              </span>
-              <h2 className="text-2xl md:text-4xl font-bold text-white">{selectedPhoto.title}</h2>
-            </div>
-          </div>
-        </div>
-      )}
     </>
   );
 }

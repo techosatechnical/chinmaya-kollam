@@ -279,6 +279,7 @@ export const AlbumPhotoSchema = z.object({
   title: z.string(),
   year: z.string(),
   imageUrl: z.string(),
+  images: z.array(z.string()).optional(),
   heightClass: z.string().default("h-80"),
   order: z.number().default(0),
   status: PublishStatusSchema.default("published"),

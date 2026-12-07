@@ -82,6 +82,14 @@ export function CollectionItemForm({
   const [link, setLink] = useState(String(initialItem?.link ?? ""));
   const [fileUrl, setFileUrl] = useState(String(initialItem?.fileUrl ?? ""));
   const [year, setYear] = useState(String(initialItem?.year ?? "2026"));
+  const [albumImages, setAlbumImages] = useState<string[]>(() => {
+    if (Array.isArray(initialItem?.images) && initialItem.images.length > 0) {
+      return initialItem.images.map((u) => String(u)).filter(Boolean);
+    }
+    const single = String(initialItem?.imageUrl ?? initialItem?.image ?? "").trim();
+    return single ? [single] : [];
+  });
+  const [albumUrlDraft, setAlbumUrlDraft] = useState("");
   const [academicYear, setAcademicYear] = useState(
     String(initialItem?.academicYear ?? "2026-27")
   );
@@ -181,14 +189,17 @@ export function CollectionItemForm({
           fileUrl,
           coverColor: kind === "newsletter" ? coverColor : undefined,
         };
-      case "albums":
+      case "albums": {
+        const cleaned = albumImages.map((u) => u.trim()).filter(Boolean);
         return {
           ...base,
           title,
           year,
-          imageUrl: image,
+          imageUrl: cleaned[0] || image || "",
+          images: cleaned.length > 0 ? cleaned : undefined,
           heightClass: "h-80",
         };
+      }
       case "videos":
         return {
           ...base,
@@ -209,6 +220,10 @@ export function CollectionItemForm({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (collection === "albums" && albumImages.map((u) => u.trim()).filter(Boolean).length === 0) {
+      setError("Please upload or add at least one photo for the album.");
+      return;
+    }
     setSaving(true);
     setError("");
     try {
@@ -677,33 +692,110 @@ export function CollectionItemForm({
       )}
 
       {collection === "albums" && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label className="block text-xs font-bold uppercase text-slate-500 mb-1">
-              Photo Title / Caption
-            </label>
-            <input
-              type="text"
-              required
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              className="w-full px-3 py-2 border border-slate-200 rounded-md text-sm bg-white"
-            />
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-bold uppercase text-slate-500 mb-1">
+                Album Title / Event Name
+              </label>
+              <input
+                type="text"
+                required
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder="e.g. Annual Sports Day"
+                className="w-full px-3 py-2 border border-slate-200 rounded-md text-sm bg-white"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold uppercase text-slate-500 mb-1">
+                Year
+              </label>
+              <input
+                type="text"
+                required
+                value={year}
+                onChange={(e) => setYear(e.target.value)}
+                placeholder="e.g. 2026"
+                className="w-full px-3 py-2 border border-slate-200 rounded-md text-sm bg-white"
+              />
+            </div>
           </div>
-          <div>
-            <label className="block text-xs font-bold uppercase text-slate-500 mb-1">
-              Year
-            </label>
-            <input
-              type="text"
-              required
-              value={year}
-              onChange={(e) => setYear(e.target.value)}
-              placeholder="e.g. 2026"
-              className="w-full px-3 py-2 border border-slate-200 rounded-md text-sm bg-white"
-            />
+
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <label className="block text-xs font-bold uppercase text-slate-500">
+                Album Photos ({albumImages.length})
+              </label>
+              <AdminUploadButton
+                schoolId={schoolId}
+                folder="images"
+                multiple
+                label="Upload Photos"
+                getToken={getToken}
+                onUploaded={(url) => setAlbumImages((prev) => [...prev, url])}
+                onError={setError}
+              />
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              <input
+                type="text"
+                value={albumUrlDraft}
+                onChange={(e) => setAlbumUrlDraft(e.target.value)}
+                placeholder="Or paste an image URL and click Add URL..."
+                className="flex-1 min-w-[200px] px-3 py-2 border border-slate-200 rounded-md text-sm bg-white"
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  const trimmed = albumUrlDraft.trim();
+                  if (!trimmed) return;
+                  setAlbumImages((prev) => [...prev, trimmed]);
+                  setAlbumUrlDraft("");
+                }}
+                className="px-3 py-2 bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 text-xs font-semibold rounded-md cursor-pointer"
+              >
+                Add URL
+              </button>
+            </div>
+
+            {albumImages.length > 0 ? (
+              <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-3 pt-1">
+                {albumImages.map((imgUrl, idx) => (
+                  <div
+                    key={`${imgUrl}-${idx}`}
+                    className="relative group rounded-lg overflow-hidden border border-slate-200 bg-slate-100 aspect-4/3"
+                  >
+                    <img
+                      src={imgUrl}
+                      alt={`${title || "Album"} ${idx + 1}`}
+                      className="w-full h-full object-cover"
+                    />
+                    {idx === 0 && (
+                      <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-slate-900/80 text-white text-[10px] font-bold uppercase">
+                        Cover
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setAlbumImages((prev) => prev.filter((_, i) => i !== idx))
+                      }
+                      aria-label="Remove photo"
+                      className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-slate-900/80 hover:bg-red-600 text-white flex items-center justify-center cursor-pointer transition-colors"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-xs text-slate-500 italic py-4 text-center border border-dashed border-slate-200 rounded-lg bg-white">
+                No photos added yet. Click &ldquo;Upload Photos&rdquo; (you can select multiple) or paste an image URL above.
+              </p>
+            )}
           </div>
-          <div className="md:col-span-2">{renderImageField("Photo URL", true)}</div>
         </div>
       )}
 

@@ -8,6 +8,7 @@ interface AdminUploadButtonProps {
   folder: "images" | "documents" | "logos" | "videos";
   accept?: string;
   label?: string;
+  multiple?: boolean;
   getToken: () => Promise<string>;
   onUploaded: (url: string) => void;
   onError?: (message: string) => void;
@@ -18,6 +19,7 @@ export function AdminUploadButton({
   folder,
   accept = "image/jpeg,image/png,image/webp,image/avif",
   label = "Upload",
+  multiple = false,
   getToken,
   onUploaded,
   onError,
@@ -26,69 +28,71 @@ export function AdminUploadButton({
   const [uploading, setUploading] = useState(false);
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
+    const files = Array.from(e.target.files ?? []);
     e.target.value = "";
-    if (!file) return;
+    if (files.length === 0) return;
 
     setUploading(true);
     try {
       const token = await getToken();
 
-      // 1. Request a signed direct-to-Storage upload URL (bypasses Next.js / Vercel body size limits)
-      const prepRes = await fetch(`/api/admin/schools/${schoolId}/upload`, {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          action: "prepare",
-          folder,
-          fileName: file.name,
-          contentType: file.type,
-          sizeBytes: file.size,
-        }),
-      });
-      const prepData = (await prepRes.json().catch(() => ({}))) as {
-        uploadUrl?: string;
-        storagePath?: string;
-        error?: string;
-      };
-      if (!prepRes.ok || !prepData.uploadUrl || !prepData.storagePath) {
-        throw new Error(prepData.error || "Failed to prepare upload");
-      }
+      for (const file of files) {
+        // 1. Request a signed direct-to-Storage upload URL (bypasses Next.js / Vercel body size limits)
+        const prepRes = await fetch(`/api/admin/schools/${schoolId}/upload`, {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            action: "prepare",
+            folder,
+            fileName: file.name,
+            contentType: file.type,
+            sizeBytes: file.size,
+          }),
+        });
+        const prepData = (await prepRes.json().catch(() => ({}))) as {
+          uploadUrl?: string;
+          storagePath?: string;
+          error?: string;
+        };
+        if (!prepRes.ok || !prepData.uploadUrl || !prepData.storagePath) {
+          throw new Error(prepData.error || "Failed to prepare upload");
+        }
 
-      // 2. Upload file bytes directly to Firebase Storage
-      const putRes = await fetch(prepData.uploadUrl, {
-        method: "PUT",
-        headers: { "Content-Type": file.type },
-        body: file,
-      });
-      if (!putRes.ok) {
-        throw new Error(`Storage upload failed (${putRes.status})`);
-      }
+        // 2. Upload file bytes directly to Firebase Storage
+        const putRes = await fetch(prepData.uploadUrl, {
+          method: "PUT",
+          headers: { "Content-Type": file.type },
+          body: file,
+        });
+        if (!putRes.ok) {
+          throw new Error(`Storage upload failed (${putRes.status})`);
+        }
 
-      // 3. Make file public and get final URL
-      const finRes = await fetch(`/api/admin/schools/${schoolId}/upload`, {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          action: "finalize",
-          storagePath: prepData.storagePath,
-        }),
-      });
-      const finData = (await finRes.json().catch(() => ({}))) as {
-        url?: string;
-        error?: string;
-      };
-      if (!finRes.ok || !finData.url) {
-        throw new Error(finData.error || "Failed to finalize upload");
-      }
+        // 3. Make file public and get final URL
+        const finRes = await fetch(`/api/admin/schools/${schoolId}/upload`, {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            action: "finalize",
+            storagePath: prepData.storagePath,
+          }),
+        });
+        const finData = (await finRes.json().catch(() => ({}))) as {
+          url?: string;
+          error?: string;
+        };
+        if (!finRes.ok || !finData.url) {
+          throw new Error(finData.error || "Failed to finalize upload");
+        }
 
-      onUploaded(finData.url);
+        onUploaded(finData.url);
+      }
     } catch (err) {
       onError?.(err instanceof Error ? err.message : "Upload failed");
     } finally {
@@ -102,6 +106,7 @@ export function AdminUploadButton({
         ref={inputRef}
         type="file"
         accept={accept}
+        multiple={multiple}
         className="hidden"
         onChange={handleFileChange}
         disabled={uploading}

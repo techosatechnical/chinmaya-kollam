@@ -68,7 +68,7 @@ const OTHER_SCHOOLS_META: OtherSchoolMeta[] = [
       brandBlueDeep: "#5C1414",
       darkSurface: "#1A0B0C",
       navySurface: "#2D1113",
-      logoBadgeBg: "#B91C1C",
+      logoBadgeBg: "#D95D1E",
       primaryContrast: "#ffffff",
       secondaryContrast: "#121214",
       accentContrast: "#ffffff",

@@ -108,13 +108,29 @@ export async function POST(
       );
     }
 
+    const payloadToSave: Record<string, unknown> = {
+      ...parsed.data,
+      updatedAt: new Date().toISOString(),
+    };
+    if (collection === "albums" && Array.isArray(body.item.images)) {
+      const cleanedImages = body.item.images
+        .map((u) => (typeof u === "string" ? u.trim() : ""))
+        .filter(Boolean);
+      if (cleanedImages.length > 0) {
+        payloadToSave.images = cleanedImages;
+        if (!payloadToSave.imageUrl) {
+          payloadToSave.imageUrl = cleanedImages[0];
+        }
+      }
+    }
+
     const db = getAdminFirestore();
     await db
       .collection("schools")
       .doc(validSchoolId)
       .collection(collection)
       .doc(id)
-      .set({ ...parsed.data, updatedAt: new Date().toISOString() }, { merge: false });
+      .set(payloadToSave, { merge: false });
 
     revalidateTag(schoolCacheTag(validSchoolId), { expire: 0 });
     revalidateTag(schoolCacheTag(validSchoolId, collection), { expire: 0 });

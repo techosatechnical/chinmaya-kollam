@@ -69,8 +69,8 @@ export async function PATCH(
     await db.collection("schools").doc(validSchoolId).set(parsed.data, { merge: false });
 
     // Invalidate ONLY this school's cache tags
-    revalidateTag(schoolCacheTag(validSchoolId), "max");
-    revalidateTag(schoolCacheTag(validSchoolId, "config"), "max");
+    revalidateTag(schoolCacheTag(validSchoolId), { expire: 0 });
+    revalidateTag(schoolCacheTag(validSchoolId, "config"), { expire: 0 });
     revalidatePath("/", "layout");
 
     return NextResponse.json({ ok: true, config: parsed.data });

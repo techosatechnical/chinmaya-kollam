@@ -805,6 +805,8 @@ export function AdminDashboardClient() {
   const [activeCollection, setActiveCollection] = useState<CollectionName>("announcements");
   const [peopleKindFilter, setPeopleKindFilter] = useState<string>("all");
   const [peopleSearch, setPeopleSearch] = useState<string>("");
+  const [documentKindFilter, setDocumentKindFilter] = useState<string>("all");
+  const [documentSearch, setDocumentSearch] = useState<string>("");
   const [collectionItems, setCollectionItems] = useState<Array<Record<string, unknown>>>([]);
   const [editingItem, setEditingItem] = useState<Record<string, unknown> | null>(null);
   const [showNewForm, setShowNewForm] = useState(false);
@@ -2329,7 +2331,7 @@ export function AdminDashboardClient() {
                   </div>
                   <div className="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-full border border-slate-200">
                     {(
-                      ["primary", "secondary", "accent", "accentAlt", "brandBlue"] as const
+                      ["primary", "secondary", "accent", "accentAlt", "brandBlue", "logoBadgeBg"] as const
                     ).map((key) => (
                       <span
                         key={key}
@@ -2341,7 +2343,7 @@ export function AdminDashboardClient() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {(
                     [
                       "primary",
@@ -2349,6 +2351,7 @@ export function AdminDashboardClient() {
                       "accent",
                       "accentAlt",
                       "brandBlue",
+                      "logoBadgeBg",
                     ] as const
                   ).map((key) => (
                     <div
@@ -2356,7 +2359,7 @@ export function AdminDashboardClient() {
                       className="border border-slate-200 rounded-xl p-3.5 bg-slate-50/60 space-y-2"
                     >
                       <label className="block text-xs font-bold text-slate-700 capitalize">
-                        {key}
+                        {key === "logoBadgeBg" ? "Logo Badge BG" : key}
                       </label>
                       <div className="flex items-center gap-2.5">
                         <input
@@ -6419,13 +6422,15 @@ export function AdminDashboardClient() {
 
               {(showNewForm || editingItem) && (
                 <CollectionItemForm
-                  key={String(editingItem?.id ?? `new-${activeCollection}-${peopleKindFilter}`)}
+                  key={String(editingItem?.id ?? `new-${activeCollection}-${peopleKindFilter}-${documentKindFilter}`)}
                   collection={activeCollection}
                   initialItem={
                     editingItem ??
                     (activeCollection === "people" && peopleKindFilter !== "all"
                       ? { kind: peopleKindFilter }
-                      : null)
+                      : activeCollection === "documents" && documentKindFilter !== "all"
+                        ? { kind: documentKindFilter }
+                        : null)
                   }
                   schoolId={selectedSchoolId}
                   getToken={() => user.getIdToken()}
@@ -6484,6 +6489,52 @@ export function AdminDashboardClient() {
                 </div>
               )}
 
+              {activeCollection === "documents" && (
+                <div className="bg-slate-50/80 border border-slate-200 rounded-xl p-4 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex flex-wrap gap-1.5">
+                      {(
+                        [
+                          { id: "all", label: "All Documents" },
+                          { id: "newsletter", label: "Newsletter" },
+                          { id: "download", label: "Downloads Page Item" },
+                          { id: "academic-planner", label: "Academic Planner PDF" },
+                          { id: "general-info", label: "General Information PDF" },
+                          { id: "safety-policy", label: "School Safety Policy PDF" },
+                          { id: "child-protection-policy", label: "Child Protection Policy PDF" },
+                        ] as const
+                      ).map((opt) => {
+                        const count =
+                          opt.id === "all"
+                            ? collectionItems.length
+                            : collectionItems.filter((it) => String(it.kind || "") === opt.id)
+                              .length;
+                        return (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() => setDocumentKindFilter(opt.id)}
+                            className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${documentKindFilter === opt.id
+                                ? "bg-slate-900 text-white"
+                                : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100"
+                              }`}
+                          >
+                            {opt.label} ({count})
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <input
+                      type="text"
+                      value={documentSearch}
+                      onChange={(e) => setDocumentSearch(e.target.value)}
+                      placeholder="Search title, date, or ID..."
+                      className="w-full sm:w-64 px-3 py-1.5 border border-slate-200 rounded-lg text-xs bg-white"
+                    />
+                  </div>
+                </div>
+              )}
+
               <div className="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden">
                 {(() => {
                   const KIND_ORDER: Record<string, number> = {
@@ -6503,6 +6554,32 @@ export function AdminDashboardClient() {
                     "mentor-faculty": "Mentor Faculty",
                     "mentor-office": "Mentor Office",
                     testimonial: "Testimonial",
+                  };
+                  const DOCUMENT_KIND_META: Record<string, { label: string; badgeClass: string }> = {
+                    newsletter: {
+                      label: "Newsletter",
+                      badgeClass: "bg-purple-50 text-purple-700 border-purple-200",
+                    },
+                    download: {
+                      label: "Downloads Page Item",
+                      badgeClass: "bg-sky-50 text-sky-700 border-sky-200",
+                    },
+                    "academic-planner": {
+                      label: "Academic Planner PDF",
+                      badgeClass: "bg-amber-50 text-amber-800 border-amber-200",
+                    },
+                    "general-info": {
+                      label: "General Information PDF",
+                      badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200",
+                    },
+                    "safety-policy": {
+                      label: "School Safety Policy PDF",
+                      badgeClass: "bg-rose-50 text-rose-700 border-rose-200",
+                    },
+                    "child-protection-policy": {
+                      label: "Child Protection Policy PDF",
+                      badgeClass: "bg-indigo-50 text-indigo-700 border-indigo-200",
+                    },
                   };
                   const filteredItems =
                     activeCollection === "people"
@@ -6530,7 +6607,23 @@ export function AdminDashboardClient() {
                           if (oa !== ob) return oa - ob;
                           return String(a.name || "").localeCompare(String(b.name || ""));
                         })
-                      : collectionItems;
+                      : activeCollection === "documents"
+                        ? [...collectionItems].filter((item) => {
+                            if (
+                              documentKindFilter !== "all" &&
+                              String(item.kind || "") !== documentKindFilter
+                            ) {
+                              return false;
+                            }
+                            if (documentSearch.trim()) {
+                              const q = documentSearch.trim().toLowerCase();
+                              const docLabel = DOCUMENT_KIND_META[String(item.kind || "")]?.label || "";
+                              const hay = `${String(item.title || "")} ${String(item.dateLabel || "")} ${String(item.id || "")} ${String(item.kind || "")} ${docLabel}`.toLowerCase();
+                              return hay.includes(q);
+                            }
+                            return true;
+                          })
+                        : collectionItems;
 
                   if (filteredItems.length === 0) {
                     return (
@@ -6546,14 +6639,36 @@ export function AdminDashboardClient() {
                     const id = String(item.id);
                     const title = String(item.title || item.name || id);
                     const kindStr = String(item.kind || "");
+                    const docMeta = activeCollection === "documents" ? DOCUMENT_KIND_META[kindStr] : undefined;
+                    const albumPhotoCount =
+                      activeCollection === "albums"
+                        ? Array.isArray(item.images) && item.images.length > 0
+                          ? item.images.length
+                          : item.imageUrl
+                            ? 1
+                            : 0
+                        : 0;
                     const kindLabel =
                       activeCollection === "people" && kindStr
                         ? (KIND_LABELS[kindStr] ?? kindStr)
-                        : "";
+                        : activeCollection === "documents" && kindStr
+                          ? (docMeta?.label ?? kindStr)
+                          : activeCollection === "albums" && albumPhotoCount > 0
+                            ? `${albumPhotoCount} ${albumPhotoCount === 1 ? "Photo" : "Photos"}`
+                            : "";
+                    const kindBadgeClass =
+                      docMeta?.badgeClass ??
+                      (activeCollection === "albums"
+                        ? "bg-blue-50 text-blue-700 border-blue-200"
+                        : "bg-slate-100 text-slate-700 border-slate-200");
                     const subtitle =
                       activeCollection === "people"
                         ? String(item.role || "")
-                        : String(item.kind || item.category || item.role || "");
+                        : activeCollection === "documents"
+                          ? String(item.dateLabel || "")
+                          : activeCollection === "albums"
+                            ? String(item.year || "")
+                            : String(item.kind || item.category || item.role || "");
                     const status = String(item.status || "published");
                     return (
                       <div
@@ -6564,7 +6679,9 @@ export function AdminDashboardClient() {
                           <div className="flex flex-wrap items-center gap-2">
                             <p className="font-semibold text-sm text-slate-900 truncate">{title}</p>
                             {kindLabel && (
-                              <span className="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200">
+                              <span
+                                className={`px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider border ${kindBadgeClass}`}
+                              >
                                 {kindLabel}
                               </span>
                             )}
@@ -6727,7 +6844,53 @@ export function AdminDashboardClient() {
                     Current Administrators ({adminUsers.length})
                   </h3>
                 </div>
-                <div className="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden">
+                {activeCollection === "documents" && (
+                <div className="bg-slate-50/80 border border-slate-200 rounded-xl p-4 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex flex-wrap gap-1.5">
+                      {(
+                        [
+                          { id: "all", label: "All Documents" },
+                          { id: "newsletter", label: "Newsletter" },
+                          { id: "download", label: "Downloads Page Item" },
+                          { id: "academic-planner", label: "Academic Planner PDF" },
+                          { id: "general-info", label: "General Information PDF" },
+                          { id: "safety-policy", label: "School Safety Policy PDF" },
+                          { id: "child-protection-policy", label: "Child Protection Policy PDF" },
+                        ] as const
+                      ).map((opt) => {
+                        const count =
+                          opt.id === "all"
+                            ? collectionItems.length
+                            : collectionItems.filter((it) => String(it.kind || "") === opt.id)
+                              .length;
+                        return (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() => setDocumentKindFilter(opt.id)}
+                            className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${documentKindFilter === opt.id
+                                ? "bg-slate-900 text-white"
+                                : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100"
+                              }`}
+                          >
+                            {opt.label} ({count})
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <input
+                      type="text"
+                      value={documentSearch}
+                      onChange={(e) => setDocumentSearch(e.target.value)}
+                      placeholder="Search title, date, or ID..."
+                      className="w-full sm:w-64 px-3 py-1.5 border border-slate-200 rounded-lg text-xs bg-white"
+                    />
+                  </div>
+                </div>
+              )}
+
+              <div className="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden">
                   {adminUsers.map((u) => (
                     <div key={u.uid} className="p-4 flex flex-wrap justify-between items-center gap-2 text-sm">
                       <div>
