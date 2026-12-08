@@ -279,7 +279,7 @@ export function Navbar({
               <img
                 src={textLogo}
                 alt={schoolName}
-                className="h-6.5 lg:h-8 w-auto drop-shadow-sm"
+                className="h-8 lg:h-10 w-auto drop-shadow-sm"
                 style={
                   tintLogoText
                     ? {

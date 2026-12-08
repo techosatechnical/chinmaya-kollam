@@ -59,7 +59,7 @@ export function MentorsClient({ schoolName, leadership, teachers }: MentorsClien
                         `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(leader.name)}&backgroundColor=0F284A,FF9924&textColor=ffffff`
                       }
                       alt={leader.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-all duration-700"
+                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-all duration-700"
                     />
                   </div>
                   <div className="p-6 md:p-8 text-center bg-white">
@@ -111,7 +111,7 @@ export function MentorsClient({ schoolName, leadership, teachers }: MentorsClien
                         `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(mentor.name)}&backgroundColor=0F284A,FF9924&textColor=ffffff`
                       }
                       alt={mentor.name}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-all duration-500"
+                      className="w-full h-full object-cover object-top group-hover:scale-110 transition-all duration-500"
                     />
                   </div>
 

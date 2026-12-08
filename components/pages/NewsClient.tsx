@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, Calendar, ArrowRight, Tag } from "lucide-react";
+import { Search, Calendar, ArrowRight, Tag, X } from "lucide-react";
 import Link from "next/link";
 import type { NewsItem } from "@/lib/types/school";
 
@@ -14,6 +14,7 @@ interface NewsClientProps {
 export function NewsClient({ schoolName, items }: NewsClientProps) {
   const [activeCategory, setActiveCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
+  const [previewNews, setPreviewNews] = useState<NewsItem | null>(null);
 
   const categories = useMemo(() => {
     const unique = Array.from(new Set(items.map((n) => n.category).filter(Boolean)));
@@ -100,7 +101,19 @@ export function NewsClient({ schoolName, items }: NewsClientProps) {
                     transition={{ duration: 0.3 }}
                     className="bg-white rounded-md overflow-hidden group hover:shadow-2xl hover:shadow-primary/10 transition-all duration-300 border border-slate-100 flex flex-col"
                   >
-                    <div className="relative overflow-hidden h-56 shrink-0 bg-slate-200">
+                    <div
+                      onClick={() => setPreviewNews(news)}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          setPreviewNews(news);
+                        }
+                      }}
+                      aria-label={`Preview image for ${news.title}`}
+                      className="relative overflow-hidden h-56 shrink-0 bg-slate-200 cursor-pointer"
+                    >
                       <img
                         src={news.image}
                         alt={news.title}
@@ -171,6 +184,43 @@ export function NewsClient({ schoolName, items }: NewsClientProps) {
           )}
         </div>
       </section>
+
+      {previewNews && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-slate-950/90 backdrop-blur-xl animate-in fade-in duration-200">
+          <div className="absolute inset-0" onClick={() => setPreviewNews(null)} />
+          <button
+            type="button"
+            onClick={() => setPreviewNews(null)}
+            aria-label="Close image preview"
+            className="absolute top-6 right-6 md:top-10 md:right-10 text-white/70 hover:text-white transition-colors p-3 bg-white/10 hover:bg-white/20 rounded-full z-50 backdrop-blur-md cursor-pointer"
+          >
+            <X className="w-7 h-7" />
+          </button>
+
+          <div className="relative z-10 max-w-5xl w-full max-h-full flex flex-col items-center animate-in zoom-in-95 duration-300">
+            <img
+              src={previewNews.image}
+              alt={previewNews.title}
+              className="max-w-full max-h-[78vh] object-contain rounded-md shadow-2xl ring-1 ring-white/10"
+            />
+            <div className="mt-4 text-center max-w-2xl">
+              <div className="flex items-center justify-center gap-2 mb-2">
+                {previewNews.category && (
+                  <span className="inline-block px-3 py-1 bg-white/15 text-white text-xs font-bold rounded-full">
+                    {previewNews.category}
+                  </span>
+                )}
+                {previewNews.dateLabel && (
+                  <span className="inline-block px-3 py-1 bg-white/10 text-white/80 text-xs font-medium rounded-full">
+                    {previewNews.dateLabel}
+                  </span>
+                )}
+              </div>
+              <h2 className="text-lg sm:text-2xl font-bold text-white">{previewNews.title}</h2>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }
