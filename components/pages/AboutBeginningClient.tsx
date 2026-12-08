@@ -67,10 +67,8 @@ export function AboutBeginningClient({
     <>
       <section ref={heroRef} className="relative h-[45vh] flex items-center justify-center overflow-hidden bg-navy-surface">
         <motion.div className="absolute inset-0" style={{ y: imgY }}>
-          <Image src={heroImage} alt={schoolName} fill sizes="100vw" priority className="object-cover opacity-70" />
+          <Image src={heroImage} alt={schoolName} fill sizes="100vw" priority className="object-cover" />
         </motion.div>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-black/30" />
       </section>
 
       <section className="bg-white pt-14 pb-2">

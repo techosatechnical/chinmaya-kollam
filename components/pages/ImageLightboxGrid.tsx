@@ -13,6 +13,7 @@ interface ImageLightboxGridProps {
   items: LightboxItem[];
   variant?: "masonry" | "grid-3";
   aspectClass?: string;
+  imagePositionClass?: string;
   showFooter?: boolean;
   emptyMessage?: string;
 }
@@ -21,6 +22,7 @@ export function ImageLightboxGrid({
   items,
   variant = "masonry",
   aspectClass = "h-auto",
+  imagePositionClass = "object-center",
   showFooter = false,
   emptyMessage = "No items published yet.",
 }: ImageLightboxGridProps) {
@@ -53,7 +55,7 @@ export function ImageLightboxGrid({
               <img
                 src={item.src}
                 alt={item.title}
-                className={`w-full ${aspectClass} object-cover transform group-hover:scale-105 transition-transform duration-700 ease-in-out`}
+                className={`w-full ${aspectClass} object-cover ${imagePositionClass} transform group-hover:scale-105 transition-transform duration-700 ease-in-out`}
                 loading="lazy"
               />
               {!showFooter && item.title && (

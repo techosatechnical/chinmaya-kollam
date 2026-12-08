@@ -43,7 +43,7 @@ export default async function InnovationHubLandingPage() {
           <img
             src="/image/AI and robotics.jpeg"
             alt="Innovation Hub background"
-            className="w-full h-full object-cover opacity-30"
+            className="w-full h-full object-cover"
           />
         </div>
         <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">

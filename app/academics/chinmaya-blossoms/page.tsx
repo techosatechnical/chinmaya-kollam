@@ -19,7 +19,7 @@ export default async function ChinmayaBlossomsPage() {
           <img
             src={page?.heroImage || "/image/chinmaya blossom.jpeg"}
             alt="Chinmaya Blossoms background"
-            className="w-full h-full object-cover opacity-50"
+            className="w-full h-full object-cover"
           />
         </div>
 

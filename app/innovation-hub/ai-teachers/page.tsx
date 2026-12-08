@@ -20,7 +20,7 @@ export default async function AiTeachersPage() {
           <img
             src={page?.heroImage || "/image/ai trained teachers.jpeg"}
             alt="AI Trained Teachers background"
-            className="w-full h-full object-cover opacity-30"
+            className="w-full h-full object-cover"
           />
         </div>
         <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">

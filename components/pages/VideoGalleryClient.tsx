@@ -29,7 +29,7 @@ export function VideoGalleryClient({ schoolName, videos }: VideoGalleryClientPro
           <img
             src="/image/vediogaller banner.jpg"
             alt="Video Gallery background"
-            className="w-full h-full object-cover opacity-50"
+            className="w-full h-full object-cover"
           />
         </div>
 

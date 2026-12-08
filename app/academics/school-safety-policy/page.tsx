@@ -15,7 +15,7 @@ export default async function SchoolSafetyPolicyPage() {
           <img
             src="https://images.unsplash.com/photo-1577896851231-70ef18881754?q=80&w=2000&auto=format&fit=crop"
             alt="School Safety Policy background"
-            className="w-full h-full object-cover opacity-50"
+            className="w-full h-full object-cover"
           />
         </div>
 

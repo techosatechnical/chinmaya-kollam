@@ -30,7 +30,7 @@ export default async function CSRSPage() {
           <img
             src={page?.heroImage || "/image/about3.webp"}
             alt="CSRS background"
-            className="w-full h-full object-cover opacity-30 scale-105"
+            className="w-full h-full object-cover scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-slate-950/60 via-slate-950/50 to-slate-950/90" />
         </div>

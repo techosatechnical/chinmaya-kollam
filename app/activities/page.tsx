@@ -64,7 +64,7 @@ export default async function ActivitiesLandingPage() {
           <img
             src="https://images.unsplash.com/photo-1511629091441-ee46146481b6?q=80&w=2000&auto=format&fit=crop"
             alt="Activities background"
-            className="w-full h-full object-cover opacity-30"
+            className="w-full h-full object-cover"
           />
         </div>
         <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">

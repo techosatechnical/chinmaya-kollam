@@ -1,5 +1,6 @@
 import React from "react";
 import { TenantPageShell } from "@/components/TenantPageShell";
+import { ImageLightboxGrid } from "@/components/pages/ImageLightboxGrid";
 import { requireActiveSchool } from "@/lib/data/get-active-school";
 import { getSchoolPageContent } from "@/lib/data/school-repository";
 
@@ -26,7 +27,7 @@ export default async function CoCurricularPage() {
               "https://www.theasianschool.net/blog/wp-content/uploads/2019/06/Importance-of-Co-Curricular-Activities-in-School.jpg"
             }
             alt="Co-curricular background"
-            className="w-full h-full object-cover opacity-60"
+            className="w-full h-full object-cover"
           />
         </div>
         <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
@@ -67,6 +68,23 @@ export default async function CoCurricularPage() {
             </div>
           </div>
         </div>
+        {images.slice(2).filter(Boolean).length > 0 && (
+          <div className="mt-10 space-y-6">
+            <h3 className="text-2xl font-bold text-slate-900">More Highlights</h3>
+            <ImageLightboxGrid
+              variant="grid-3"
+              aspectClass="aspect-4/3"
+              items={images
+                .slice(2)
+                .filter(Boolean)
+                .map((src, i) => ({
+                  id: `cocurricular-extra-${i}`,
+                  src,
+                  title: page?.title || "Co-curricular Activities",
+                }))}
+            />
+          </div>
+        )}
       </section>
     </TenantPageShell>
   );

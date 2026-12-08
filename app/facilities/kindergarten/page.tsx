@@ -1,5 +1,6 @@
 import React from "react";
 import { TenantPageShell } from "@/components/TenantPageShell";
+import { ImageLightboxGrid } from "@/components/pages/ImageLightboxGrid";
 import { requireActiveSchool } from "@/lib/data/get-active-school";
 import { getSchoolPageContent } from "@/lib/data/school-repository";
 
@@ -20,7 +21,7 @@ export default async function KindergartenPage() {
           <img
             src={page?.heroImage || "/facilities/kindergarden.jpg"}
             alt="Kindergarten background"
-            className="w-full h-full object-cover opacity-40"
+            className="w-full h-full object-cover"
           />
         </div>
         <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
@@ -52,6 +53,23 @@ export default async function KindergartenPage() {
             </div>
           </div>
         </div>
+        {images.slice(1).filter(Boolean).length > 0 && (
+          <div className="mt-10 space-y-6">
+            <h3 className="text-2xl font-bold text-slate-900">More Highlights</h3>
+            <ImageLightboxGrid
+              variant="grid-3"
+              aspectClass="aspect-4/3"
+              items={images
+                .slice(1)
+                .filter(Boolean)
+                .map((src, i) => ({
+                  id: `kindergarten-extra-${i}`,
+                  src,
+                  title: page?.title || "Kindergarten",
+                }))}
+            />
+          </div>
+        )}
       </section>
     </TenantPageShell>
   );

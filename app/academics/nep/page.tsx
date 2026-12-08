@@ -22,7 +22,7 @@ export default async function NEPPage() {
           <img
             src={page?.heroImage || "/image/NEP1.jpeg"}
             alt="NEP background"
-            className="w-full h-full object-cover opacity-40"
+            className="w-full h-full object-cover"
           />
         </div>
 

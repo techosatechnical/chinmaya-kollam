@@ -15,7 +15,7 @@ export default async function AcademicPlannerPage() {
           <img
             src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=2000&auto=format&fit=crop"
             alt="Academic Planner background"
-            className="w-full h-full object-cover opacity-50"
+            className="w-full h-full object-cover"
           />
         </div>
 

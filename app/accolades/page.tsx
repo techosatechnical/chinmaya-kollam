@@ -15,7 +15,7 @@ export default async function AccoladesPage() {
           <img
             src={accolades[accolades.length - 1]?.imageUrl || "/accolades/sports everrolling trophy.jpeg"}
             alt="Accolades background"
-            className="w-full h-full object-cover opacity-30"
+            className="w-full h-full object-cover"
           />
         </div>
         <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
@@ -32,6 +32,7 @@ export default async function AccoladesPage() {
         <ImageLightboxGrid
           variant="grid-3"
           aspectClass="aspect-[4/3]"
+          imagePositionClass="object-top"
           showFooter
           items={accolades.map((a) => ({
             id: a.id,

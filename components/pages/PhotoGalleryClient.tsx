@@ -36,7 +36,7 @@ export function PhotoGalleryClient({ schoolName, photos }: PhotoGalleryClientPro
           <img
             src="https://images.unsplash.com/photo-1511629091441-ee46146481b6?q=80&w=2000&auto=format&fit=crop"
             alt="Gallery background"
-            className="w-full h-full object-cover opacity-40"
+            className="w-full h-full object-cover"
           />
         </div>
 

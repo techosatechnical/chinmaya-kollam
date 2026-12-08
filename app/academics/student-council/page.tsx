@@ -20,7 +20,7 @@ export default async function StudentCouncilPage() {
           <img
             src={page?.heroImage || "/image/students council.jpeg"}
             alt="Student Council background"
-            className="w-full h-full object-cover opacity-50"
+            className="w-full h-full object-cover"
           />
         </div>
 

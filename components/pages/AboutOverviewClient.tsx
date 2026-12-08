@@ -56,7 +56,7 @@ export function AboutOverviewClient({
             alt="School Campus"
             fill
             sizes="100vw"
-            className="object-cover opacity-20"
+            className="object-cover"
             priority
           />
           <div className="absolute inset-0 bg-linear-to-b from-slate-50/80 via-slate-50/95 to-slate-50" />

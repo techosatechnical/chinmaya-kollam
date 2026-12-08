@@ -23,7 +23,7 @@ export default async function NewsletterPage() {
           <img
             src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=2000&auto=format&fit=crop"
             alt="Library background"
-            className="w-full h-full object-cover opacity-40 mix-blend-luminosity"
+            className="w-full h-full object-cover mix-blend-luminosity"
           />
         </div>
 

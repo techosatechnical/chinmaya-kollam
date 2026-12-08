@@ -5354,81 +5354,120 @@ export function AdminDashboardClient() {
                     />
                   </div>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
-                      Gallery Image 1 URL
-                    </label>
+
+                <div className="space-y-3 pt-2 border-t border-slate-100">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-500">
+                        Gallery Images ({activityPage.data.images.length})
+                      </label>
+                      <p className="text-[11px] text-slate-500 mt-0.5">
+                        First 2 images appear in the top showcase; any extra images appear in the More Highlights gallery below.
+                      </p>
+                    </div>
                     <div className="flex items-center gap-2">
-                      <input
-                        type="text"
-                        value={activityPage.data.images[0] ?? ""}
-                        onChange={(e) => {
-                          const next = [...activityPage.data.images];
-                          next[0] = e.target.value;
-                          setActivityPage({
-                            ...activityPage,
-                            data: { ...activityPage.data, images: next },
-                          });
-                        }}
-                        className="flex-1 min-w-0 px-3 py-2 border border-slate-200 rounded-lg text-sm"
-                      />
                       {user && (
                         <AdminUploadButton
                           schoolId={selectedSchoolId}
                           folder="images"
-                          label="Upload"
+                          multiple
+                          label="Upload Photos"
                           getToken={() => user.getIdToken()}
-                          onUploaded={(url) => {
-                            const next = [...activityPage.data.images];
-                            next[0] = url;
-                            setActivityPage({
-                              ...activityPage,
-                              data: { ...activityPage.data, images: next },
-                            });
-                          }}
+                          onUploaded={(url) =>
+                            setActivityPage((prev) => ({
+                              ...prev,
+                              data: {
+                                ...prev.data,
+                                images: [...prev.data.images.filter(Boolean), url],
+                              },
+                            }))
+                          }
                           onError={(msg) => setFeedback({ type: "err", text: msg })}
                         />
                       )}
-                    </div>
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
-                      Gallery Image 2 URL
-                    </label>
-                    <div className="flex items-center gap-2">
-                      <input
-                        type="text"
-                        value={activityPage.data.images[1] ?? ""}
-                        onChange={(e) => {
-                          const next = [...activityPage.data.images];
-                          next[1] = e.target.value;
+                      <button
+                        type="button"
+                        onClick={() =>
                           setActivityPage({
                             ...activityPage,
-                            data: { ...activityPage.data, images: next },
-                          });
-                        }}
-                        className="flex-1 min-w-0 px-3 py-2 border border-slate-200 rounded-lg text-sm"
-                      />
-                      {user && (
-                        <AdminUploadButton
-                          schoolId={selectedSchoolId}
-                          folder="images"
-                          label="Upload"
-                          getToken={() => user.getIdToken()}
-                          onUploaded={(url) => {
-                            const next = [...activityPage.data.images];
-                            next[1] = url;
-                            setActivityPage({
-                              ...activityPage,
-                              data: { ...activityPage.data, images: next },
-                            });
-                          }}
-                          onError={(msg) => setFeedback({ type: "err", text: msg })}
-                        />
-                      )}
+                            data: {
+                              ...activityPage.data,
+                              images: [...activityPage.data.images, ""],
+                            },
+                          })
+                        }
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 cursor-pointer"
+                      >
+                        <Plus className="w-3.5 h-3.5" />
+                        Add Image
+                      </button>
                     </div>
                   </div>
+
+                  {activityPage.data.images.length === 0 ? (
+                    <p className="text-xs text-slate-500 italic py-3 text-center border border-dashed border-slate-200 rounded-lg">
+                      No gallery images yet. Click &ldquo;Upload Photos&rdquo; or &ldquo;Add Image&rdquo;.
+                    </p>
+                  ) : (
+                    <div className="space-y-2">
+                      {activityPage.data.images.map((imgUrl, idx) => (
+                        <div key={`act-img-${idx}`} className="flex items-center gap-2">
+                          <div className="w-12 h-9 rounded border border-slate-200 bg-slate-100 overflow-hidden shrink-0">
+                            {imgUrl ? (
+                              <img src={imgUrl} alt="" className="w-full h-full object-cover" />
+                            ) : null}
+                          </div>
+                          <input
+                            type="text"
+                            value={imgUrl}
+                            placeholder={`Image ${idx + 1} URL`}
+                            onChange={(e) => {
+                              const next = [...activityPage.data.images];
+                              next[idx] = e.target.value;
+                              setActivityPage({
+                                ...activityPage,
+                                data: { ...activityPage.data, images: next },
+                              });
+                            }}
+                            className="flex-1 min-w-0 px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                          />
+                          {user && (
+                            <AdminUploadButton
+                              schoolId={selectedSchoolId}
+                              folder="images"
+                              label="Upload"
+                              getToken={() => user.getIdToken()}
+                              onUploaded={(url) => {
+                                const next = [...activityPage.data.images];
+                                next[idx] = url;
+                                setActivityPage({
+                                  ...activityPage,
+                                  data: { ...activityPage.data, images: next },
+                                });
+                              }}
+                              onError={(msg) => setFeedback({ type: "err", text: msg })}
+                            />
+                          )}
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setActivityPage({
+                                ...activityPage,
+                                data: {
+                                  ...activityPage.data,
+                                  images: activityPage.data.images.filter((_, i) => i !== idx),
+                                },
+                              })
+                            }
+                            aria-label="Remove image"
+                            className="p-2 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 cursor-pointer shrink-0"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </section>
 
@@ -5610,83 +5649,122 @@ export function AdminDashboardClient() {
                           className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
                         />
                       </div>
-                      <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
-                          Feature Image 1 URL
-                        </label>
-                        <div className="flex items-center gap-2">
-                          <input
-                            type="text"
-                            value={facilityPage.data.images[0] ?? ""}
-                            onChange={(e) => {
-                              const next = [...facilityPage.data.images];
-                              next[0] = e.target.value;
-                              setFacilityPage({
-                                ...facilityPage,
-                                data: { ...facilityPage.data, images: next },
-                              });
-                            }}
-                            className="flex-1 min-w-0 px-3 py-2 border border-slate-200 rounded-lg text-sm"
-                          />
-                          {user && (
-                            <AdminUploadButton
-                              schoolId={selectedSchoolId}
-                              folder="images"
-                              label="Upload"
-                              getToken={() => user.getIdToken()}
-                              onUploaded={(url) => {
-                                const next = [...facilityPage.data.images];
-                                next[0] = url;
+
+                      <div className="md:col-span-2 space-y-3 pt-2 border-t border-slate-100">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div>
+                            <label className="block text-xs font-bold uppercase tracking-wider text-slate-500">
+                              Facility Images ({facilityPage.data.images.length})
+                            </label>
+                            <p className="text-[11px] text-slate-500 mt-0.5">
+                              Primary image(s) appear in the top showcase; any extra images appear in the More Highlights gallery below.
+                            </p>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            {user && (
+                              <AdminUploadButton
+                                schoolId={selectedSchoolId}
+                                folder="images"
+                                multiple
+                                label="Upload Photos"
+                                getToken={() => user.getIdToken()}
+                                onUploaded={(url) =>
+                                  setFacilityPage((prev) => ({
+                                    ...prev,
+                                    data: {
+                                      ...prev.data,
+                                      images: [...prev.data.images.filter(Boolean), url],
+                                    },
+                                  }))
+                                }
+                                onError={(msg) => setFeedback({ type: "err", text: msg })}
+                              />
+                            )}
+                            <button
+                              type="button"
+                              onClick={() =>
                                 setFacilityPage({
                                   ...facilityPage,
-                                  data: { ...facilityPage.data, images: next },
-                                });
-                              }}
-                              onError={(msg) => setFeedback({ type: "err", text: msg })}
-                            />
-                          )}
+                                  data: {
+                                    ...facilityPage.data,
+                                    images: [...facilityPage.data.images, ""],
+                                  },
+                                })
+                              }
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 cursor-pointer"
+                            >
+                              <Plus className="w-3.5 h-3.5" />
+                              Add Image
+                            </button>
+                          </div>
                         </div>
+
+                        {facilityPage.data.images.length === 0 ? (
+                          <p className="text-xs text-slate-500 italic py-3 text-center border border-dashed border-slate-200 rounded-lg">
+                            No facility images yet. Click &ldquo;Upload Photos&rdquo; or &ldquo;Add Image&rdquo;.
+                          </p>
+                        ) : (
+                          <div className="space-y-2">
+                            {facilityPage.data.images.map((imgUrl, idx) => (
+                              <div key={`fac-img-${idx}`} className="flex items-center gap-2">
+                                <div className="w-12 h-9 rounded border border-slate-200 bg-slate-100 overflow-hidden shrink-0">
+                                  {imgUrl ? (
+                                    <img src={imgUrl} alt="" className="w-full h-full object-cover" />
+                                  ) : null}
+                                </div>
+                                <input
+                                  type="text"
+                                  value={imgUrl}
+                                  placeholder={`Image ${idx + 1} URL`}
+                                  onChange={(e) => {
+                                    const next = [...facilityPage.data.images];
+                                    next[idx] = e.target.value;
+                                    setFacilityPage({
+                                      ...facilityPage,
+                                      data: { ...facilityPage.data, images: next },
+                                    });
+                                  }}
+                                  className="flex-1 min-w-0 px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white"
+                                />
+                                {user && (
+                                  <AdminUploadButton
+                                    schoolId={selectedSchoolId}
+                                    folder="images"
+                                    label="Upload"
+                                    getToken={() => user.getIdToken()}
+                                    onUploaded={(url) => {
+                                      const next = [...facilityPage.data.images];
+                                      next[idx] = url;
+                                      setFacilityPage({
+                                        ...facilityPage,
+                                        data: { ...facilityPage.data, images: next },
+                                      });
+                                    }}
+                                    onError={(msg) => setFeedback({ type: "err", text: msg })}
+                                  />
+                                )}
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setFacilityPage({
+                                      ...facilityPage,
+                                      data: {
+                                        ...facilityPage.data,
+                                        images: facilityPage.data.images.filter((_, i) => i !== idx),
+                                      },
+                                    })
+                                  }
+                                  aria-label="Remove image"
+                                  className="p-2 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 cursor-pointer shrink-0"
+                                >
+                                  <Trash2 className="w-4 h-4" />
+                                </button>
+                              </div>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     </div>
-                    {activeFacilityId === "facilities-sports-games" && (
-                      <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
-                          Feature Image 2 URL
-                        </label>
-                        <div className="flex items-center gap-2">
-                          <input
-                            type="text"
-                            value={facilityPage.data.images[1] ?? ""}
-                            onChange={(e) => {
-                              const next = [...facilityPage.data.images];
-                              next[1] = e.target.value;
-                              setFacilityPage({
-                                ...facilityPage,
-                                data: { ...facilityPage.data, images: next },
-                              });
-                            }}
-                            className="flex-1 min-w-0 px-3 py-2 border border-slate-200 rounded-lg text-sm"
-                          />
-                          {user && (
-                            <AdminUploadButton
-                              schoolId={selectedSchoolId}
-                              folder="images"
-                              label="Upload"
-                              getToken={() => user.getIdToken()}
-                              onUploaded={(url) => {
-                                const next = [...facilityPage.data.images];
-                                next[1] = url;
-                                setFacilityPage({
-                                  ...facilityPage,
-                                  data: { ...facilityPage.data, images: next },
-                                });
-                              }}
-                              onError={(msg) => setFeedback({ type: "err", text: msg })}
-                            />
-                          )}
-                        </div>
-                      </div>
-                    )}
                   </>
                 )}
               </section>
