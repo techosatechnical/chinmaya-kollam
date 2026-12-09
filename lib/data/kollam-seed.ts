@@ -255,7 +255,7 @@ export const KOLLAM_ANNOUNCEMENTS: AnnouncementItem[] = [
     id: "ticker-3",
     kind: "ticker",
     title: "📅 Annual Arts Fest starting next week 📅",
-    colorClass: "text-[#385EEC]",
+    colorClass: "text-emerald-400",
     order: 3,
     status: "published",
   },

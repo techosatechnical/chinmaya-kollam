@@ -386,8 +386,6 @@ export function CollectionItemForm({
               >
                 <option value="text-emerald-400">Emerald Green</option>
                 <option value="text-[#FF9924]">Amber Orange</option>
-                <option value="text-[#385EEC]">Royal Blue</option>
-                <option value="text-white">White</option>
               </select>
             </div>
           )}

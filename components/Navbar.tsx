@@ -250,12 +250,12 @@ export function Navbar({
 
     return (
       <div
-        className={`relative flex items-center mx-auto w-full xl:w-max justify-between xl:justify-start gap-4 lg:gap-5 rounded-full border transition-all duration-300 pr-4 lg:pr-7 py-2.5 lg:py-3.5 mt-1 xl:mt-4 shadow-xs ${baseTheme}`}
+        className={`relative flex items-center mx-auto w-full xl:w-max justify-between xl:justify-start gap-4 lg:gap-5 rounded-full border transition-all duration-300 pr-4 lg:pr-7 py-1.5 lg:py-2 mt-1 xl:mt-4 shadow-xs ${baseTheme}`}
       >
         {/* Left Side: Logo and Text */}
         <div className="flex items-center shrink-0">
           {/* Logo Container (Badge) */}
-          <div className="flex flex-col items-center rounded-b-xl rounded-tl-m lg:rounded-tl-none transition-all duration-300 bg-logo-badge shadow-md shrink-0 self-start absolute left-6 sm:left-7 lg:left-6 top-0 z-20 !ml-0 !mt-0">
+          <div className="flex flex-col items-center rounded-b-xl rounded-tl-md lg:rounded-tl-none transition-all duration-300 bg-logo-badge shadow-md shrink-0 self-start absolute left-8 sm:left-9 lg:left-10 top-0 z-20 !ml-0 !mt-0">
             <Link
               href="/"
               onClick={handleLinkClick}
@@ -273,13 +273,13 @@ export function Navbar({
           <Link
             href="/"
             onClick={handleLinkClick}
-            className="flex items-center shrink-0 ml-20 sm:ml-22 lg:ml-28 z-10"
+            className="flex items-center shrink-0 ml-24 sm:ml-26 lg:ml-32 z-10"
           >
             {textLogo ? (
               <img
                 src={textLogo}
                 alt={schoolName}
-                className="h-8 lg:h-10 w-auto drop-shadow-sm"
+                className="h-12 lg:h-16 w-auto drop-shadow-sm"
                 style={
                   tintLogoText
                     ? {

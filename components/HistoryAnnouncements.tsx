@@ -146,9 +146,23 @@ export function HistoryAnnouncements({
                   >
                     {(boardItems.length >= 4 ? [...boardItems, ...boardItems] : boardItems).map(
                       (announcement, index) => {
-                        const parts = (announcement.dateLabel || "").split(" ");
-                        const month = parts[0]?.substring(0, 3) || "NEW";
-                        const day = parts[1]?.replace(",", "") || "•";
+                        const tokens = (announcement.dateLabel || "")
+                          .trim()
+                          .split(/\s+/)
+                          .filter(Boolean);
+                        let month = "NEW";
+                        let day = "•";
+                        if (tokens.length >= 2) {
+                          if (/^\d/.test(tokens[0])) {
+                            day = tokens[0].replace(/\D/g, "") || tokens[0];
+                            month = tokens[1].replace(/[^a-zA-Z]/g, "").slice(0, 3) || "NEW";
+                          } else {
+                            month = tokens[0].slice(0, 3);
+                            day = tokens[1].replace(",", "") || "•";
+                          }
+                        } else if (tokens.length === 1) {
+                          day = tokens[0].replace(",", "").slice(0, 4) || "•";
+                        }
 
                         return (
                           <div

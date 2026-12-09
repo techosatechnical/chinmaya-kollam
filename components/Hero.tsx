@@ -21,7 +21,7 @@ export function Hero({ hero, schoolName }: HeroProps) {
           playsInline
           preload="auto"
           poster={posterSrc}
-          className="absolute inset-0 w-full h-full object-cover"
+          className="absolute inset-0 w-full h-full object-cover scale-[1.14]"
         >
           <source src={hero.mediaUrl} type="video/mp4" />
           Your browser does not support the video tag.
