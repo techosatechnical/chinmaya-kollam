@@ -250,7 +250,7 @@ export function Navbar({
 
     return (
       <div
-        className={`relative flex items-center mx-auto w-full xl:w-max justify-between xl:justify-start gap-4 lg:gap-5 rounded-full border transition-all duration-300 pr-4 lg:pr-7 py-1.5 lg:py-2 mt-1 xl:mt-4 shadow-xs ${baseTheme}`}
+        className={`relative flex items-center mx-auto w-full xl:w-max justify-between xl:justify-start gap-4 lg:gap-5 rounded-full border transition-all duration-300 pr-4 lg:pr-7 py-1.5 lg:py-2 mt-1 xl:mt-1.5 shadow-xs ${baseTheme}`}
       >
         {/* Left Side: Logo and Text */}
         <div className="flex items-center shrink-0">
@@ -279,7 +279,7 @@ export function Navbar({
               <img
                 src={textLogo}
                 alt={schoolName}
-                className="h-12 lg:h-16 w-auto drop-shadow-sm"
+                className="h-10 lg:h-13 w-auto drop-shadow-sm"
                 style={
                   tintLogoText
                     ? {
@@ -304,13 +304,13 @@ export function Navbar({
               <Link
                 href={link.href}
                 onClick={handleLinkClick}
-                className={`flex items-center gap-1.5 rounded-full px-2.5 py-2 text-[15px] font-bold text-slate-700 hover:text-accent transition-colors cursor-pointer tracking-wide ${
+                className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-full px-2.5 py-2 text-[15px] font-bold text-slate-700 hover:text-accent transition-colors cursor-pointer tracking-wide ${
                   link.hasDropdown ? "ml-1.5" : ""
                 }`}
               >
                 {link.name}
                 {link.hasDropdown && (
-                  <ChevronDown className="w-4 h-4 opacity-70 group-hover:rotate-180 transition-transform duration-300" />
+                  <ChevronDown className="w-4 h-4 shrink-0 opacity-70 group-hover:rotate-180 transition-transform duration-300" />
                 )}
               </Link>
 
@@ -436,10 +436,10 @@ export function Navbar({
               scale: 0.96,
               transition: { duration: 0.95, ease: [0.16, 1, 0.3, 1] },
             }}
-            className="sticky top-2 md:top-11 z-50 h-0 w-full pointer-events-none"
+            className="sticky top-1 md:top-10 z-50 h-0 w-full pointer-events-none"
           >
             <div className="pointer-events-auto">
-              <header className="w-full max-w-[98%] xl:max-w-360 mx-auto pt-2 relative z-50 flex items-center gap-2 lg:gap-4">
+              <header className="w-full max-w-[98%] xl:max-w-360 mx-auto pt-0 relative z-50 flex items-center gap-2 lg:gap-4">
                 {renderNavbarContent(false)}
               </header>
             </div>

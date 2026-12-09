@@ -25,7 +25,8 @@ export default async function AcademicResultsPage() {
         <ImageLightboxGrid
           items={results.map((r) => ({ id: r.id, src: r.imageUrl, title: r.title }))}
           variant="grid-3"
-          aspectClass="h-auto max-h-150 object-contain"
+          aspectClass="aspect-[4/3]"
+          imagePositionClass="object-top"
           emptyMessage={`Academic results for ${school.name} will be published soon.`}
         />
       </section>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Lightbulb, Megaphone, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
@@ -8,6 +8,64 @@ import type { SchoolConfig } from "@/lib/types/school";
 
 interface VisionMissionProps {
   data: SchoolConfig["visionMission"];
+}
+
+function renderInlineBold(line: string) {
+  const parts = line.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, i) =>
+    part.startsWith("**") && part.endsWith("**") ? (
+      <strong key={i} className="font-semibold text-slate-800">
+        {part.slice(2, -2)}
+      </strong>
+    ) : (
+      <React.Fragment key={i}>{part}</React.Fragment>
+    )
+  );
+}
+
+function renderFormattedText(text: string) {
+  const lines = text
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean);
+
+  if (lines.length === 0) return null;
+
+  const blocks: React.ReactNode[] = [];
+  let listBuffer: string[] = [];
+
+  const flushList = (keyPrefix: number) => {
+    if (listBuffer.length === 0) return;
+    blocks.push(
+      <ul key={`list-${keyPrefix}`} className="list-disc pl-4 space-y-1 text-left">
+        {listBuffer.map((item, idx) => (
+          <li key={idx}>{renderInlineBold(item)}</li>
+        ))}
+      </ul>
+    );
+    listBuffer = [];
+  };
+
+  lines.forEach((line, idx) => {
+    const bulletMatch = line.match(/^[-*•]\s+(.*)$/);
+    if (bulletMatch) {
+      listBuffer.push(bulletMatch[1]);
+    } else {
+      flushList(idx);
+      blocks.push(
+        <p key={`p-${idx}`} className={lines.length === 1 ? "text-justify" : ""}>
+          {renderInlineBold(line)}
+        </p>
+      );
+    }
+  });
+  flushList(lines.length);
+
+  return (
+    <div className="text-slate-600 leading-relaxed text-[13px] space-y-1.5">
+      {blocks}
+    </div>
+  );
 }
 
 export function VisionMission({ data }: VisionMissionProps) {
@@ -60,9 +118,7 @@ export function VisionMission({ data }: VisionMissionProps) {
             </div>
             <div>
               <h3 className="text-lg font-bold text-slate-800 mb-1.5">{data.visionTitle}</h3>
-              <p className="text-slate-600 leading-relaxed text-[13px] text-justify">
-                {data.visionText}
-              </p>
+              {renderFormattedText(data.visionText)}
             </div>
           </div>
 
@@ -72,9 +128,7 @@ export function VisionMission({ data }: VisionMissionProps) {
             </div>
             <div>
               <h3 className="text-lg font-bold text-slate-800 mb-1.5">{data.missionTitle}</h3>
-              <p className="text-slate-600 leading-relaxed text-[13px] text-justify">
-                {data.missionText}
-              </p>
+              {renderFormattedText(data.missionText)}
             </div>
           </div>
         </div>
